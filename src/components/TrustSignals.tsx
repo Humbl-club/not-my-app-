@@ -1,6 +1,7 @@
 import React from 'react';
 import { Shield, Lock, CheckCircle, Award, TrendingUp, Users } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface TrustBadgeProps {
   variant?: 'security' | 'verified' | 'performance' | 'users';
@@ -11,31 +12,32 @@ export const TrustBadge: React.FC<TrustBadgeProps> = ({
   variant = 'security', 
   className 
 }) => {
+  const { t } = useTranslation();
   const badges = {
     security: {
       icon: Shield,
-      text: '256-bit SSL Secured',
+      text: t('trust.badges.security'),
       color: 'text-blue-600',
       bg: 'bg-blue-50',
       border: 'border-blue-200'
     },
     verified: {
       icon: CheckCircle,
-      text: 'Verified Service',
+      text: t('trust.badges.verified'),
       color: 'text-green-600',
       bg: 'bg-green-50',
       border: 'border-green-200'
     },
     performance: {
       icon: TrendingUp,
-      text: '99.9% Uptime',
+      text: t('trust.badges.performance'),
       color: 'text-purple-600',
       bg: 'bg-purple-50',
       border: 'border-purple-200'
     },
     users: {
       icon: Users,
-      text: '50,000+ Applications',
+      text: t('trust.badges.users'),
       color: 'text-amber-600',
       bg: 'bg-amber-50',
       border: 'border-amber-200'
@@ -65,15 +67,14 @@ interface SecurityIndicatorProps {
 }
 
 export const SecurityIndicator: React.FC<SecurityIndicatorProps> = ({ className }) => {
+  const { t } = useTranslation();
   return (
     <div className={cn(
       'flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border border-green-200',
       className
     )}>
       <Lock className="w-4 h-4 text-green-600" />
-      <span className="text-sm font-medium text-green-700">
-        Secure Connection
-      </span>
+      <span className="text-sm font-medium text-green-700">{t('trust.secureConnection')}</span>
       <div className="flex gap-1 ml-2">
         <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
         <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" style={{ animationDelay: '0.2s' }} />
@@ -88,6 +89,7 @@ interface PaymentSecurityProps {
 }
 
 export const PaymentSecurity: React.FC<PaymentSecurityProps> = ({ className }) => {
+  const { t } = useTranslation();
   return (
     <div className={cn(
       'flex flex-wrap items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-200',
@@ -95,20 +97,14 @@ export const PaymentSecurity: React.FC<PaymentSecurityProps> = ({ className }) =
     )}>
       <div className="flex items-center gap-2">
         <Shield className="w-5 h-5 text-blue-600" />
-        <span className="text-sm font-medium text-gray-700">Secured by</span>
+        <span className="text-sm font-medium text-gray-700">{t('trust.securedBy')}</span>
       </div>
       
       {/* Payment Provider Badges - Using text instead of logos */}
       <div className="flex items-center gap-3">
-        <div className="px-3 py-1 bg-white rounded border border-gray-300">
-          <span className="text-sm font-semibold text-gray-700">Stripe</span>
-        </div>
-        <div className="px-3 py-1 bg-white rounded border border-gray-300">
-          <span className="text-xs font-medium text-gray-600">PCI DSS</span>
-        </div>
-        <div className="px-3 py-1 bg-white rounded border border-gray-300">
-          <span className="text-xs font-medium text-gray-600">Level 1</span>
-        </div>
+        <div className="px-3 py-1 bg-white rounded border border-gray-300"><span className="text-sm font-semibold text-gray-700">{t('trust.providers.stripe')}</span></div>
+        <div className="px-3 py-1 bg-white rounded border border-gray-300"><span className="text-xs font-medium text-gray-600">{t('trust.providers.pciDss')}</span></div>
+        <div className="px-3 py-1 bg-white rounded border border-gray-300"><span className="text-xs font-medium text-gray-600">{t('trust.providers.level1')}</span></div>
       </div>
     </div>
   );
@@ -121,12 +117,11 @@ interface ProcessingStatsProps {
   className?: string;
 }
 
-export const ProcessingStats: React.FC<ProcessingStatsProps> = ({ 
-  applications = 52341,
-  successRate = 99.8,
-  avgTime = '48 hours',
-  className 
-}) => {
+export const ProcessingStats: React.FC<ProcessingStatsProps> = ({ applications, successRate, avgTime, className }) => {
+  const { t } = useTranslation();
+  const apps = applications ?? parseInt(t('trust.defaults.applications'));
+  const success = successRate ?? parseFloat(t('trust.defaults.successRate'));
+  const avg = avgTime ?? t('trust.defaults.avgTime');
   return (
     <div className={cn(
       'grid grid-cols-3 gap-4 p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-lg border border-blue-200',
@@ -134,23 +129,23 @@ export const ProcessingStats: React.FC<ProcessingStatsProps> = ({
     )}>
       <div className="text-center">
         <div className="text-2xl font-bold text-blue-700 count-animation">
-          {applications.toLocaleString()}
+          {apps.toLocaleString()}
         </div>
-        <div className="text-xs text-blue-600 mt-1">Applications Processed</div>
+        <div className="text-xs text-blue-600 mt-1">{t('trust.metrics.applicationsProcessed')}</div>
       </div>
       
       <div className="text-center border-x border-blue-200">
         <div className="text-2xl font-bold text-blue-700 count-animation">
-          {successRate}%
+          {success}%
         </div>
-        <div className="text-xs text-blue-600 mt-1">Success Rate</div>
+        <div className="text-xs text-blue-600 mt-1">{t('trust.metrics.successRate')}</div>
       </div>
       
       <div className="text-center">
         <div className="text-2xl font-bold text-blue-700 count-animation">
-          {avgTime}
+          {avg}
         </div>
-        <div className="text-xs text-blue-600 mt-1">Average Processing</div>
+        <div className="text-xs text-blue-600 mt-1">{t('trust.metrics.averageProcessing')}</div>
       </div>
     </div>
   );
@@ -165,10 +160,11 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
   status, 
   className 
 }) => {
+  const { t } = useTranslation();
   const configs = {
     pending: {
       icon: Award,
-      text: 'Verification Pending',
+      text: t('trust.verification.pending'),
       color: 'text-amber-600',
       bg: 'bg-amber-50',
       border: 'border-amber-200',
@@ -176,7 +172,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
     },
     verified: {
       icon: CheckCircle,
-      text: 'Verified & Secure',
+      text: t('trust.verification.verified'),
       color: 'text-green-600',
       bg: 'bg-green-50',
       border: 'border-green-200',
@@ -184,7 +180,7 @@ export const VerificationBadge: React.FC<VerificationBadgeProps> = ({
     },
     failed: {
       icon: Shield,
-      text: 'Verification Required',
+      text: t('trust.verification.required'),
       color: 'text-red-600',
       bg: 'bg-red-50',
       border: 'border-red-200',

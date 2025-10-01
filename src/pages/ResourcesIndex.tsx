@@ -4,15 +4,17 @@ import { SEOHead } from '@/components/SEOHead';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const ResourcesIndex: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    'name': 'UK ETA Resources & Guides',
-    'description': 'Authoritative resources about UK ETA requirements, how to apply, photo specs, processing times, and more.',
+    'name': t('resourcesIndex.seo.ldName'),
+    'description': t('resourcesIndex.seo.ldDescription'),
     'hasPart': resources.map((r) => ({
       '@type': 'Article',
       'headline': r.title,
@@ -24,21 +26,12 @@ const ResourcesIndex: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      <SEOHead
-        title="UK ETA Resources & Guides | Requirements, Photos, Processing"
-        description="Explore expert guides on UK ETA requirements, photo checklist, how to apply, group applications, processing times, tracking, privacy, and more."
-        keywords="UK ETA resources, UK ETA guides, apply UK ETA, UK ETA photo requirements, track UK ETA, UK visa authorization"
-        image="https://etagateway.uk/og-image.png"
-        type="collection"
-        jsonLd={jsonLd}
-      />
+      <SEOHead title={t('resourcesIndex.seo.title')} description={t('resourcesIndex.seo.description')} keywords={t('resourcesIndex.seo.keywords')} image={t('resourcesIndex.seo.image')} type="collection" jsonLd={jsonLd} />
 
       <section className="py-12">
         <div className="container mx-auto px-4 max-w-6xl">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">UK ETA Resources & Guides</h1>
-          <p className="text-gray-600 mb-8 max-w-3xl">
-            Clear, trustworthy information to help you apply correctly the first time. Browse essential topics below.
-          </p>
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">{t('resourcesIndex.title')}</h1>
+          <p className="text-gray-600 mb-8 max-w-3xl">{t('resourcesIndex.intro')}</p>
 
           <div className="grid gap-6 md:grid-cols-2">
             {resources.map((r) => (
@@ -54,7 +47,7 @@ const ResourcesIndex: React.FC = () => {
                     <span>{new Date(r.lastModified).toLocaleDateString('en-GB')}</span>
                   </div>
                   <div className="mt-4">
-                    <Button onClick={() => navigate(`/resources/${r.slug}`)}>Read guide</Button>
+                    <Button onClick={() => navigate(`/resources/${r.slug}`)}>{t('resourcesIndex.button')}</Button>
                   </div>
                 </CardContent>
               </Card>
@@ -67,4 +60,3 @@ const ResourcesIndex: React.FC = () => {
 };
 
 export default ResourcesIndex;
-

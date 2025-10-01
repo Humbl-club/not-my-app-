@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { secureTrackingService } from '@/services/secureTrackingService';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 import { 
   Search, 
   FileText, 
@@ -49,6 +50,7 @@ interface ApplicationStatus {
 
 const TrackApplicationPro = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [trackingCode, setTrackingCode] = useState('');
   const [applicationStatus, setApplicationStatus] = useState<ApplicationStatus | null>(null);
   const [loading, setLoading] = useState(false);
@@ -58,13 +60,13 @@ const TrackApplicationPro = () => {
     e.preventDefault();
     
     if (!trackingCode.trim()) {
-      setError('Please enter a tracking code');
+      setError(t('trackPro.errors.empty'));
       return;
     }
 
     // Validate tracking code format
     if (!/^ETA-\d{4}-\d{4}$/.test(trackingCode.trim().toUpperCase())) {
-      setError('Invalid tracking code format. Should be: ETA-XXXX-XXXX');
+      setError(t('trackPro.errors.format'));
       return;
     }
 
@@ -163,14 +165,12 @@ const TrackApplicationPro = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full mb-4">
               <Search className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-700">Application Tracking</span>
+              <span className="text-sm font-medium text-blue-700">{t('trackPro.badge')}</span>
             </div>
             <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Track Your UK ETA Application
+              {t('trackPro.title')}
             </h1>
-            <p className="text-xl text-gray-600">
-              Enter your tracking code to check the current status of your application
-            </p>
+            <p className="text-xl text-gray-600">{t('trackPro.subtitle')}</p>
           </div>
         </div>
       </section>
@@ -184,7 +184,7 @@ const TrackApplicationPro = () => {
                 <div className="w-10 h-10 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-lg flex items-center justify-center">
                   <Search className="w-5 h-5 text-blue-600" />
                 </div>
-                Enter Your Tracking Code
+                {t('trackPro.form.title')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -198,7 +198,7 @@ const TrackApplicationPro = () => {
                 
                 <div className="space-y-2">
                   <Label htmlFor="trackingCode" className="text-base font-medium">
-                    Application Reference Number
+                    {t('trackPro.form.referenceLabel')}
                   </Label>
                   <div className="relative">
                     <SecureFormInput
@@ -206,7 +206,7 @@ const TrackApplicationPro = () => {
                       type="text"
                       value={trackingCode}
                       onChange={(e) => setTrackingCode(e.target.value.toUpperCase())}
-                      placeholder="ETA-1234-5678"
+                      placeholder={t('trackPro.form.referencePlaceholder')}
                       maxLength={12}
                       className="font-mono text-center text-xl py-6 pr-12"
                       disabled={loading}
@@ -215,9 +215,7 @@ const TrackApplicationPro = () => {
                     />
                     <FileText className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                   </div>
-                  <p className="text-sm text-gray-500">
-                    Your tracking code was sent to your email after payment completion
-                  </p>
+                  <p className="text-sm text-gray-500">{t('trackPro.form.hint')}</p>
                 </div>
                 
                 <Button 
@@ -228,11 +226,11 @@ const TrackApplicationPro = () => {
                   {loading ? (
                     <>
                       <RefreshCw className="w-5 h-5 mr-2 animate-spin" />
-                      Tracking Application...
+                      {t('trackPro.form.tracking')}
                     </>
                   ) : (
                     <>
-                      Track Application
+                      {t('trackPro.form.submit')}
                       <ArrowRight className="ml-2 w-5 h-5" />
                     </>
                   )}
@@ -242,7 +240,7 @@ const TrackApplicationPro = () => {
               <div className="mt-6 p-4 bg-gray-50 rounded-xl">
                 <p className="text-sm text-gray-600 flex items-start gap-2">
                   <Shield className="w-4 h-4 mt-0.5 text-gray-400" />
-                  Your tracking information is secured with 256-bit encryption
+                  {t('trackPro.form.securityNotice')}
                 </p>
               </div>
             </CardContent>
@@ -265,7 +263,7 @@ const TrackApplicationPro = () => {
                       {getStatusIcon(applicationStatus.currentStatus)}
                     </div>
                     <div>
-                      <p className="text-sm text-gray-600">Reference Number</p>
+                      <p className="text-sm text-gray-600">{t('trackPro.details.reference')}</p>
                       <p className="font-mono text-lg font-bold">{applicationStatus.trackingCode}</p>
                     </div>
                   </div>
@@ -281,13 +279,13 @@ const TrackApplicationPro = () => {
                   getStatusColor(applicationStatus.currentStatus) === 'amber' && "bg-amber-50 border-amber-200",
                   getStatusColor(applicationStatus.currentStatus) === 'red' && "bg-red-50 border-red-200",
                   getStatusColor(applicationStatus.currentStatus) === 'gray' && "bg-gray-50 border-gray-200"
-                )}>
+                  )}>
                   <h3 className="font-semibold mb-2 flex items-center gap-2">
                     <Info className="w-5 h-5" />
-                    Current Status
+                    {t('trackPro.details.currentStatus')}
                   </h3>
                   <p className="text-gray-700">
-                    {applicationStatus.statusMessage || getStatusMessage(applicationStatus.currentStatus)}
+                    {applicationStatus.statusMessage || t(`trackPro.statusMessages.${applicationStatus.currentStatus}`, { defaultValue: t('trackPro.statusMessages.default') })}
                   </p>
                 </div>
 
@@ -299,7 +297,7 @@ const TrackApplicationPro = () => {
                         <Calendar className="w-5 h-5 text-blue-600" />
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600">Submitted Date</p>
+                        <p className="text-sm text-gray-600">{t('trackPro.details.submittedDate')}</p>
                         <p className="font-semibold">
                           {new Date(applicationStatus.submittedAt).toLocaleDateString('en-GB', {
                             day: 'numeric',
@@ -320,13 +318,15 @@ const TrackApplicationPro = () => {
                         <CreditCard className="w-5 h-5 text-green-600" />
                       </div>
                       <div>
-                        <p className="text-sm text-gray-600">Payment Status</p>
+                        <p className="text-sm text-gray-600">{t('trackPro.details.paymentStatus')}</p>
                         <p className="font-semibold">
-                          {applicationStatus.paymentStatus === 'completed' ? 'Payment Received' : 'Pending'}
+                          {applicationStatus.paymentStatus === 'completed' ? t('trackPro.details.paymentReceived') : t('trackPro.details.paymentPending')}
                         </p>
-                        <Badge className="mt-1 bg-green-100 text-green-700 border-green-200 text-xs">
-                          £16.00 Paid
-                        </Badge>
+                        {applicationStatus.paymentStatus === 'completed' && (
+                          <Badge className="mt-1 bg-green-100 text-green-700 border-green-200 text-xs">
+                            {t('trackPro.details.paid')}
+                          </Badge>
+                        )}
                       </div>
                     </CardContent>
                   </Card>
@@ -336,7 +336,7 @@ const TrackApplicationPro = () => {
                 <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl p-6">
                   <h3 className="font-semibold mb-4 flex items-center gap-2">
                     <Clock className="w-5 h-5 text-gray-600" />
-                    Processing Timeline
+                    {t('trackPro.timeline.title')}
                   </h3>
                   <div className="space-y-4">
                     {applicationStatus.statusHistory.map((entry, index) => (
@@ -394,7 +394,7 @@ const TrackApplicationPro = () => {
                     }}
                     className="text-gray-600 hover:text-gray-900"
                   >
-                    Track Another Application
+                    {t('trackPro.form.trackAnother')}
                   </Button>
                 </div>
               </CardContent>
@@ -408,10 +408,8 @@ const TrackApplicationPro = () => {
                 <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <Clock className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Processing Time</h3>
-                <p className="text-sm text-gray-600">
-                  Most applications are processed within 48-72 hours
-                </p>
+                <h3 className="font-semibold mb-2">{t('trackPro.help.processing.title')}</h3>
+                <p className="text-sm text-gray-600">{t('trackPro.help.processing.desc')}</p>
               </CardContent>
             </Card>
 
@@ -420,10 +418,8 @@ const TrackApplicationPro = () => {
                 <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <Mail className="w-6 h-6 text-purple-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Email Updates</h3>
-                <p className="text-sm text-gray-600">
-                  Check your email (including spam) for status updates
-                </p>
+                <h3 className="font-semibold mb-2">{t('trackPro.help.email.title')}</h3>
+                <p className="text-sm text-gray-600">{t('trackPro.help.email.desc')}</p>
               </CardContent>
             </Card>
 
@@ -432,10 +428,8 @@ const TrackApplicationPro = () => {
                 <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <Shield className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Secure & Private</h3>
-                <p className="text-sm text-gray-600">
-                  Your data is protected with enterprise-grade security
-                </p>
+                <h3 className="font-semibold mb-2">{t('trackPro.help.security.title')}</h3>
+                <p className="text-sm text-gray-600">{t('trackPro.help.security.desc')}</p>
               </CardContent>
             </Card>
           </div>
@@ -443,17 +437,13 @@ const TrackApplicationPro = () => {
           {/* CTA Section */}
           {!applicationStatus && (
             <div className="mt-12 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 text-center">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                Don't Have a Tracking Code?
-              </h2>
-              <p className="text-gray-600 mb-6">
-                Start your UK ETA application today and receive your tracking code instantly
-              </p>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">{t('trackPro.cta.title')}</h2>
+              <p className="text-gray-600 mb-6">{t('trackPro.cta.subtitle')}</p>
               <Button
                 onClick={() => navigate('/application')}
                 className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
               >
-                Start New Application
+                {t('trackPro.cta.button')}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </div>

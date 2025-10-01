@@ -27,9 +27,11 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { RecaptchaWrapper, useRecaptcha } from '@/components/security/RecaptchaWrapper';
 import { TrackingService } from '@/services/trackingService';
+import { useTranslation } from 'react-i18next';
 
 export const TrackPolished: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   
   // Form state
   const [referenceNumber, setReferenceNumber] = useState('');
@@ -53,7 +55,7 @@ export const TrackPolished: React.FC = () => {
     
     // Validate reCAPTCHA in production
     if (process.env.NODE_ENV === 'production' && !isRecaptchaVerified) {
-      setError('Please complete the security verification');
+      setError(t('tracking.toasts.security'));
       return;
     }
     
@@ -70,7 +72,7 @@ export const TrackPolished: React.FC = () => {
       );
 
       if (trackingResult.success && trackingResult.application) {
-        toast.success('Application found!');
+        toast.success(t('tracking.toasts.found'));
         navigate('/dashboard', { 
           state: { 
             application: trackingResult.application,
@@ -83,7 +85,7 @@ export const TrackPolished: React.FC = () => {
         if (process.env.NODE_ENV === 'development') {
           console.log('Using mock data for demo purposes');
           const mockApp = TrackingService.getMockApplication(referenceNumber);
-          toast.success('Application found (Demo Mode)');
+          toast.success(t('tracking.toasts.foundDemo'));
           navigate('/dashboard', {
             state: {
               application: mockApp,
@@ -92,11 +94,11 @@ export const TrackPolished: React.FC = () => {
             }
           });
         } else {
-          throw new Error(trackingResult.error || 'Application not found');
+          throw new Error(trackingResult.error || t('tracking.toasts.notFound'));
         }
       }
     } catch (err: any) {
-      setError(err.message || 'Invalid reference or security code');
+      setError(err.message || t('tracking.toasts.invalid'));
       setAttempts(prev => Math.max(0, prev - 1));
       
       // Reset reCAPTCHA on failure
@@ -114,14 +116,14 @@ export const TrackPolished: React.FC = () => {
       <div className="bg-white border-b">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-semibold text-gray-900">UK ETA Gateway</h1>
+            <h1 className="text-xl font-semibold text-gray-900">{t('header.logo.title')}</h1>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => navigate('/')}
               className="text-gray-600"
             >
-              Back to Home
+              {t('tracking.backHome')}
             </Button>
           </div>
         </div>
@@ -139,12 +141,8 @@ export const TrackPolished: React.FC = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-4">
               <Search className="w-8 h-8 text-blue-600" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
-              Track Your Application
-            </h2>
-            <p className="text-gray-600">
-              Enter your details to view your application status
-            </p>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('tracking.title')}</h2>
+            <p className="text-gray-600">{t('tracking.subtitle')}</p>
           </motion.div>
 
           {/* Login Card */}
@@ -157,9 +155,7 @@ export const TrackPolished: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Reference Number Field */}
               <div className="space-y-2">
-                <Label htmlFor="reference" className="text-sm font-medium text-gray-700">
-                  Reference Number
-                </Label>
+                <Label htmlFor="reference" className="text-sm font-medium text-gray-700">{t('tracking.referenceNumber')}</Label>
                 <div className="relative">
                   <Input
                     id="reference"
@@ -168,7 +164,7 @@ export const TrackPolished: React.FC = () => {
                     onChange={(e) => setReferenceNumber(e.target.value)}
                     onFocus={() => setFocusedField('reference')}
                     onBlur={() => setFocusedField(null)}
-                    placeholder="UK-YYYY-XXXX-XXXX-XX"
+                    placeholder={t('tracking.referencePlaceholder')}
                     required
                     className={cn(
                       "pl-10 font-mono uppercase transition-all",
@@ -185,7 +181,7 @@ export const TrackPolished: React.FC = () => {
                       exit={{ opacity: 0, height: 0 }}
                       className="text-xs text-gray-500"
                     >
-                      Found in your confirmation email
+                      {t('tracking.hintReferenceFocused')}
                     </motion.p>
                   )}
                 </AnimatePresence>
@@ -193,9 +189,7 @@ export const TrackPolished: React.FC = () => {
 
               {/* Security Code Field */}
               <div className="space-y-2">
-                <Label htmlFor="security" className="text-sm font-medium text-gray-700">
-                  Security Code
-                </Label>
+                <Label htmlFor="security" className="text-sm font-medium text-gray-700">{t('tracking.securityCode')}</Label>
                 <div className="relative">
                   <Input
                     id="security"
@@ -204,7 +198,7 @@ export const TrackPolished: React.FC = () => {
                     onChange={(e) => setSecurityCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                     onFocus={() => setFocusedField('security')}
                     onBlur={() => setFocusedField(null)}
-                    placeholder="6-digit code"
+                    placeholder={t('tracking.securityCodePlaceholder')}
                     required
                     maxLength={6}
                     className={cn(
@@ -232,7 +226,7 @@ export const TrackPolished: React.FC = () => {
                       exit={{ opacity: 0, height: 0 }}
                       className="text-xs text-gray-500"
                     >
-                      Sent with your confirmation email
+                      {t('tracking.hintSecurityFocused')}
                     </motion.p>
                   )}
                 </AnimatePresence>
@@ -308,9 +302,7 @@ export const TrackPolished: React.FC = () => {
               {/* reCAPTCHA Security Verification */}
               {(attempts <= 3 || process.env.NODE_ENV === 'production') && (
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium text-gray-700">
-                    Security Verification
-                  </Label>
+                  <Label className="text-sm font-medium text-gray-700">{t('tracking.securityVerification')}</Label>
                   <RecaptchaWrapper
                     onVerify={handleRecaptchaVerify}
                     size="compact"
@@ -356,11 +348,11 @@ export const TrackPolished: React.FC = () => {
                 {loading ? (
                   <>
                     <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                    Verifying...
+                    {t('common.loading')}
                   </>
                 ) : (
                   <>
-                    Track Application
+                    {t('tracking.trackButton')}
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </>
                 )}
@@ -369,9 +361,7 @@ export const TrackPolished: React.FC = () => {
               {/* Security Note */}
               <div className="flex items-start gap-2 p-3 bg-gray-50 rounded-lg">
                 <Shield className="h-4 w-4 text-gray-400 mt-0.5" />
-                <p className="text-xs text-gray-600">
-                  Your session will expire after 30 minutes of inactivity for security.
-                </p>
+                <p className="text-xs text-gray-600">{t('tracking.session')}</p>
               </div>
             </form>
           </motion.div>
@@ -384,15 +374,15 @@ export const TrackPolished: React.FC = () => {
             className="mt-8 text-center space-y-2"
           >
             <button
-              onClick={() => toast.info('Check your email for the security code')}
+              onClick={() => toast.info(t('tracking.toasts.checkEmail'))}
               className="text-sm text-blue-600 hover:text-blue-700"
             >
-              Can't find your security code?
+              {t('tracking.help.cantFind')}
             </button>
             <div className="text-sm text-gray-500">
-              Need help? Contact support at{' '}
-              <a href="mailto:support@uketa.gov.uk" className="text-blue-600 hover:text-blue-700">
-                support@uketa.gov.uk
+              {t('tracking.help.contactPrefix')}{' '}
+              <a href={t('footer.contact.mailHref')} className="text-blue-600 hover:text-blue-700">
+                {t('footer.contact.email')}
               </a>
             </div>
           </motion.div>

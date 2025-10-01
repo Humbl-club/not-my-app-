@@ -15,6 +15,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface FeatureCardProps {
   icon: React.ReactNode;
@@ -62,61 +63,38 @@ const FeatureCard: React.FC<FeatureCardProps> = ({ icon, title, description, hig
 
 export const FeaturesGrid: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
-  const mainFeatures = [
-    {
-      icon: <Zap className="w-6 h-6" />,
-      title: "Lightning Fast Processing",
-      description: "Get your UK ETA approved in as little as 48 hours with our streamlined application process.",
-      highlight: true,
-      badge: "FASTEST"
-    },
-    {
-      icon: <Shield className="w-6 h-6" />,
-      title: "Bank-Grade Security",
-      description: "Your data is protected with 256-bit SSL encryption and complies with UK data protection laws.",
-      highlight: false
-    },
-    {
-      icon: <Globe className="w-6 h-6" />,
-      title: "Global Support Network",
-      description: "Apply from anywhere in the world with support in 9 languages and local payment methods.",
-      highlight: false
-    }
+  const mainRaw = (t('features.main', { returnObjects: true }) as any[]) || [];
+  const addRaw = (t('features.additional', { returnObjects: true }) as any[]) || [];
+
+  const mainIcons = [
+    <Zap className="w-6 h-6" key="zap" />,
+    <Shield className="w-6 h-6" key="shield" />,
+    <Globe className="w-6 h-6" key="globe" />
+  ];
+  const additionalIcons = [
+    <FileCheck className="w-5 h-5" key="file" />,
+    <CreditCard className="w-5 h-5" key="card" />,
+    <HeadphonesIcon className="w-5 h-5" key="support" />,
+    <Smartphone className="w-5 h-5" key="phone" />,
+    <Lock className="w-5 h-5" key="lock" />,
+    <Clock className="w-5 h-5" key="clock" />
   ];
 
-  const additionalFeatures = [
-    {
-      icon: <FileCheck className="w-5 h-5" />,
-      title: "Document Verification",
-      description: "AI-powered instant verification"
-    },
-    {
-      icon: <CreditCard className="w-5 h-5" />,
-      title: "Secure Payments",
-      description: "Multiple payment options available"
-    },
-    {
-      icon: <HeadphonesIcon className="w-5 h-5" />,
-      title: "24/7 Support",
-      description: "Expert help whenever you need"
-    },
-    {
-      icon: <Smartphone className="w-5 h-5" />,
-      title: "Mobile Optimized",
-      description: "Apply from any device seamlessly"
-    },
-    {
-      icon: <Lock className="w-5 h-5" />,
-      title: "Data Protection",
-      description: "GDPR and UK compliant"
-    },
-    {
-      icon: <Clock className="w-5 h-5" />,
-      title: "Save Progress",
-      description: "Resume application anytime"
-    }
-  ];
+  const mainFeatures = mainRaw.map((f, i) => ({
+    icon: mainIcons[i] || <CheckCircle className="w-6 h-6" />,
+    title: f.title,
+    description: f.description,
+    highlight: !!f.highlight,
+    badge: f.badge
+  }));
+
+  const additionalFeatures = addRaw.map((f, i) => ({
+    icon: additionalIcons[i] || <CheckCircle className="w-5 h-5" />,
+    title: f.title,
+    description: f.description
+  }));
 
   return (
     <section className="py-20 bg-white relative overflow-hidden">
@@ -129,18 +107,15 @@ export const FeaturesGrid: React.FC = () => {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 rounded-full mb-4">
             <CheckCircle className="w-4 h-4 text-green-600" />
-            <span className="text-sm font-medium text-green-700">Why Choose Us</span>
+            <span className="text-sm font-medium text-green-700">{t('features.section.badge')}</span>
           </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Enterprise-Grade Features for
+            {t('features.section.title.line1')}
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-              Seamless Travel Authorization
+              {t('features.section.title.line2')}
             </span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Built with the same standards used by Fortune 500 companies. 
-            Every feature designed for security, speed, and reliability.
-          </p>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t('features.section.description')}</p>
         </div>
 
         {/* Main Features Grid */}
@@ -168,18 +143,14 @@ export const FeaturesGrid: React.FC = () => {
 
           {/* CTA Section */}
           <div className="text-center pt-8 border-t border-gray-200">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Ready to Experience the Difference?
-            </h3>
-            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Join thousands of satisfied travelers who trust us with their UK travel authorization.
-            </p>
+            <h3 className="text-2xl font-bold text-gray-900 mb-4">{t('features.cta.title')}</h3>
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">{t('features.cta.subtitle')}</p>
             <Button
               size="lg"
               onClick={() => navigate('/application')}
               className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
             >
-              Start Your Application
+              {t('features.cta.button')}
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </div>

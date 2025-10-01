@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
+import i18n from 'i18next';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -45,11 +46,11 @@ export class ErrorBoundary extends React.Component<
               </div>
               
               <h1 className="text-2xl font-bold text-gray-900 mb-2">
-                Oops! Something went wrong
+                {i18n.t('errorBoundary.title')}
               </h1>
               
               <p className="text-gray-600 mb-6">
-                We encountered an unexpected error. Please try refreshing the page or return to the home page.
+                {i18n.t('errorBoundary.subtitle')}
               </p>
 
               {process.env.NODE_ENV === 'development' && this.state.error && (
@@ -67,14 +68,14 @@ export class ErrorBoundary extends React.Component<
                   className="flex items-center gap-2"
                 >
                   <Home className="w-4 h-4" />
-                  Go Home
+                  {i18n.t('errorBoundary.home')}
                 </Button>
                 <Button
                   onClick={this.handleReset}
                   className="flex items-center gap-2"
                 >
                   <RefreshCw className="w-4 h-4" />
-                  Try Again
+                  {i18n.t('errorBoundary.retry')}
                 </Button>
               </div>
             </div>

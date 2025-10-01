@@ -17,94 +17,25 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const Requirements = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
-  // UK ETA eligible countries - FULLY ROLLED OUT BY APRIL 2025
-  // After April 2025, ALL visa-waiver nationals need ETA (except British/Irish citizens)
-  
-  // Group 1: Already required (since 2023/2024)
-  // Note: Jordan was removed from ETA eligibility in September 2024 - now needs visa
-  const gccCountries = [
-    'Qatar', 'Kuwait', 'United Arab Emirates', 'Oman', 'Bahrain', 'Saudi Arabia'
-  ];
-  
-  // Group 2: Required from January 8, 2025 - All non-visa nationals outside Europe
-  const januaryCountries = [
-    'United States', 'Canada', 'Australia', 'New Zealand', 'Japan', 'Singapore',
-    'South Korea', 'Mexico', 'Brazil', 'Argentina', 'Chile', 'Uruguay',
-    'Malaysia', 'Brunei', 'Hong Kong', 'Taiwan', 'Israel', 'Macao',
-    'Paraguay', 'Costa Rica', 'Guatemala', 'Nicaragua', 'Panama', 'El Salvador',
-    'Honduras', 'Antigua and Barbuda', 'Bahamas', 'Barbados', 'St Kitts and Nevis',
-    'Trinidad and Tobago', 'Samoa', 'Tonga', 'Kiribati', 'Fiji', 'Papua New Guinea'
-    // This includes ALL visa-waiver countries outside Europe
-  ];
-  
-  // Group 3: Required from April 2, 2025 (can apply from March 5, 2025)
-  const europeanCountries = [
-    'All EU Countries (except Ireland)',
-    'Iceland', 'Liechtenstein', 'Norway', 'Switzerland',
-    'Andorra', 'Monaco', 'San Marino', 'Vatican City'
-  ];
+  // Countries from i18n
+  const gccCountries = (t('requirements.eligibleCountries.countries.gcc', { returnObjects: true }) as string[]) || [];
+  const januaryCountries = (t('requirements.eligibleCountries.countries.january', { returnObjects: true }) as string[]) || [];
+  const europeanCountries = (t('requirements.eligibleCountries.countries.european', { returnObjects: true }) as string[]) || [];
 
-  const requirements = [
-    {
-      icon: <FileText className="w-6 h-6" />,
-      title: 'Valid Passport',
-      items: [
-        'Passport valid for entire stay in UK',
-        'Machine-readable passport required',
-        'Passport from an eligible country'
-      ]
-    },
-    {
-      icon: <Camera className="w-6 h-6" />,
-      title: 'Digital Photo',
-      items: [
-        'Recent photo (within 6 months)',
-        'Clear face visibility',
-        'Plain light background',
-        'No glasses or headwear (except religious)'
-      ]
-    },
-    {
-      icon: <CreditCard className="w-6 h-6" />,
-      title: 'Payment Method',
-      items: [
-        'Visa, Mastercard, or American Express',
-        'PayPal accepted',
-        'Fee: £16 per person (as of April 9, 2025)',
-        'Non-refundable'
-      ]
-    },
-    {
-      icon: <Info className="w-6 h-6" />,
-      title: 'Personal Information',
-      items: [
-        'Full name as on passport',
-        'Date and place of birth',
-        'Contact information',
-        'UK accommodation address (if available)'
-      ]
-    }
-  ];
+  const requirements = ((t('requirements.requirements', { returnObjects: true }) as any[]) || []).map((r, idx) => ({
+    icon: idx === 0 ? <FileText className="w-6 h-6" /> : idx === 1 ? <Camera className="w-6 h-6" /> : idx === 2 ? <CreditCard className="w-6 h-6" /> : <Info className="w-6 h-6" />,
+    title: r.title,
+    items: r.items
+  }));
 
-  const whoNeeds = [
-    'Visitors for tourism or business (up to 6 months)',
-    'Transit passengers',
-    'Short-term study (up to 6 months)',
-    'Medical treatment visitors',
-    'Academic visitors'
-  ];
-
-  const whoDoesntNeed = [
-    'British and Irish citizens',
-    'Those with UK visa or residence permit',
-    'Diplomats with valid credentials',
-    'Military personnel on duty',
-    'Children under 2 years (on parent\'s ETA)'
-  ];
+  const whoNeeds = (t('requirements.whoNeeds.items', { returnObjects: true }) as string[]) || [];
+  const whoDoesntNeed = (t('requirements.whoDoesntNeed.items', { returnObjects: true }) as string[]) || [];
 
   return (
     <div className="min-h-screen bg-white">
@@ -114,12 +45,8 @@ const Requirements = () => {
       <section className="bg-gradient-to-br from-blue-50 to-indigo-50 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              UK ETA Requirements
-            </h1>
-            <p className="text-xl text-gray-600">
-              Check if you need an Electronic Travel Authorization for the UK
-            </p>
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">{t('requirements.hero.title')}</h1>
+            <p className="text-xl text-gray-600">{t('requirements.hero.subtitle')}</p>
           </div>
         </div>
       </section>
@@ -134,7 +61,7 @@ const Requirements = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-green-700">
                   <CheckCircle className="w-6 h-6" />
-                  Who Needs an ETA
+                  {t('requirements.whoNeeds.title')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -153,7 +80,7 @@ const Requirements = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-red-700">
                   <XCircle className="w-6 h-6" />
-                  Who Doesn't Need an ETA
+                  {t("requirements.whoDoesntNeed.title")}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -170,9 +97,7 @@ const Requirements = () => {
           </div>
 
           {/* Requirements Grid */}
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-            What You'll Need to Apply
-          </h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">{t('requirements.whatYouNeed')}</h2>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {requirements.map((req, index) => (
@@ -200,26 +125,22 @@ const Requirements = () => {
           {/* Eligible Countries */}
           <Card className="mb-12">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Globe className="w-6 h-6 text-blue-600" />
-                Eligible Countries
-              </CardTitle>
+                <CardTitle className="flex items-center gap-2">
+                  <Globe className="w-6 h-6 text-blue-600" />
+                  {t('requirements.eligibleCountries.title')}
+                </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                 <p className="text-sm text-blue-800 flex items-start gap-2">
                   <Info className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                  <span>
-                    <strong>As of September 2025:</strong> The UK ETA system is FULLY ROLLED OUT. 
-                    All visa-waiver nationals now need an ETA. The fee increased to £16 on April 9, 2025.
-                    Valid for 2 years, allows multiple entries up to 6 months each.
-                  </span>
+                  <span>{t('requirements.eligibleCountries.rolloutInfo')}</span>
                 </p>
               </div>
 
               {/* Already Required */}
               <div className="mb-6">
-                <h4 className="font-semibold text-gray-900 mb-3">Already Required (Since 2023/2024):</h4>
+                <h4 className="font-semibold text-gray-900 mb-3">{t('requirements.eligibleCountries.alreadyRequired')}</h4>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                   {gccCountries.map((country, index) => (
                     <div key={index} className="flex items-center gap-2 p-2 bg-green-50 rounded">
@@ -232,7 +153,7 @@ const Requirements = () => {
 
               {/* Required from January 8, 2025 */}
               <div className="mb-6">
-                <h4 className="font-semibold text-gray-900 mb-3">Required from January 8, 2025:</h4>
+                <h4 className="font-semibold text-gray-900 mb-3">{t('requirements.eligibleCountries.requiredJan')}</h4>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                   {januaryCountries.map((country, index) => (
                     <div key={index} className="flex items-center gap-2 p-2 bg-blue-50 rounded">
@@ -241,12 +162,12 @@ const Requirements = () => {
                     </div>
                   ))}
                 </div>
-                <p className="text-xs text-gray-500 mt-2">Plus other non-visa nationals</p>
+                <p className="text-xs text-gray-500 mt-2">{t('requirements.eligibleCountries.plusOthers')}</p>
               </div>
 
               {/* Required from April 2, 2025 */}
               <div className="mb-4">
-                <h4 className="font-semibold text-gray-900 mb-3">Required from April 2, 2025 (Can apply from March 5, 2025):</h4>
+                <h4 className="font-semibold text-gray-900 mb-3">{t('requirements.eligibleCountries.requiredApr')}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                   {europeanCountries.map((country, index) => (
                     <div key={index} className="flex items-center gap-2 p-2 bg-purple-50 rounded">
@@ -260,10 +181,7 @@ const Requirements = () => {
               <div className="bg-red-50 border border-red-200 rounded-lg p-4 mt-6">
                 <p className="text-sm text-red-800 flex items-start gap-2">
                   <XCircle className="w-5 h-5 mt-0.5 flex-shrink-0" />
-                  <span>
-                    <strong>Not eligible for ETA (visa required):</strong> China, India, Russia, Jordan (removed Sept 2024), 
-                    Colombia (removed), and all other countries that normally require a visa for UK entry cannot use the ETA system.
-                  </span>
+                  <span>{t('requirements.eligibleCountries.notEligible')}</span>
                 </p>
               </div>
             </CardContent>
@@ -274,82 +192,47 @@ const Requirements = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-yellow-800">
                 <AlertCircle className="w-6 h-6" />
-                Important Information
+                {t('requirements.important.title')}
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3 text-gray-700">
-                <li className="flex items-start gap-2">
-                  <Info className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
-                  <span>ETA is valid for 2 years or until passport expires</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Info className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
-                  <span>Multiple entries allowed during validity period</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Info className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
-                  <span>Maximum stay of 6 months per visit</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Info className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
-                  <span>Processing time: Usually within 3 working days</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <Info className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
-                  <span>Apply at least 3 days before travel</span>
-                </li>
+                {(t('requirements.important.items', { returnObjects: true }) as string[]).map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <Info className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </CardContent>
           </Card>
 
           {/* Process Timeline */}
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-            Application Process
-          </h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">{t('requirements.process.title')}</h2>
           
           <div className="grid md:grid-cols-3 gap-6 mb-12">
-            <div className="text-center">
+            {(t('requirements.process.steps', { returnObjects: true }) as any[]).map((s, i) => (
+            <div key={i} className="text-center">
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">1</span>
+                <span className="text-2xl font-bold text-blue-600">{i + 1}</span>
               </div>
-              <h3 className="font-semibold text-lg mb-2">Fill Application</h3>
-              <p className="text-gray-600">Complete the online form with your personal and travel information</p>
+              <h3 className="font-semibold text-lg mb-2">{s.title}</h3>
+              <p className="text-gray-600">{s.description}</p>
             </div>
-            
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">2</span>
-              </div>
-              <h3 className="font-semibold text-lg mb-2">Upload Documents</h3>
-              <p className="text-gray-600">Provide passport details and upload a digital photo</p>
-            </div>
-            
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-blue-600">3</span>
-              </div>
-              <h3 className="font-semibold text-lg mb-2">Pay & Submit</h3>
-              <p className="text-gray-600">Pay the fee and receive your ETA via email</p>
-            </div>
+            ))}
           </div>
 
           {/* CTA Section */}
           <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 lg:p-12 text-center">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">
-              Ready to Apply for Your UK ETA?
-            </h2>
-            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">
-              The application process takes approximately 10 minutes to complete.
-              Make sure you have all required documents ready.
-            </p>
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('requirements.cta.title')}</h2>
+            <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">{t('requirements.cta.subtitle')}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
                 onClick={() => navigate('/application')}
                 className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
               >
-                Start Application
+                {t('requirements.cta.start')}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               <Button
@@ -358,22 +241,22 @@ const Requirements = () => {
                 onClick={() => navigate('/track')}
                 className="px-8 py-6 text-lg font-semibold rounded-xl border-2"
               >
-                Track Existing Application
+                {t('requirements.cta.track')}
               </Button>
             </div>
             
             <div className="mt-8 flex items-center justify-center gap-6 text-sm text-gray-600">
               <div className="flex items-center gap-2">
                 <Shield className="w-5 h-5 text-green-600" />
-                <span>SSL Secured</span>
+                <span>{t('requirements.cta.badges.ssl')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="w-5 h-5 text-blue-600" />
-                <span>Save & Resume</span>
+                <span>{t('requirements.cta.badges.save')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-5 h-5 text-purple-600" />
-                <span>Multi-language</span>
+                <span>{t('requirements.cta.badges.multi')}</span>
               </div>
             </div>
           </div>

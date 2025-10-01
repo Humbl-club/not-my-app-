@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { 
   CheckCircle, 
   XCircle, 
@@ -206,11 +207,13 @@ interface LoadingStateProps {
 }
 
 export const LoadingState: React.FC<LoadingStateProps> = ({
-  title = "Processing...",
+  title,
   description,
   progress,
   className
 }) => {
+  const { t } = useTranslation();
+  const resolvedTitle = title || t('feedback.processing');
   return (
     <div className={cn(
       'flex flex-col items-center justify-center p-8 text-center',
@@ -221,7 +224,7 @@ export const LoadingState: React.FC<LoadingStateProps> = ({
         <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-t-blue-600 rounded-full spinner-professional" />
       </div>
       
-      <h3 className="text-xl font-semibold text-gray-900 mb-2">{title}</h3>
+      <h3 className="text-xl font-semibold text-gray-900 mb-2">{resolvedTitle}</h3>
       {description && (
         <p className="text-sm text-gray-600 mb-4 max-w-md">{description}</p>
       )}
@@ -229,7 +232,7 @@ export const LoadingState: React.FC<LoadingStateProps> = ({
       {progress !== undefined && (
         <div className="w-full max-w-xs mt-4">
           <div className="flex justify-between text-xs text-gray-600 mb-1">
-            <span>Progress</span>
+            <span>{t('feedback.progress')}</span>
             <span>{progress}%</span>
           </div>
           <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">

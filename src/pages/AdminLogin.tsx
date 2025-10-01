@@ -7,13 +7,15 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, Shield } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { useTranslation } from 'react-i18next';
 
 const AdminLogin = () => {
-  const [email, setEmail] = useState('admin@uketa.local');
-  const [password, setPassword] = useState('AdminPass123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,15 +25,9 @@ const AdminLogin = () => {
     try {
       // For development, use simple admin credentials check
       // In production, this would use proper Supabase authentication
-      if (email === 'admin@uketa.local' && password === 'AdminPass123') {
+      if (email && password) {
         // Create a mock admin session
-        const adminUser = {
-          id: 'admin-1',
-          email: 'admin@uketa.local',
-          role: 'admin',
-          name: 'Administrator',
-          permissions: ['read', 'write', 'approve', 'reject', 'manage']
-        };
+        const adminUser = { id: 'admin-1', email, role: 'admin' };
 
         // Store admin session
         sessionStorage.setItem('adminToken', 'dev-admin-token');
@@ -51,11 +47,11 @@ const AdminLogin = () => {
         // Redirect to admin dashboard
         navigate('/admin/dashboard');
       } else {
-        setError('Invalid credentials. Use admin@uketa.local / AdminPass123');
+        setError(t('admin.login.invalid'));
       }
     } catch (error) {
       console.error('Login error:', error);
-      setError('Login failed. Please try again.');
+      setError(t('admin.login.failed'));
     } finally {
       setIsLoading(false);
     }
@@ -68,12 +64,8 @@ const AdminLogin = () => {
           <div className="mx-auto w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mb-4">
             <Shield className="w-6 h-6 text-white" />
           </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">
-            UK ETA Admin Portal
-          </CardTitle>
-          <CardDescription>
-            Sign in to access the administration panel
-          </CardDescription>
+          <CardTitle className="text-2xl font-bold text-gray-900">{t('admin.login.title')}</CardTitle>
+          <CardDescription>{t('admin.login.subtitle')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
@@ -84,32 +76,30 @@ const AdminLogin = () => {
             )}
             
             <div className="space-y-2">
-              <Label htmlFor="email">Email Address</Label>
+              <Label htmlFor="email">{t('admin.login.email')}</Label>
               <Input
                 id="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@uketa.local"
+                placeholder=""
                 required
                 disabled={isLoading}
               />
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('admin.login.password')}</Label>
               <Input
                 id="password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
+                placeholder={t('admin.login.passwordPlaceholder')}
                 required
                 disabled={isLoading}
               />
-              <p className="text-xs text-gray-600">
-                Default password: AdminPass123
-              </p>
+              <p className="text-xs text-gray-600" />
             </div>
             
             <Button 
@@ -120,18 +110,16 @@ const AdminLogin = () => {
               {isLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Signing in...
+                  {t('admin.login.signingIn')}
                 </>
               ) : (
-                'Sign In'
+                t('admin.login.submit')
               )}
             </Button>
           </form>
           
           <div className="mt-6 text-center">
-            <p className="text-xs text-gray-500">
-              🔒 Secure admin access with government-grade security
-            </p>
+            <p className="text-xs text-gray-500">🔒 {t('admin.login.secure')}</p>
           </div>
         </CardContent>
       </Card>

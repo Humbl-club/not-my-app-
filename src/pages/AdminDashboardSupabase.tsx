@@ -29,6 +29,7 @@ import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { AdminFileManager } from '@/components/AdminFileManager';
 import { AdminApplicationExport } from '@/components/AdminApplicationExport';
+import { useTranslation } from 'react-i18next';
 
 interface ApplicationWithApplicants {
   id: string;
@@ -63,6 +64,7 @@ interface DashboardStats {
 
 const AdminDashboardSupabase = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [stats, setStats] = useState<DashboardStats>({
     total: 0,
     draft: 0,
@@ -118,7 +120,7 @@ const AdminDashboardSupabase = () => {
       ]);
     } catch (error) {
       console.error('Error loading dashboard data:', error);
-      toast.error('Failed to load dashboard data');
+      toast.error(t('admin.dashboard.toasts.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -193,11 +195,11 @@ const AdminDashboardSupabase = () => {
       
       if (error) throw error;
       
-      toast.success(`Application status updated to ${newStatus}`);
+      toast.success(t('admin.dashboard.toasts.statusUpdated', { status: newStatus }));
       await loadData();
     } catch (error) {
       console.error('Error updating status:', error);
-      toast.error('Failed to update application status');
+      toast.error(t('admin.dashboard.toasts.statusFailed'));
     }
   };
 
@@ -224,13 +226,13 @@ const AdminDashboardSupabase = () => {
       });
 
       if (response.ok) {
-        toast.success('Email sent successfully');
+        toast.success(t('admin.dashboard.toasts.emailSent'));
       } else {
-        throw new Error('Failed to send email');
+        throw new Error(t('admin.dashboard.toasts.emailFailed'));
       }
     } catch (error) {
       console.error('Error sending email:', error);
-      toast.error('Failed to send email');
+      toast.error(t('admin.dashboard.toasts.emailFailed'));
     }
   };
 
@@ -253,10 +255,10 @@ const AdminDashboardSupabase = () => {
       a.click();
       document.body.removeChild(a);
       
-      toast.success('Data exported successfully');
+      toast.success(t('admin.dashboard.toasts.exportSuccess'));
     } catch (error) {
       console.error('Error exporting data:', error);
-      toast.error('Failed to export data');
+      toast.error(t('admin.dashboard.toasts.exportFailed'));
     }
   };
 
@@ -324,8 +326,8 @@ const AdminDashboardSupabase = () => {
             <div className="flex items-center gap-3">
               <Shield className="w-8 h-8 text-blue-600" />
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-                <p className="text-sm text-gray-600">UK ETA Gateway Management</p>
+                <h1 className="text-2xl font-bold text-gray-900">{t('admin.dashboard.title')}</h1>
+                <p className="text-sm text-gray-600">{t('admin.dashboard.subtitle')}</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -336,7 +338,7 @@ const AdminDashboardSupabase = () => {
                 className="flex items-center gap-2"
               >
                 <RefreshCw className="w-4 h-4" />
-                Refresh
+                {t('admin.dashboard.refresh')}
               </Button>
               <Button
                 variant="outline"
@@ -345,16 +347,11 @@ const AdminDashboardSupabase = () => {
                 className="flex items-center gap-2"
               >
                 <Download className="w-4 h-4" />
-                Export
+                {t('admin.dashboard.exportCsv')}
               </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleLogout}
-                className="flex items-center gap-2 text-red-600 hover:text-red-700"
-              >
+              <Button variant="ghost" size="sm" onClick={handleLogout} className="flex items-center gap-2 text-red-600 hover:text-red-700">
                 <LogOut className="w-4 h-4" />
-                Logout
+                {t('admin.dashboard.logout')}
               </Button>
             </div>
           </div>
@@ -431,7 +428,7 @@ const AdminDashboardSupabase = () => {
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                   <Input
-                    placeholder="Search by reference, email, name, or passport..."
+                    placeholder={t('admin.dashboard.filters.searchPlaceholder')}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     className="pl-10"
@@ -440,15 +437,15 @@ const AdminDashboardSupabase = () => {
               </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
                 <SelectTrigger className="w-[200px]">
-                  <SelectValue placeholder="Filter by status" />
+                  <SelectValue placeholder={t('admin.dashboard.filters.status')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Status</SelectItem>
-                  <SelectItem value="draft">Draft</SelectItem>
-                  <SelectItem value="submitted">Submitted</SelectItem>
-                  <SelectItem value="processing">Processing</SelectItem>
-                  <SelectItem value="approved">Approved</SelectItem>
-                  <SelectItem value="rejected">Rejected</SelectItem>
+                  <SelectItem value="all">{t('admin.dashboard.filters.all')}</SelectItem>
+                  <SelectItem value="draft">{t('admin.dashboard.filters.options.draft')}</SelectItem>
+                  <SelectItem value="submitted">{t('admin.dashboard.filters.options.submitted')}</SelectItem>
+                  <SelectItem value="processing">{t('admin.dashboard.filters.options.processing')}</SelectItem>
+                  <SelectItem value="approved">{t('admin.dashboard.filters.options.approved')}</SelectItem>
+                  <SelectItem value="rejected">{t('admin.dashboard.filters.options.rejected')}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -458,7 +455,7 @@ const AdminDashboardSupabase = () => {
         {/* Applications Table */}
         <Card>
           <CardHeader>
-            <CardTitle>Applications</CardTitle>
+            <CardTitle>{t('admin.dashboard.table.title')}</CardTitle>
           </CardHeader>
           <CardContent>
             {loading ? (
@@ -468,20 +465,20 @@ const AdminDashboardSupabase = () => {
             ) : filteredApplications.length === 0 ? (
               <div className="text-center py-12">
                 <AlertCircle className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                <p className="text-gray-500">No applications found</p>
+                <p className="text-gray-500">{t('admin.dashboard.table.empty')}</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
                     <tr className="border-b">
-                      <th className="text-left p-3 font-medium text-gray-700">Reference</th>
-                      <th className="text-left p-3 font-medium text-gray-700">Applicant</th>
-                      <th className="text-left p-3 font-medium text-gray-700">Email</th>
-                      <th className="text-left p-3 font-medium text-gray-700">Status</th>
-                      <th className="text-left p-3 font-medium text-gray-700">Payment</th>
-                      <th className="text-left p-3 font-medium text-gray-700">Submitted</th>
-                      <th className="text-left p-3 font-medium text-gray-700">Actions</th>
+                      <th className="text-left p-3 font-medium text-gray-700">{t('admin.dashboard.table.reference')}</th>
+                      <th className="text-left p-3 font-medium text-gray-700">{t('admin.dashboard.table.applicant')}</th>
+                      <th className="text-left p-3 font-medium text-gray-700">{t('admin.dashboard.table.email')}</th>
+                      <th className="text-left p-3 font-medium text-gray-700">{t('admin.dashboard.table.status')}</th>
+                      <th className="text-left p-3 font-medium text-gray-700">{t('admin.dashboard.table.payment')}</th>
+                      <th className="text-left p-3 font-medium text-gray-700">{t('admin.dashboard.table.submitted')}</th>
+                      <th className="text-left p-3 font-medium text-gray-700">{t('admin.dashboard.table.actions')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -496,12 +493,10 @@ const AdminDashboardSupabase = () => {
                               <p className="font-medium">
                                 {application.applicants[0].first_name} {application.applicants[0].last_name}
                               </p>
-                              <p className="text-sm text-gray-500">
-                                {application.applicants.length > 1 && `+${application.applicants.length - 1} more`}
-                              </p>
+                              <p className="text-sm text-gray-500">{application.applicants.length > 1 && t('admin.dashboard.table.more', { count: application.applicants.length - 1 })}</p>
                             </div>
                           ) : (
-                            <span className="text-gray-400">No applicant data</span>
+                            <span className="text-gray-400">{t('admin.dashboard.table.noApplicant')}</span>
                           )}
                         </td>
                         <td className="p-3">
@@ -513,15 +508,13 @@ const AdminDashboardSupabase = () => {
                           </Badge>
                         </td>
                         <td className="p-3">
-                          <Badge className={getPaymentStatusColor(application.payment_status)}>
-                            {application.payment_status || 'N/A'}
-                          </Badge>
+                          <Badge className={getPaymentStatusColor(application.payment_status)}>{application.payment_status || t('admin.dashboard.table.na')}</Badge>
                         </td>
                         <td className="p-3">
                           <span className="text-sm">
                             {application.submitted_at 
                               ? format(new Date(application.submitted_at), 'MMM dd, yyyy')
-                              : 'Not submitted'}
+                              : t('admin.dashboard.modal.notProvided')}
                           </span>
                         </td>
                         <td className="p-3">
@@ -530,7 +523,7 @@ const AdminDashboardSupabase = () => {
                               size="sm"
                               variant="ghost"
                               onClick={() => setSelectedApplication(application)}
-                              title="View Details"
+                              title={t('admin.dashboard.modal.view')}
                             >
                               <Eye className="w-4 h-4" />
                             </Button>
@@ -546,18 +539,18 @@ const AdminDashboardSupabase = () => {
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
-                                <SelectItem value="draft">Draft</SelectItem>
-                                <SelectItem value="submitted">Submitted</SelectItem>
-                                <SelectItem value="processing">Processing</SelectItem>
-                                <SelectItem value="approved">Approved</SelectItem>
-                                <SelectItem value="rejected">Rejected</SelectItem>
+                                <SelectItem value="draft">{t('admin.dashboard.filters.options.draft')}</SelectItem>
+                                <SelectItem value="submitted">{t('admin.dashboard.filters.options.submitted')}</SelectItem>
+                                <SelectItem value="processing">{t('admin.dashboard.filters.options.processing')}</SelectItem>
+                                <SelectItem value="approved">{t('admin.dashboard.filters.options.approved')}</SelectItem>
+                                <SelectItem value="rejected">{t('admin.dashboard.filters.options.rejected')}</SelectItem>
                               </SelectContent>
                             </Select>
                             <Button
                               size="sm"
                               variant="ghost"
                               onClick={() => sendEmail(application.id, 'status_update')}
-                              title="Send Email"
+                              title={t('admin.dashboard.modal.sendEmail')}
                             >
                               <Mail className="w-4 h-4" />
                             </Button>
@@ -573,27 +566,20 @@ const AdminDashboardSupabase = () => {
             {/* Pagination */}
             {totalCount > itemsPerPage && (
               <div className="flex items-center justify-between mt-4">
-                <p className="text-sm text-gray-600">
-                  Showing {((currentPage - 1) * itemsPerPage) + 1} to{' '}
-                  {Math.min(currentPage * itemsPerPage, totalCount)} of {totalCount} applications
-                </p>
+                <p className="text-sm text-gray-600">{t('admin.dashboard.pagination.showing', { from: ((currentPage - 1) * itemsPerPage) + 1, to: Math.min(currentPage * itemsPerPage, totalCount), total: totalCount })}</p>
                 <div className="flex gap-2">
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
                     disabled={currentPage === 1}
-                  >
-                    Previous
-                  </Button>
+                  >{t('admin.dashboard.pagination.previous')}</Button>
                   <Button
                     size="sm"
                     variant="outline"
                     onClick={() => setCurrentPage(p => p + 1)}
                     disabled={currentPage * itemsPerPage >= totalCount}
-                  >
-                    Next
-                  </Button>
+                  >{t('admin.dashboard.pagination.next')}</Button>
                 </div>
               </div>
             )}
@@ -607,7 +593,7 @@ const AdminDashboardSupabase = () => {
           <Card className="max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle>Application Details</CardTitle>
+                <CardTitle>{t('admin.dashboard.modal.title')}</CardTitle>
                 <Button
                   size="sm"
                   variant="ghost"
@@ -621,11 +607,11 @@ const AdminDashboardSupabase = () => {
               <div className="space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm text-gray-600">Reference Number</p>
+                    <p className="text-sm text-gray-600">{t('admin.dashboard.modal.reference')}</p>
                     <p className="font-mono font-semibold">{selectedApplication.reference_number}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Status</p>
+                    <p className="text-sm text-gray-600">{t('admin.dashboard.modal.status')}</p>
                     <Badge className={getStatusColor(selectedApplication.status)}>
                       {selectedApplication.status}
                     </Badge>
@@ -633,15 +619,15 @@ const AdminDashboardSupabase = () => {
                 </div>
                 
                 <div>
-                  <p className="text-sm text-gray-600 mb-3">Applicants</p>
+                  <p className="text-sm text-gray-600 mb-3">{t('admin.dashboard.modal.applicants')}</p>
                   <div className="space-y-4">
                     {selectedApplication.applicants?.map((applicant) => (
                       <div key={applicant.id} className="border border-gray-200 rounded-lg p-4 space-y-4">
                         <div className="flex justify-between items-start">
                           <div>
                             <p className="font-medium text-lg">{applicant.first_name} {applicant.last_name}</p>
-                            <p className="text-sm text-gray-600">Passport: {applicant.passport_number}</p>
-                            <p className="text-sm text-gray-600">Email: {applicant.email || 'Not provided'}</p>
+                            <p className="text-sm text-gray-600">{t('admin.dashboard.modal.passport')}: {applicant.passport_number}</p>
+                            <p className="text-sm text-gray-600">{t('admin.dashboard.modal.email')}: {applicant.email || t('admin.dashboard.modal.notProvided')}</p>
                           </div>
                           <AdminApplicationExport 
                             application={selectedApplication} 
@@ -660,31 +646,31 @@ const AdminDashboardSupabase = () => {
                 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-sm text-gray-600">Payment</p>
+                    <p className="text-sm text-gray-600">{t('admin.dashboard.modal.payment')}</p>
                     <p className="font-semibold">£{(selectedApplication.payment_amount || 0) / 100}</p>
                     <Badge className={getPaymentStatusColor(selectedApplication.payment_status)}>
-                      {selectedApplication.payment_status || 'N/A'}
+                      {selectedApplication.payment_status || t('admin.dashboard.modal.notProvided')}
                     </Badge>
                   </div>
                   <div>
-                    <p className="text-sm text-gray-600">Application Type</p>
+                    <p className="text-sm text-gray-600">{t('admin.dashboard.modal.applicationType')}</p>
                     <p className="capitalize">{selectedApplication.application_type || 'individual'}</p>
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p className="text-gray-600">Created</p>
+                    <p className="text-gray-600">{t('admin.dashboard.modal.created')}</p>
                     <p>{format(new Date(selectedApplication.created_at), 'PPp')}</p>
                   </div>
                   <div>
-                    <p className="text-gray-600">Last Updated</p>
+                    <p className="text-gray-600">{t('admin.dashboard.modal.updated')}</p>
                     <p>{format(new Date(selectedApplication.updated_at), 'PPp')}</p>
                   </div>
                   {selectedApplication.submitted_at && (
                     <>
                       <div>
-                        <p className="text-gray-600">Submitted</p>
+                        <p className="text-gray-600">{t('admin.dashboard.modal.submitted')}</p>
                         <p>{format(new Date(selectedApplication.submitted_at), 'PPp')}</p>
                       </div>
                     </>

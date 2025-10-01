@@ -16,7 +16,8 @@
     "supabase:types": "npx supabase gen types typescript --local > src/types/supabase.ts",
     "supabase:status": "npx supabase status",
     "db:migrate": "npx supabase migration new",
-    "db:setup": "./setup-supabase.sh"
+    "db:setup": "./setup-supabase.sh",
+    "check:i18n": "node scripts/check-i18n.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -61,7 +62,6 @@
     "dompurify": "^3.2.6",
     "dotenv": "^17.2.1",
     "embla-carousel-react": "^8.6.0",
-    "face-api.js": "^0.22.2",
     "framer-motion": "^12.23.12",
     "html2canvas": "^1.4.1",
     "i18next": "^25.3.2",
@@ -84,7 +84,6 @@
     "sonner": "^1.7.4",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
-    "tesseract.js": "^6.0.1",
     "vaul": "^0.9.9",
     "zod": "^3.25.76"
   },

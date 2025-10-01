@@ -19,6 +19,7 @@ import {
 import { cn } from '@/lib/utils';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { t } from '@/i18n/translations';
+import { useTranslation } from 'react-i18next';
 import { LanguageService } from '@/services/languageService';
 
 interface NavItem {
@@ -30,6 +31,7 @@ interface NavItem {
 }
 
 export const MobileNav: React.FC = () => {
+  const { t: ti18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [currentLang, setCurrentLang] = useState('en');
   const navigate = useNavigate();
@@ -322,7 +324,7 @@ export const MobileNav: React.FC = () => {
                 {/* Footer */}
                 <div className="pt-6 border-t">
                   <div className="flex items-center justify-between text-xs text-gray-500">
-                    <span>© 2025 UK ETA Gateway</span>
+                    <span>{ti18n('footer.bottom.copy', { year: new Date().getFullYear() })}</span>
                     <span>v1.0.0</span>
                   </div>
                 </div>

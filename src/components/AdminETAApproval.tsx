@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -45,6 +46,7 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
   application,
   onApprovalComplete
 }) => {
+  const { t } = useTranslation();
   const [selectedApplicants, setSelectedApplicants] = useState<string[]>([]);
   const [approvalNotes, setApprovalNotes] = useState('');
   const [processing, setProcessing] = useState(false);
@@ -60,7 +62,7 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
 
   const handleApproveAndDeliver = async () => {
     if (selectedApplicants.length === 0) {
-      toast.error('Please select at least one applicant to approve');
+      toast.error(t('admin.etaApproval.errors.selectOne'));
       return;
     }
 
@@ -78,23 +80,20 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
       if (result.success && result.etaDocuments) {
         setEtaDocuments(result.etaDocuments);
         
-        toast.success(
-          `✅ Successfully approved and delivered ${result.etaDocuments.length} ETA(s)`,
-          {
-            description: `Documents have been automatically added to ${application.userEmail}'s dashboard`,
-            duration: 5000
-          }
-        );
+        toast.success(t('admin.etaApproval.success.title', { count: result.etaDocuments.length }), {
+          description: t('admin.etaApproval.success.description', { email: application.userEmail }),
+          duration: 5000,
+        });
 
         if (onApprovalComplete) {
           onApprovalComplete();
         }
       } else {
-        toast.error(result.error || 'Failed to process approval');
+        toast.error(result.error || t('admin.etaApproval.errors.processFailed'));
       }
     } catch (error: any) {
       console.error('Approval error:', error);
-      toast.error('Failed to approve application');
+      toast.error(t('admin.etaApproval.errors.approveFailed'));
     } finally {
       setProcessing(false);
     }
@@ -115,7 +114,7 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-green-800">
             <CheckCircle className="h-5 w-5" />
-            ETAs Delivered Successfully
+            {t('admin.etaApproval.deliveredTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -123,9 +122,7 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
             <CheckCircle className="h-4 w-4 text-green-600" />
             <AlertDescription>
               <div className="space-y-2">
-                <p className="font-medium">
-                  {etaDocuments.length} ETA document(s) have been:
-                </p>
+                <p className="font-medium">{t('admin.etaApproval.deliveredCount', { count: etaDocuments.length })}</p>
                 <ul className="list-disc list-inside text-sm space-y-1">
                   <li>Generated with unique ETA numbers</li>
                   <li>Automatically added to client's dashboard</li>
@@ -156,9 +153,7 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
           </div>
 
           <div className="pt-2">
-            <p className="text-sm text-gray-600">
-              The client can now log into their dashboard to view and download these documents.
-            </p>
+            <p className="text-sm text-gray-600">{t('admin.etaApproval.deliveredNote')}</p>
           </div>
         </CardContent>
       </Card>
@@ -168,22 +163,22 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Approve & Deliver ETAs</CardTitle>
+        <CardTitle>{t('admin.etaApproval.title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {/* Application Info */}
         <div className="p-3 bg-gray-50 rounded-lg">
           <div className="text-sm space-y-1">
             <div className="flex justify-between">
-              <span className="text-gray-600">Reference:</span>
+              <span className="text-gray-600">{t('admin.etaApproval.reference')}</span>
               <span className="font-mono">{application.referenceNumber}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Client Email:</span>
+              <span className="text-gray-600">{t('admin.etaApproval.clientEmail')}</span>
               <span>{application.userEmail}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600">Current Status:</span>
+              <span className="text-gray-600">{t('admin.etaApproval.currentStatus')}</span>
               <Badge variant="outline">{application.status}</Badge>
             </div>
           </div>
@@ -191,7 +186,7 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
 
         {/* Applicant Selection */}
         <div className="space-y-3">
-          <p className="text-sm font-medium">Select Applicants to Approve:</p>
+          <p className="text-sm font-medium">{t('admin.etaApproval.selectApplicants')}</p>
           {application.applicants.map((applicant) => (
             <div
               key={applicant.id}
@@ -228,7 +223,7 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
 
         {/* Approval Notes */}
         <div className="space-y-2">
-          <p className="text-sm font-medium">Admin Notes (Optional):</p>
+          <p className="text-sm font-medium">{t('admin.etaApproval.notes')}</p>
           <Textarea
             placeholder="Any notes about this approval..."
             value={approvalNotes}
@@ -241,12 +236,12 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
         <Alert>
           <AlertCircle className="h-4 w-4" />
           <AlertDescription className="text-sm">
-            Approving will:
+            {t('admin.etaApproval.approvingWill')}
             <ul className="list-disc list-inside mt-1 text-xs">
-              <li>Generate official ETA documents with 2-year validity</li>
-              <li>Automatically add them to the client's dashboard</li>
-              <li>Send email notification to {application.userEmail}</li>
-              <li>Allow immediate download by the client</li>
+              <li>{t('admin.etaApproval.bullets.validity')}</li>
+              <li>{t('admin.etaApproval.bullets.addToDashboard')}</li>
+              <li>{t('admin.etaApproval.bullets.email', { email: application.userEmail })}</li>
+              <li>{t('admin.etaApproval.bullets.immediateDownload')}</li>
             </ul>
           </AlertDescription>
         </Alert>
@@ -261,18 +256,18 @@ export const AdminETAApproval: React.FC<AdminETAApprovalProps> = ({
             {processing ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Processing...
+                {t('admin.etaApproval.processing')}
               </>
             ) : (
               <>
                 <Send className="mr-2 h-4 w-4" />
-                Approve & Deliver ETAs ({selectedApplicants.length})
+                {t('admin.etaApproval.approveButton', { count: selectedApplicants.length })}
               </>
             )}
           </Button>
           <Button variant="outline" disabled={processing}>
             <XCircle className="mr-2 h-4 w-4" />
-            Reject
+            {t('admin.etaApproval.reject')}
           </Button>
         </div>
       </CardContent>

@@ -1,24 +1,18 @@
 import React from 'react';
 import { SEOHead } from '@/components/SEOHead';
+import { useTranslation } from 'react-i18next';
 
 const Embassies: React.FC = () => {
-  const offices = [
-    { name: 'Find UK Embassies and Consulates', url: 'https://www.gov.uk/world/embassies' },
-    { name: 'Find Foreign Embassies in the UK', url: 'https://www.gov.uk/government/publications/foreign-embassies-in-the-uk' }
-  ];
+  const { t } = useTranslation();
+  const offices = (t('embassies.links', { returnObjects: true }) as { name: string; url: string }[]) || [];
 
   return (
     <div className="min-h-screen bg-white">
-      <SEOHead
-        title="Embassy Contacts | UK Embassies & Consulates Worldwide"
-        description="Find official contact details for UK embassies, high commissions, and consulates worldwide with links to GOV.UK directories."
-        keywords="UK embassy contacts, UK consulate contact, British embassy worldwide, contact embassy UK"
-        type="article"
-      />
+      <SEOHead title={t('embassies.seo.title')} description={t('embassies.seo.description')} keywords={t('embassies.seo.keywords')} type="article" />
 
       <div className="container mx-auto px-4 py-10 max-w-4xl">
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">Embassy Contacts</h1>
-        <p className="text-gray-600 mb-6">Use the official GOV.UK directories below to locate the correct UK embassy, high commission, or consulate for your country.</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-4">{t('embassies.title')}</h1>
+        <p className="text-gray-600 mb-6">{t('embassies.intro')}</p>
 
         <ul className="list-disc pl-6 space-y-3">
           {offices.map(o => (
@@ -28,11 +22,10 @@ const Embassies: React.FC = () => {
           ))}
         </ul>
 
-        <p className="text-gray-600 mt-8">Tip: Have your passport and application reference handy when contacting an office.</p>
+        <p className="text-gray-600 mt-8">{t('embassies.tip')}</p>
       </div>
     </div>
   );
 };
 
 export default Embassies;
-

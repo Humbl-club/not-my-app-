@@ -71,16 +71,12 @@ export const VisaStorage = ({ visas = mockVisas }: VisaStorageProps) => {
       {/* Storage Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">
-            {t('visaStorage.title', 'Digital Visa Wallet')}
-          </h2>
-          <p className="text-muted-foreground">
-            {t('visaStorage.subtitle', 'Securely store and access your electronic visas')}
-          </p>
+          <h2 className="text-2xl font-bold text-foreground">{t('visaStorage.title')}</h2>
+          <p className="text-muted-foreground">{t('visaStorage.subtitle')}</p>
         </div>
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Shield className="h-4 w-4 text-success" />
-          <span>{t('visaStorage.secured', 'End-to-end encrypted')}</span>
+          <span>{t('visaStorage.secured')}</span>
         </div>
       </div>
 
@@ -108,7 +104,7 @@ export const VisaStorage = ({ visas = mockVisas }: VisaStorageProps) => {
                     </div>
                   </div>
                   <Badge className={`${getStatusColor(visa.status)} border`}>
-                    {t(`visaStorage.status.${visa.status}`, visa.status)}
+                    {t(`visaStorage.status.${visa.status}`)}
                   </Badge>
                 </div>
               </CardHeader>
@@ -118,25 +114,25 @@ export const VisaStorage = ({ visas = mockVisas }: VisaStorageProps) => {
                 <div className="grid grid-cols-2 gap-4 p-4 bg-secondary/20 rounded-lg">
                   <div>
                     <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      {t('visaStorage.applicant', 'Applicant')}
+                      {t('visaStorage.applicant')}
                     </label>
                     <p className="font-medium">{visa.applicant}</p>
                   </div>
                   <div>
                     <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      {t('visaStorage.issueDate', 'Issue Date')}
+                      {t('visaStorage.issueDate')}
                     </label>
                     <p className="font-medium">{new Date(visa.issueDate).toLocaleDateString()}</p>
                   </div>
                   <div>
                     <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      {t('visaStorage.expiryDate', 'Expires')}
+                      {t('visaStorage.expiryDate')}
                     </label>
                     <p className="font-medium">{new Date(visa.expiryDate).toLocaleDateString()}</p>
                   </div>
                   <div>
                     <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-                      {t('visaStorage.validity', 'Validity')}
+                      {t('visaStorage.validity')}
                     </label>
                     <p className={`font-medium ${
                       daysUntilExpiry < 0 ? 'text-destructive' :
@@ -144,10 +140,10 @@ export const VisaStorage = ({ visas = mockVisas }: VisaStorageProps) => {
                       'text-success'
                     }`}>
                       {daysUntilExpiry < 0 
-                        ? t('visaStorage.expired', 'Expired') 
+                        ? t('visaStorage.expired') 
                         : daysUntilExpiry < 30 
-                        ? t('visaStorage.expiringSoon', `${daysUntilExpiry} days left`)
-                        : t('visaStorage.valid', 'Valid')
+                        ? t('visaStorage.expiringSoon', { days: daysUntilExpiry })
+                        : t('visaStorage.valid')
                       }
                     </p>
                   </div>
@@ -157,11 +153,11 @@ export const VisaStorage = ({ visas = mockVisas }: VisaStorageProps) => {
                 <div className="flex gap-2">
                   <Button size="sm" variant="outline" className="flex-1">
                     <Download className="h-3 w-3 mr-2" />
-                    {t('visaStorage.download', 'Download')}
+                    {t('visaStorage.download')}
                   </Button>
                   <Button size="sm" variant="outline" className="flex-1">
                     <QrCode className="h-3 w-3 mr-2" />
-                    {t('visaStorage.qrCode', 'QR Code')}
+                    {t('visaStorage.qrCode')}
                   </Button>
                   <Button size="sm" variant="outline">
                     <Eye className="h-3 w-3" />
@@ -174,9 +170,7 @@ export const VisaStorage = ({ visas = mockVisas }: VisaStorageProps) => {
                 {/* Security Notice */}
                 <div className="flex items-center gap-2 p-3 bg-primary/5 rounded-lg border border-primary/20">
                   <Lock className="h-4 w-4 text-primary flex-shrink-0" />
-                  <p className="text-xs text-primary">
-                    {t('visaStorage.securityNotice', 'This document is digitally signed and encrypted for your security')}
-                  </p>
+                  <p className="text-xs text-primary">{t('visaStorage.securityNotice')}</p>
                 </div>
               </CardContent>
             </Card>
@@ -191,14 +185,10 @@ export const VisaStorage = ({ visas = mockVisas }: VisaStorageProps) => {
             <div className="h-16 w-16 bg-muted/10 rounded-full flex items-center justify-center mx-auto mb-4">
               <FileCheck className="h-8 w-8 text-muted-foreground" />
             </div>
-            <h3 className="font-semibold mb-2">
-              {t('visaStorage.empty.title', 'No visas stored yet')}
-            </h3>
-            <p className="text-muted-foreground mb-4">
-              {t('visaStorage.empty.description', 'Your approved visas will appear here for secure storage and easy access')}
-            </p>
+            <h3 className="font-semibold mb-2">{t('visaStorage.empty.title')}</h3>
+            <p className="text-muted-foreground mb-4">{t('visaStorage.empty.description')}</p>
             <Button>
-              {t('visaStorage.empty.action', 'Apply for Your First Visa')}
+              {t('visaStorage.empty.action')}
             </Button>
           </CardContent>
         </Card>

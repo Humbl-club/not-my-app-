@@ -33,7 +33,7 @@ interface ReminderSystemProps {
   reminders?: Reminder[];
 }
 
-export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProps) => {
+export const ReminderSystem = ({ reminders = [] }: ReminderSystemProps) => {
   const { t } = useTranslation();
   const [notificationSettings, setNotificationSettings] = useState({
     email: true,
@@ -78,12 +78,12 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
     const diffTime = reminderDate.getTime() - now.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     
-    if (diffDays < 0) return t('reminders.overdue', 'Overdue');
-    if (diffDays === 0) return t('reminders.today', 'Today');
-    if (diffDays === 1) return t('reminders.tomorrow', 'Tomorrow');
-    if (diffDays < 7) return t('reminders.inDays', `In ${diffDays} days`);
-    if (diffDays < 30) return t('reminders.inWeeks', `In ${Math.ceil(diffDays / 7)} weeks`);
-    return t('reminders.inMonths', `In ${Math.ceil(diffDays / 30)} months`);
+    if (diffDays < 0) return t('reminders.overdue');
+    if (diffDays === 0) return t('reminders.today');
+    if (diffDays === 1) return t('reminders.tomorrow');
+    if (diffDays < 7) return t('reminders.inDays', { days: diffDays });
+    if (diffDays < 30) return t('reminders.inWeeks', { weeks: Math.ceil(diffDays / 7) });
+    return t('reminders.inMonths', { months: Math.ceil(diffDays / 30) });
   };
 
   return (
@@ -91,24 +91,18 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
       {/* Reminder Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-foreground">
-            {t('reminders.title', 'Smart Reminders')}
-          </h2>
-          <p className="text-muted-foreground">
-            {t('reminders.subtitle', 'Never miss important visa deadlines and travel dates')}
-          </p>
+          <h2 className="text-2xl font-bold text-foreground">{t('reminders.title')}</h2>
+          <p className="text-muted-foreground">{t('reminders.subtitle')}</p>
         </div>
         <Button variant="outline" className="flex items-center gap-2">
           <Settings className="h-4 w-4" />
-          {t('reminders.settings', 'Settings')}
+          {t('reminders.settings')}
         </Button>
       </div>
 
       {/* Active Reminders */}
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">
-          {t('reminders.active', 'Active Reminders')}
-        </h3>
+        <h3 className="text-lg font-semibold">{t('reminders.active')}</h3>
         
         {reminders.filter(r => r.status === 'active').map((reminder) => (
           <Card key={reminder.id} className="hover-lift animate-fade-in">
@@ -123,7 +117,7 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
                     <div className="flex items-center gap-2 mb-1">
                       <h4 className="font-semibold">{reminder.title}</h4>
                       <Badge className={`${getPriorityColor(reminder.priority)} border text-xs`}>
-                        {t(`reminders.priority.${reminder.priority}`, reminder.priority)}
+                        {t(`reminders.priority.${reminder.priority}`)}
                       </Badge>
                     </div>
                     <p className="text-sm text-muted-foreground mb-2">
@@ -141,16 +135,14 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
                       </div>
                       {reminder.visaId && (
                         <div className="flex items-center gap-1">
-                          <span>Visa: {reminder.visaId}</span>
+                          <span>{t('reminders.visaLabel', { id: reminder.visaId })}</span>
                         </div>
                       )}
                     </div>
 
                     {/* Notification Channels */}
                     <div className="flex items-center gap-2 mt-3">
-                      <span className="text-xs text-muted-foreground">
-                        {t('reminders.notifyVia', 'Notify via:')}
-                      </span>
+                      <span className="text-xs text-muted-foreground">{t('reminders.notifyVia')}</span>
                       {reminder.channels.map((channel) => (
                         <Badge key={channel} variant="outline" className="text-xs">
                           {channel === 'email' && <Mail className="h-3 w-3 mr-1" />}
@@ -164,12 +156,8 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
                 </div>
 
                 <div className="flex gap-2 ml-4">
-                  <Button size="sm" variant="outline">
-                    {t('reminders.snooze', 'Snooze')}
-                  </Button>
-                  <Button size="sm" variant="outline">
-                    {t('reminders.done', 'Done')}
-                  </Button>
+                  <Button size="sm" variant="outline">{t('reminders.snooze')}</Button>
+                  <Button size="sm" variant="outline">{t('reminders.done')}</Button>
                 </div>
               </div>
             </CardContent>
@@ -182,20 +170,18 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Settings className="h-5 w-5" />
-            {t('reminders.settingsTitle', 'Notification Preferences')}
+            {t('reminders.settingsTitle')}
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Notification Channels */}
           <div>
-            <h4 className="font-medium mb-4">
-              {t('reminders.channels', 'Notification Channels')}
-            </h4>
+            <h4 className="font-medium mb-4">{t('reminders.channels')}</h4>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Mail className="h-4 w-4 text-muted-foreground" />
-                  <span>{t('reminders.email', 'Email Notifications')}</span>
+                  <span>{t('reminders.email')}</span>
                 </div>
                 <Switch 
                   checked={notificationSettings.email}
@@ -208,7 +194,7 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <MessageSquare className="h-4 w-4 text-muted-foreground" />
-                  <span>{t('reminders.sms', 'SMS Notifications')}</span>
+                  <span>{t('reminders.sms')}</span>
                 </div>
                 <Switch 
                   checked={notificationSettings.sms}
@@ -221,7 +207,7 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <Bell className="h-4 w-4 text-muted-foreground" />
-                  <span>{t('reminders.push', 'Push Notifications')}</span>
+                  <span>{t('reminders.push')}</span>
                 </div>
                 <Switch 
                   checked={notificationSettings.push}
@@ -235,12 +221,10 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
 
           {/* Timing Settings */}
           <div>
-            <h4 className="font-medium mb-4">
-              {t('reminders.timing', 'Reminder Timing')}
-            </h4>
+            <h4 className="font-medium mb-4">{t('reminders.timing')}</h4>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span>{t('reminders.advance30', '30 days before expiry')}</span>
+                <span>{t('reminders.advance30')}</span>
                 <Switch 
                   checked={notificationSettings.advance30Days}
                   onCheckedChange={(checked) => 
@@ -250,7 +234,7 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
               </div>
               
               <div className="flex items-center justify-between">
-                <span>{t('reminders.advance7', '7 days before expiry')}</span>
+                <span>{t('reminders.advance7')}</span>
                 <Switch 
                   checked={notificationSettings.advance7Days}
                   onCheckedChange={(checked) => 
@@ -260,7 +244,7 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
               </div>
               
               <div className="flex items-center justify-between">
-                <span>{t('reminders.advance1', '1 day before expiry')}</span>
+                <span>{t('reminders.advance1')}</span>
                 <Switch 
                   checked={notificationSettings.advance1Day}
                   onCheckedChange={(checked) => 
@@ -276,7 +260,7 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
       {/* Recent Activity */}
       <Card>
         <CardHeader>
-          <CardTitle>{t('reminders.recent', 'Recent Notifications')}</CardTitle>
+          <CardTitle>{t('reminders.recent')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
@@ -286,7 +270,7 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
                 <div className="flex-1">
                   <p className="text-sm font-medium">{reminder.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    Completed • {new Date(reminder.date).toLocaleDateString()}
+                    {t('reminders.completed')} • {new Date(reminder.date).toLocaleDateString()}
                   </p>
                 </div>
               </div>
@@ -297,50 +281,3 @@ export const ReminderSystem = ({ reminders = mockReminders }: ReminderSystemProp
     </div>
   );
 };
-
-// Mock data for demonstration
-const mockReminders: Reminder[] = [
-  {
-    id: 'rem-001',
-    type: 'expiry',
-    title: 'UK ETA Expiring Soon',
-    description: 'Your UK ETA (ETA-2024-001234) will expire in 30 days',
-    date: '2024-12-31',
-    status: 'active',
-    priority: 'high',
-    visaId: 'ETA-2024-001234',
-    channels: ['email', 'push']
-  },
-  {
-    id: 'rem-002',
-    type: 'renewal',
-    title: 'Renewal Reminder',
-    description: 'Consider renewing your UK ETA before your upcoming trip',
-    date: '2024-11-15',
-    status: 'active',
-    priority: 'medium',
-    visaId: 'ETA-2024-001234',
-    channels: ['email']
-  },
-  {
-    id: 'rem-003',
-    type: 'trip',
-    title: 'Travel Checklist',
-    description: 'Your trip to London is in 7 days. Ensure your ETA is ready',
-    date: '2024-04-01',
-    status: 'active',
-    priority: 'medium',
-    channels: ['email', 'push', 'sms']
-  },
-  {
-    id: 'rem-004',
-    type: 'document',
-    title: 'Document Verification Complete',
-    description: 'Your UK ETA application documents have been verified',
-    date: '2024-03-15',
-    status: 'completed',
-    priority: 'low',
-    visaId: 'ETA-2024-001235',
-    channels: ['email']
-  }
-];

@@ -26,6 +26,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { SimpleSaveService } from '@/services/simpleSaveService';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 interface SavedApplication {
@@ -39,6 +40,7 @@ interface SavedApplication {
 
 const AccountProgressPro: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [savedApplications, setSavedApplications] = useState<SavedApplication[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -57,7 +59,7 @@ const AccountProgressPro: React.FC = () => {
       setSavedApplications(cached);
     } catch (error) {
       console.error('Error loading saved applications:', error);
-      toast.error('Failed to load saved applications');
+      toast.error(t('accountProgress.toasts.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -69,8 +71,8 @@ const AccountProgressPro: React.FC = () => {
       const loaded = SimpleSaveService.loadFromCache(application.id);
       
       if (loaded) {
-        toast.success('Application restored successfully!', {
-          description: `Continuing from ${getStepLabel(application.currentStep)}`
+        toast.success(t('accountProgress.toasts.restored'), {
+          description: t('accountProgress.toasts.continuingFrom', { step: getStepLabel(application.currentStep) })
         });
         
         // Navigate to the appropriate step
@@ -86,19 +88,19 @@ const AccountProgressPro: React.FC = () => {
       }
     } catch (error) {
       console.error('Error resuming application:', error);
-      toast.error('Failed to resume application');
+      toast.error(t('accountProgress.toasts.resumeFailed'));
     }
   };
 
   const deleteApplication = (applicationId: string) => {
-    if (window.confirm('Are you sure you want to delete this saved application? This action cannot be undone.')) {
+    if (window.confirm(t('accountProgress.toasts.confirmDelete'))) {
       try {
         SimpleSaveService.clearSpecific(applicationId);
         loadSavedApplications();
-        toast.success('Application deleted successfully');
+        toast.success(t('accountProgress.toasts.deleted'));
       } catch (error) {
         console.error('Error deleting application:', error);
-        toast.error('Failed to delete application');
+        toast.error(t('accountProgress.toasts.deleteFailed'));
       }
     }
   };
@@ -112,11 +114,11 @@ const AccountProgressPro: React.FC = () => {
   };
 
   const getStepLabel = (step: string) => {
-    if (step.includes('documents')) return 'Document Upload';
-    if (step.includes('applicant')) return 'Personal Information';
-    if (step.includes('payment')) return 'Payment';
-    if (step.includes('review')) return 'Review';
-    return 'Application Management';
+    if (step.includes('documents')) return t('documents.header.title');
+    if (step.includes('applicant')) return t('applicantForm.header');
+    if (step.includes('payment')) return t('payment.title');
+    if (step.includes('review')) return t('review.header.title');
+    return t('applicationManager.title.individual');
   };
 
   const getStepColor = (step: string) => {
@@ -159,7 +161,7 @@ const AccountProgressPro: React.FC = () => {
         <div className="flex items-center justify-center py-32">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading your saved applications...</p>
+            <p className="text-gray-600">{t('accountProgress.loading')}</p>
           </div>
         </div>
         <FooterPro />
@@ -177,28 +179,20 @@ const AccountProgressPro: React.FC = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full mb-4">
               <FolderOpen className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-700">Your Applications</span>
+              <span className="text-sm font-medium text-blue-700">{t('accountProgress.badge')}</span>
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Manage Your Applications
-            </h1>
-            <p className="text-xl text-gray-600">
-              Resume saved applications or start a new UK ETA application
-            </p>
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">{t('accountProgress.title')}</h1>
+            <p className="text-xl text-gray-600">{t('accountProgress.subtitle')}</p>
             
             {/* Quick Stats */}
             <div className="flex justify-center gap-6 mt-6">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-                <span className="text-sm text-gray-600">
-                  <strong>{savedApplications.filter(app => !isExpired(app.expiresAt)).length}</strong> Active
-                </span>
+                <span className="text-sm text-gray-600"><strong>{savedApplications.filter(app => !isExpired(app.expiresAt)).length}</strong> {t('accountProgress.stats.active')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-                <span className="text-sm text-gray-600">
-                  <strong>{savedApplications.filter(app => isExpired(app.expiresAt)).length}</strong> Expired
-                </span>
+                <span className="text-sm text-gray-600"><strong>{savedApplications.filter(app => isExpired(app.expiresAt)).length}</strong> {t('accountProgress.stats.expired')}</span>
               </div>
             </div>
           </div>
@@ -222,7 +216,7 @@ const AccountProgressPro: React.FC = () => {
               className="px-6 py-3 rounded-xl border-2"
             >
               <RefreshCw className="h-5 w-5 mr-2" />
-              Refresh
+              {t('accountProgress.actions.refresh')}
             </Button>
           </div>
 
@@ -233,16 +227,14 @@ const AccountProgressPro: React.FC = () => {
                 <div className="w-20 h-20 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <FileText className="h-10 w-10 text-gray-500" />
                 </div>
-                <h3 className="text-2xl font-bold mb-2">No Saved Applications</h3>
-                <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                  You don't have any saved applications on this device. Start a new application to get your UK ETA.
-                </p>
+                <h3 className="text-2xl font-bold mb-2">{t('accountProgress.empty.title')}</h3>
+                <p className="text-gray-600 mb-8 max-w-md mx-auto">{t('accountProgress.empty.body')}</p>
                 <Button 
                   onClick={() => navigate('/application')}
                   size="lg"
                   className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
                 >
-                  Start Your Application
+                  {t('accountProgress.actions.startNow')}
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </CardContent>
@@ -281,14 +273,11 @@ const AccountProgressPro: React.FC = () => {
                             )}
                           </div>
                           <div>
-                            <CardTitle className="text-xl">
-                              {app.applicantData.length} Applicant{app.applicantData.length !== 1 ? 's' : ''}
-                            </CardTitle>
+                            <CardTitle className="text-xl">{app.applicantData.length} {t('application.applicant')}{app.applicantData.length !== 1 ? 's' : ''}</CardTitle>
                             <CardDescription className="mt-1">
-                              Saved {new Date(app.savedAt).toLocaleDateString('en-GB')} at{' '}
-                              {new Date(app.savedAt).toLocaleTimeString('en-GB', {
-                                hour: '2-digit',
-                                minute: '2-digit'
+                              {t('accountProgress.card.savedAt', {
+                                date: new Date(app.savedAt).toLocaleDateString('en-GB'),
+                                time: new Date(app.savedAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
                               })}
                             </CardDescription>
                           </div>
@@ -302,7 +291,7 @@ const AccountProgressPro: React.FC = () => {
                           )}
                         >
                           <Clock className="h-3 w-3" />
-                          {expired ? 'Expired' : getTimeRemaining(app.expiresAt)}
+                          {expired ? t('accountProgress.card.expired') : getTimeRemaining(app.expiresAt)}
                         </Badge>
                       </div>
                     </CardHeader>
@@ -310,7 +299,7 @@ const AccountProgressPro: React.FC = () => {
                       {/* Progress */}
                       <div>
                         <div className="flex justify-between items-center mb-2">
-                          <span className="text-sm font-medium text-gray-700">Application Progress</span>
+                          <span className="text-sm font-medium text-gray-700">{t('accountProgress.card.progress')}</span>
                           <span className="text-sm font-bold text-gray-900">{app.completionPercentage}%</span>
                         </div>
                         <Progress value={app.completionPercentage} className="h-2" />
@@ -338,7 +327,7 @@ const AccountProgressPro: React.FC = () => {
                             </div>
                           </div>
                           <div>
-                            <p className="text-xs text-gray-500">Last Step</p>
+                            <p className="text-xs text-gray-500">{t('accountProgress.card.lastStep')}</p>
                             <p className="font-semibold">{getStepLabel(app.currentStep)}</p>
                           </div>
                         </div>
@@ -347,7 +336,7 @@ const AccountProgressPro: React.FC = () => {
                       {/* Applicant Names */}
                       {app.applicantData.length > 0 && app.applicantData.some(a => a.firstName) && (
                         <div>
-                          <p className="text-sm text-gray-600 mb-2">Applicants:</p>
+                          <p className="text-sm text-gray-600 mb-2">{t('accountProgress.card.applicants')}</p>
                           <div className="flex flex-wrap gap-2">
                             {app.applicantData.slice(0, 3).map((applicant, index) => (
                               applicant.firstName && (
@@ -358,7 +347,7 @@ const AccountProgressPro: React.FC = () => {
                             ))}
                             {app.applicantData.length > 3 && (
                               <Badge variant="outline" className="bg-white">
-                                +{app.applicantData.length - 3} more
+                                +{app.applicantData.length - 3} {t('accountProgress.card.more')}
                               </Badge>
                             )}
                           </div>
@@ -383,7 +372,7 @@ const AccountProgressPro: React.FC = () => {
                               onClick={() => resumeApplication(app)}
                               className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold rounded-xl"
                             >
-                              Resume Application
+                              {t('accountProgress.card.resume')}
                               <ArrowRight className="h-4 w-4 ml-2" />
                             </Button>
                             <Button 
@@ -402,7 +391,7 @@ const AccountProgressPro: React.FC = () => {
                             className="w-full rounded-xl hover:bg-red-50 hover:border-red-300"
                           >
                             <Trash2 className="h-4 w-4 mr-2 text-red-500" />
-                            Remove Expired Application
+                            {t('accountProgress.card.removeExpired')}
                           </Button>
                         )}
                       </div>
@@ -420,10 +409,8 @@ const AccountProgressPro: React.FC = () => {
                 <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
                   <Shield className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Secure Storage</h3>
-                <p className="text-sm text-gray-600">
-                  Your data is encrypted and stored locally on this device only
-                </p>
+                <h3 className="font-semibold mb-2">{t('accountProgress.info.secure.title')}</h3>
+                <p className="text-sm text-gray-600">{t('accountProgress.info.secure.desc')}</p>
               </CardContent>
             </Card>
 
@@ -432,10 +419,8 @@ const AccountProgressPro: React.FC = () => {
                 <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
                   <Clock className="w-6 h-6 text-purple-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Auto-Save</h3>
-                <p className="text-sm text-gray-600">
-                  Applications are saved for 30 minutes and can be resumed anytime
-                </p>
+                <h3 className="font-semibold mb-2">{t('accountProgress.info.autosave.title')}</h3>
+                <p className="text-sm text-gray-600">{t('accountProgress.info.autosave.desc')}</p>
               </CardContent>
             </Card>
 
@@ -444,10 +429,8 @@ const AccountProgressPro: React.FC = () => {
                 <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
                   <Users className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Multiple Applications</h3>
-                <p className="text-sm text-gray-600">
-                  Save and manage multiple applications simultaneously
-                </p>
+                <h3 className="font-semibold mb-2">{t('accountProgress.info.multiple.title')}</h3>
+                <p className="text-sm text-gray-600">{t('accountProgress.info.multiple.desc')}</p>
               </CardContent>
             </Card>
           </div>
@@ -457,24 +440,11 @@ const AccountProgressPro: React.FC = () => {
             <div className="flex items-start gap-4">
               <Info className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
               <div>
-                <h3 className="font-semibold mb-3">How Save & Resume Works</h3>
+                <h3 className="font-semibold mb-3">{t('accountProgress.help.title')}</h3>
                 <ul className="space-y-2 text-sm text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="w-1 h-1 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                    Applications are automatically saved as you progress
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1 h-1 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                    Data is stored locally for 30 minutes for security
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1 h-1 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                    No account or login required - device-based storage
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="w-1 h-1 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>
-                    Clear your browser data to remove all saved applications
-                  </li>
+                  {(t('accountProgress.help.items', { returnObjects: true }) as string[]).map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2"><span className="w-1 h-1 bg-gray-400 rounded-full mt-2 flex-shrink-0"></span>{item}</li>
+                  ))}
                 </ul>
               </div>
             </div>

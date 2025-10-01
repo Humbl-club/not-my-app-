@@ -22,6 +22,7 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { DataManager } from '@/utils/dataManager';
 import { cn } from '@/lib/utils';
 
@@ -36,6 +37,7 @@ interface Applicant {
 
 const ApplicationManagerPro = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const applicationType = searchParams.get('type') || 'individual';
   
@@ -125,7 +127,7 @@ const ApplicationManagerPro = () => {
     const isMain = applicant.role === 'main';
     const displayName = applicant.firstName && applicant.lastName 
       ? `${applicant.firstName} ${applicant.lastName}` 
-      : isMain ? 'Main Applicant' : `Applicant ${index + 1}`;
+      : isMain ? t('applicationManager.applicantCard.main') : t('applicationManager.applicantCard.applicant', { n: index + 1 });
     
     const personalInfoStatus = applicant.personalInfoComplete;
     const documentsStatus = applicant.documentsComplete;
@@ -154,19 +156,16 @@ const ApplicationManagerPro = () => {
               </div>
               <div>
                 <CardTitle className="text-xl">
-                  {isMain ? 'Primary Applicant' : `Additional Applicant ${index}`}
+                  {isMain ? t('applicationManager.applicantCard.primary') : t('applicationManager.applicantCard.additional', { n: index })}
                 </CardTitle>
-                {displayName !== (isMain ? 'Main Applicant' : `Applicant ${index + 1}`) && (
+                {displayName !== (isMain ? t('applicationManager.applicantCard.main') : t('applicationManager.applicantCard.applicant', { n: index + 1 })) && (
                   <p className="text-sm text-gray-600 mt-1">{displayName}</p>
                 )}
               </div>
             </div>
             <div className="flex items-center gap-3">
               {overallStatus && (
-                <Badge className="bg-green-100 text-green-700 border-green-200">
-                  <CheckCircle className="w-4 h-4 mr-1" />
-                  Complete
-                </Badge>
+                <Badge className="bg-green-100 text-green-700 border-green-200"><CheckCircle className="w-4 h-4 mr-1" />{t('applicationManager.applicantCard.complete')}</Badge>
               )}
               <div className="flex gap-2">
                 <Button
@@ -208,12 +207,12 @@ const ApplicationManagerPro = () => {
                 )}
               </div>
               <div>
-                <p className="text-sm font-medium">Personal Information</p>
+                <p className="text-sm font-medium">{t('applicationManager.applicantCard.personal')}</p>
                 <p className={cn(
                   "text-xs",
                   personalInfoStatus ? "text-green-700" : "text-gray-500"
                 )}>
-                  {personalInfoStatus ? 'Completed' : 'Not Started'}
+                  {personalInfoStatus ? t('applicationManager.applicantCard.completed') : t('applicationManager.applicantCard.notStarted')}
                 </p>
               </div>
             </div>
@@ -233,12 +232,12 @@ const ApplicationManagerPro = () => {
                 )}
               </div>
               <div>
-                <p className="text-sm font-medium">Documents & Photo</p>
+                <p className="text-sm font-medium">{t('applicationManager.applicantCard.documents')}</p>
                 <p className={cn(
                   "text-xs",
                   documentsStatus ? "text-green-700" : "text-gray-500"
                 )}>
-                  {documentsStatus ? 'Uploaded' : 'Required'}
+                  {documentsStatus ? t('applicationManager.applicantCard.uploaded') : t('applicationManager.applicantCard.required')}
                 </p>
               </div>
             </div>
@@ -246,10 +245,7 @@ const ApplicationManagerPro = () => {
 
           {!overallStatus && (
             <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
-              <p className="text-sm text-blue-700 flex items-start gap-2">
-                <Info className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>Click the edit button to complete this applicant's information</span>
-              </p>
+              <p className="text-sm text-blue-700 flex items-start gap-2"><Info className="w-4 h-4 mt-0.5 flex-shrink-0" /><span>{t('applicationManager.applicantCard.editHint')}</span></p>
             </div>
           )}
         </CardContent>
@@ -270,13 +266,9 @@ const ApplicationManagerPro = () => {
                 <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
                   <span className="text-sm font-bold text-blue-600">2</span>
                 </div>
-                <span className="text-sm font-medium text-gray-700">
-                  Step 2 of 5: Manage Applicants
-                </span>
+                <span className="text-sm font-medium text-gray-700">{t('applicationManager.progress.step')}</span>
               </div>
-              <span className="text-sm text-gray-600">
-                {overallProgress}% Complete
-              </span>
+              <span className="text-sm text-gray-600">{t('applicationManager.progress.complete', { percent: overallProgress })}</span>
             </div>
             <Progress value={overallProgress} className="h-2" />
           </div>
@@ -290,38 +282,24 @@ const ApplicationManagerPro = () => {
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full mb-4">
               <Users className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-700">
-                {applicationType === 'individual' ? 'Individual Application' : 'Group Application'}
-              </span>
+              <span className="text-sm font-medium text-blue-700">{applicationType === 'individual' ? t('applicationManager.badge.individual') : t('applicationManager.badge.group')}</span>
             </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              Manage Your {applicationType === 'individual' ? 'Application' : 'Applicants'}
-            </h1>
-            <p className="text-lg text-gray-600">
-              {applicationType === 'individual' 
-                ? 'Complete your personal information and documents'
-                : `Add and manage up to ${maxApplicants} applicants in one application`}
-            </p>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">{applicationType === 'individual' ? t('applicationManager.title.individual') : t('applicationManager.title.group')}</h1>
+            <p className="text-lg text-gray-600">{applicationType === 'individual' ? t('applicationManager.subtitle.individual') : t('applicationManager.subtitle.group', { max: maxApplicants })}</p>
             
             {/* Status Summary */}
             <div className="flex items-center justify-center gap-6 mt-6">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-                <span className="text-sm text-gray-600">
-                  <strong>{completedApplicants}</strong> Complete
-                </span>
+                <span className="text-sm text-gray-600"><strong>{completedApplicants}</strong> {t('applicationManager.summary.complete')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-                <span className="text-sm text-gray-600">
-                  <strong>{totalApplicants - completedApplicants}</strong> In Progress
-                </span>
+                <span className="text-sm text-gray-600"><strong>{totalApplicants - completedApplicants}</strong> {t('applicationManager.summary.inProgress')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-                <span className="text-sm text-gray-600">
-                  <strong>{maxApplicants - totalApplicants}</strong> Available
-                </span>
+                <span className="text-sm text-gray-600"><strong>{maxApplicants - totalApplicants}</strong> {t('applicationManager.summary.available')}</span>
               </div>
             </div>
           </div>
@@ -341,16 +319,14 @@ const ApplicationManagerPro = () => {
                   <div className="w-16 h-16 bg-gradient-to-br from-gray-100 to-gray-200 rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <UserPlus className="w-8 h-8 text-gray-600" />
                   </div>
-                  <h3 className="text-lg font-semibold mb-2">Add Another Applicant</h3>
-                  <p className="text-gray-600 mb-6">
-                    You can add up to {maxApplicants - applicants.length} more {maxApplicants - applicants.length === 1 ? 'applicant' : 'applicants'}
-                  </p>
+                  <h3 className="text-lg font-semibold mb-2">{t('applicationManager.add.title')}</h3>
+                  <p className="text-gray-600 mb-6">{t('applicationManager.add.subtitle', { remaining: maxApplicants - applicants.length })}</p>
                   <Button 
                     onClick={handleAddApplicant}
                     className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <UserPlus className="w-5 h-5 mr-2" />
-                    Add Applicant
+                    {t('applicationManager.add.button')}
                   </Button>
                 </div>
               </CardContent>
@@ -362,14 +338,11 @@ const ApplicationManagerPro = () => {
             <div className="flex items-start gap-4">
               <Shield className="w-6 h-6 text-blue-600 mt-1" />
               <div>
-                <h3 className="font-semibold mb-2">Important Information</h3>
+                <h3 className="font-semibold mb-2">{t('applicationManager.help.title')}</h3>
                 <ul className="space-y-1 text-sm text-gray-600">
-                  <li>• Each applicant needs their own passport and photo</li>
-                  <li>• All information must match passport details exactly</li>
-                  <li>• You can save and resume your application at any time</li>
-                  {applicationType === 'group' && (
-                    <li>• Single payment covers all applicants (£16 per person)</li>
-                  )}
+                  {(t('applicationManager.help.items', { returnObjects: true }) as string[]).map((item, idx) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -383,7 +356,7 @@ const ApplicationManagerPro = () => {
               className="flex items-center gap-2 px-6 py-3 rounded-xl"
             >
               <ArrowLeft className="h-4 w-4" />
-              Back
+              {t('applicationManager.nav.back')}
             </Button>
             
             {allApplicantsComplete ? (
@@ -391,17 +364,17 @@ const ApplicationManagerPro = () => {
                 onClick={() => navigate('/application/payment')}
                 className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
               >
-                Continue to Payment
+                {t('applicationManager.nav.continue')}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             ) : (
               <div className="text-right">
-                <p className="text-sm text-gray-500 mb-2">Complete all applicants to continue</p>
+                <p className="text-sm text-gray-500 mb-2">{t('applicationManager.nav.completeAll')}</p>
                 <Button 
                   disabled
                   className="opacity-50 cursor-not-allowed"
                 >
-                  Continue to Payment
+                  {t('applicationManager.nav.continue')}
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </div>

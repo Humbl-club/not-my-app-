@@ -26,119 +26,24 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { t } from '@/i18n/translations';
-import { LanguageService } from '@/services/languageService';
+import { useTranslation } from 'react-i18next';
 
-interface FAQItem {
-  question: string;
-  answer: string;
-  category: string;
-}
+interface FAQItem { question: string; answer: string; category: string }
 
 const Help: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const currentLang = LanguageService.getCurrentLanguage();
+  const { t } = useTranslation();
 
-  const faqItems: FAQItem[] = [
-    // Application Process
-    {
-      category: 'application',
-      question: 'How long does the ETA application take to complete?',
-      answer: 'The online application typically takes 10-15 minutes to complete. You will need your passport, travel details, and a valid payment card.'
-    },
-    {
-      category: 'application',
-      question: 'What documents do I need for the application?',
-      answer: 'You need a valid passport, a recent passport-style photograph, travel dates, accommodation details in the UK, and a payment card for the application fee.'
-    },
-    {
-      category: 'application',
-      question: 'Can I apply for multiple people at once?',
-      answer: 'Yes, you can apply for up to 50 people in a single group application. Each person will need their individual documents and information.'
-    },
-    {
-      category: 'application',
-      question: 'How far in advance should I apply?',
-      answer: 'We recommend applying at least 3 working days before your travel date. However, you can apply up to 3 months in advance.'
-    },
-    
-    // Payment
-    {
-      category: 'payment',
-      question: 'How much does the UK ETA cost?',
-      answer: 'The UK ETA costs £39 per person. This is a one-time fee that covers your authorization for 2 years or until your passport expires.'
-    },
-    {
-      category: 'payment',
-      question: 'What payment methods are accepted?',
-      answer: 'We accept all major credit and debit cards including Visa, Mastercard, American Express, and Discover. Payment is processed securely through Stripe.'
-    },
-    {
-      category: 'payment',
-      question: 'Can I get a refund if my application is rejected?',
-      answer: 'The application fee is non-refundable once submitted. However, if there is a technical error on our side, we will process a full refund.'
-    },
-    
-    // Processing
-    {
-      category: 'processing',
-      question: 'How long does it take to get my ETA approved?',
-      answer: 'Most applications are processed within 3 working days. During peak periods, it may take up to 5 working days. You will receive email updates on your application status.'
-    },
-    {
-      category: 'processing',
-      question: 'How will I receive my ETA?',
-      answer: 'Once approved, your ETA will be electronically linked to your passport. You will also receive a confirmation email with a PDF document that you can print and carry with you.'
-    },
-    {
-      category: 'processing',
-      question: 'What happens if my application is rejected?',
-      answer: 'If your application is rejected, you will receive an email explaining the reason. You may be able to reapply or may need to apply for a different type of visa depending on the rejection reason.'
-    },
-    
-    // Travel
-    {
-      category: 'travel',
-      question: 'How long is the ETA valid?',
-      answer: 'The UK ETA is valid for 2 years from the date of approval or until your passport expires, whichever comes first. You can enter the UK multiple times during this period.'
-    },
-    {
-      category: 'travel',
-      question: 'How long can I stay in the UK with an ETA?',
-      answer: 'With an ETA, you can stay in the UK for up to 6 months per visit. You cannot work or study for more than 30 days.'
-    },
-    {
-      category: 'travel',
-      question: 'Do children need their own ETA?',
-      answer: 'Yes, every traveler including infants and children need their own ETA. Each person must have their own application linked to their passport.'
-    },
-    
-    // Technical
-    {
-      category: 'technical',
-      question: 'I made a mistake on my application. Can I correct it?',
-      answer: 'Once submitted, applications cannot be edited. If you made a critical error, you may need to submit a new application. Contact our support team for guidance.'
-    },
-    {
-      category: 'technical',
-      question: 'How do I track my application?',
-      answer: 'You can track your application using the reference number and security code provided after submission. Visit the Track Application page and enter your details.'
-    },
-    {
-      category: 'technical',
-      question: 'Is my personal information secure?',
-      answer: 'Yes, we use bank-level encryption to protect your data. All information is transmitted securely and stored in compliance with GDPR and UK data protection laws.'
-    },
-  ];
+  const faqItems: FAQItem[] = (t('help.faqs', { returnObjects: true }) as any[]) || [];
 
   const categories = [
-    { id: 'all', label: 'All Topics', icon: HelpCircle },
-    { id: 'application', label: 'Application Process', icon: FileText },
-    { id: 'payment', label: 'Payment & Fees', icon: CreditCard },
-    { id: 'processing', label: 'Processing & Approval', icon: Clock },
-    { id: 'travel', label: 'Travel Information', icon: Globe },
-    { id: 'technical', label: 'Technical Support', icon: Shield },
+    { id: 'all', label: t('help.categories.all'), icon: HelpCircle },
+    { id: 'application', label: t('help.categories.application'), icon: FileText },
+    { id: 'payment', label: t('help.categories.payment'), icon: CreditCard },
+    { id: 'processing', label: t('help.categories.processing'), icon: Clock },
+    { id: 'travel', label: t('help.categories.travel'), icon: Globe },
+    { id: 'technical', label: t('help.categories.technical'), icon: Shield },
   ];
 
   const filteredFAQs = faqItems.filter(item => {
@@ -151,36 +56,7 @@ const Help: React.FC = () => {
     return matchesSearch && matchesCategory;
   });
 
-  const guides = [
-    {
-      title: 'Getting Started Guide',
-      description: 'Learn how to start your UK ETA application',
-      icon: Book,
-      link: '#',
-      type: 'PDF'
-    },
-    {
-      title: 'Photo Requirements',
-      description: 'Detailed guide on photo specifications',
-      icon: FileText,
-      link: '#',
-      type: 'PDF'
-    },
-    {
-      title: 'Video Tutorial',
-      description: 'Step-by-step application walkthrough',
-      icon: Video,
-      link: '#',
-      type: 'Video'
-    },
-    {
-      title: 'Troubleshooting Guide',
-      description: 'Common issues and solutions',
-      icon: HelpCircle,
-      link: '#',
-      type: 'PDF'
-    },
-  ];
+  // Guides are fully defined in i18n: help.guidesList
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -195,19 +71,15 @@ const Help: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                {t('help.title', currentLang)}
-              </h1>
-              <p className="text-lg text-gray-600 mb-8">
-                Find answers to your questions and get help with your UK ETA application
-              </p>
+              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">{t('help.title')}</h1>
+              <p className="text-lg text-gray-600 mb-8">{t('help.subtitle')}</p>
               
               {/* Search Bar */}
               <div className="max-w-2xl mx-auto relative">
                 <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                 <Input
                   type="text"
-                  placeholder={t('help.searchPlaceholder', currentLang)}
+                  placeholder={t('help.searchPlaceholder')}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="pl-12 pr-4 py-6 text-lg rounded-xl shadow-lg border-0"
@@ -228,12 +100,12 @@ const Help: React.FC = () => {
                   <div className="p-3 bg-blue-100 rounded-lg">
                     <MessageCircle className="w-6 h-6 text-blue-600" />
                   </div>
-                  <CardTitle>Live Chat</CardTitle>
+                  <CardTitle>{t('help.quick.live.title')}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">Chat with our support team</p>
-                <p className="text-sm text-gray-500">Available 24/7</p>
+                <p className="text-gray-600 mb-4">{t('help.quick.live.description')}</p>
+                <p className="text-sm text-gray-500">{t('help.quick.live.availability')}</p>
               </CardContent>
             </Card>
 
@@ -243,12 +115,12 @@ const Help: React.FC = () => {
                   <div className="p-3 bg-green-100 rounded-lg">
                     <Phone className="w-6 h-6 text-green-600" />
                   </div>
-                  <CardTitle>Phone Support</CardTitle>
+                  <CardTitle>{t('help.quick.phone.title')}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">Call us for immediate help</p>
-                <p className="text-sm font-semibold">+44 20 1234 5678</p>
+                <p className="text-gray-600 mb-4">{t('help.quick.phone.description')}</p>
+                <p className="text-sm font-semibold">{t('help.quick.phone.number')}</p>
               </CardContent>
             </Card>
 
@@ -258,12 +130,12 @@ const Help: React.FC = () => {
                   <div className="p-3 bg-purple-100 rounded-lg">
                     <Mail className="w-6 h-6 text-purple-600" />
                   </div>
-                  <CardTitle>Email Support</CardTitle>
+                  <CardTitle>{t('help.quick.email.title')}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">Send us your questions</p>
-                <p className="text-sm font-semibold">support@uketa.gov.uk</p>
+                <p className="text-gray-600 mb-4">{t('help.quick.email.description')}</p>
+                <p className="text-sm font-semibold">{t('help.quick.email.address')}</p>
               </CardContent>
             </Card>
           </div>
@@ -274,9 +146,7 @@ const Help: React.FC = () => {
       <section className="py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-              {t('help.faq', currentLang)}
-            </h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">{t('help.faq')}</h2>
 
             {/* Category Filter */}
             <div className="flex flex-wrap gap-2 mb-8 justify-center">
@@ -320,7 +190,7 @@ const Help: React.FC = () => {
 
             {filteredFAQs.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-gray-500">No results found. Try a different search term.</p>
+                <p className="text-gray-500">{t('help.noResults')}</p>
               </div>
             )}
           </div>
@@ -331,19 +201,17 @@ const Help: React.FC = () => {
       <section className="py-12 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-              {t('help.guides', currentLang)}
-            </h2>
+            <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">{t('help.guides')}</h2>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {guides.map((guide, index) => {
+              {(t('help.guidesList', { returnObjects: true }) as any[]).map((guide: any, index: number) => {
                 const Icon = guide.icon;
                 return (
                   <Card key={index} className="hover:shadow-lg transition-shadow">
                     <CardContent className="p-6">
                       <div className="flex items-start gap-4">
                         <div className="p-3 bg-gray-100 rounded-lg">
-                          <Icon className="w-6 h-6 text-gray-600" />
+                          <FileText className="w-6 h-6 text-gray-600" />
                         </div>
                         <div className="flex-1">
                           <h3 className="font-semibold text-lg mb-2">{guide.title}</h3>
@@ -352,9 +220,13 @@ const Help: React.FC = () => {
                             <Badge variant="outline">{guide.type}</Badge>
                             <Button variant="ghost" size="sm" className="text-blue-600">
                               {guide.type === 'Video' ? (
-                                <>Watch <ExternalLink className="w-4 h-4 ml-1" /></>
+                                <>
+                                  {t('help.actions.watch')} <ExternalLink className="w-4 h-4 ml-1" />
+                                </>
                               ) : (
-                                <>Download <Download className="w-4 h-4 ml-1" /></>
+                                <>
+                                  {t('help.actions.download')} <Download className="w-4 h-4 ml-1" />
+                                </>
                               )}
                             </Button>
                           </div>
@@ -373,18 +245,16 @@ const Help: React.FC = () => {
       <section className="py-16 bg-gradient-to-br from-blue-600 to-indigo-700">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center text-white">
-            <h2 className="text-3xl font-bold mb-4">Still Need Help?</h2>
-            <p className="text-lg mb-8 text-blue-100">
-              Our support team is available 24/7 to assist you with your application
-            </p>
+            <h2 className="text-3xl font-bold mb-4">{t('help.cta.title')}</h2>
+            <p className="text-lg mb-8 text-blue-100">{t('help.cta.subtitle')}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button size="lg" variant="secondary">
                 <MessageCircle className="w-5 h-5 mr-2" />
-                Start Live Chat
+                {t('help.cta.chat')}
               </Button>
               <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-blue-600">
                 <Phone className="w-5 h-5 mr-2" />
-                Call Support
+                {t('help.cta.call')}
               </Button>
             </div>
           </div>

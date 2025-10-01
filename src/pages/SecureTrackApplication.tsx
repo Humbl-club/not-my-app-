@@ -106,12 +106,12 @@ export const SecureTrackApplication: React.FC = () => {
 
       if (result.success && result.token) {
         setVerificationToken(result.token.token);
-        toast.success('Verification successful! Loading your application...');
+        toast.success(t('secureTrack.toasts.verified'));
         
         // Load application data
         await loadApplicationData(result.token.token);
       } else {
-        setError(result.error || 'Verification failed');
+        setError(result.error || t('secureTrack.toasts.verifyFailed'));
         
         if (result.remainingAttempts !== undefined) {
           setAttempts(result.remainingAttempts);
@@ -120,12 +120,12 @@ export const SecureTrackApplication: React.FC = () => {
           }
         }
         
-        toast.error(result.error || 'Verification failed');
+        toast.error(result.error || t('secureTrack.toasts.verifyFailed'));
       }
     } catch (error: any) {
       console.error('Verification error:', error);
-      setError('An error occurred during verification. Please try again.');
-      toast.error('Verification failed. Please try again.');
+      setError(t('secureTrack.toasts.verifyError'));
+      toast.error(t('secureTrack.toasts.verifyFailed'));
     } finally {
       setLoading(false);
     }
@@ -158,12 +158,12 @@ export const SecureTrackApplication: React.FC = () => {
 
         setApplicationData(statusData);
       } else {
-        setError(result.error || 'Failed to load application data');
-        toast.error('Failed to load application data');
+        setError(result.error || t('secureTrack.toasts.loadFailed'));
+        toast.error(t('secureTrack.toasts.loadFailed'));
       }
     } catch (error) {
       console.error('Data loading error:', error);
-      setError('Failed to load application data');
+      setError(t('secureTrack.toasts.loadFailed'));
     }
   };
 
@@ -173,15 +173,15 @@ export const SecureTrackApplication: React.FC = () => {
   const getEstimatedTime = (status: string): string => {
     switch (status) {
       case 'submitted':
-        return '3-5 business days';
+        return t('secureTrack.status.estimatedTimes.submitted');
       case 'processing':
-        return '1-2 business days';
+        return t('secureTrack.status.estimatedTimes.processing');
       case 'approved':
-        return 'Completed';
+        return t('secureTrack.status.estimatedTimes.approved');
       case 'rejected':
-        return 'Review required';
+        return t('secureTrack.status.estimatedTimes.rejected');
       default:
-        return 'Not submitted';
+        return t('secureTrack.status.estimatedTimes.draft');
     }
   };
 
@@ -222,16 +222,13 @@ export const SecureTrackApplication: React.FC = () => {
       <div className="container mx-auto py-12 px-4 max-w-md">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-red-600">
-              <Lock className="h-5 w-5" />
-              Account Locked
-            </CardTitle>
+            <CardTitle className="flex items-center gap-2 text-red-600"><Lock className="h-5 w-5" />{t('secureTrack.lock.title')}</CardTitle>
           </CardHeader>
           <CardContent>
             <Alert className="border-red-200 bg-red-50">
               <AlertCircle className="h-4 w-4 text-red-600" />
               <AlertDescription>
-                Too many failed attempts. Please try again in {minutesRemaining} minutes.
+                {t('secureTrack.lock.message', { minutes: minutesRemaining })}
               </AlertDescription>
             </Alert>
           </CardContent>
@@ -246,55 +243,41 @@ export const SecureTrackApplication: React.FC = () => {
       <div className="container mx-auto py-12 px-4 max-w-2xl">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Shield className="h-6 w-6 text-blue-600" />
-              Track Your Application Securely
-            </CardTitle>
-            <CardDescription>
-              Enter your reference number and verification details to view your application status.
-            </CardDescription>
+            <CardTitle className="flex items-center gap-2"><Shield className="h-6 w-6 text-blue-600" />{t('secureTrack.form.title')}</CardTitle>
+            <CardDescription>{t('secureTrack.form.desc')}</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleVerification} className="space-y-6">
               {/* Security Notice */}
               <Alert className="border-blue-200 bg-blue-50">
                 <Info className="h-4 w-4 text-blue-600" />
-                <AlertDescription className="text-sm">
-                  For security, you'll need your reference number and security code sent to your email.
-                  You have {attempts} attempts remaining.
-                </AlertDescription>
+                <AlertDescription className="text-sm">{t('secureTrack.form.notice', { attempts })}</AlertDescription>
               </Alert>
 
               {/* Reference Number */}
               <div className="space-y-2">
-                <Label htmlFor="reference">
-                  Reference Number *
-                </Label>
+                <Label htmlFor="reference">{t('secureTrack.form.reference.label')}</Label>
                 <Input
                   id="reference"
                   type="text"
-                  placeholder="UK-2024-XXXX-XXXX-XX"
+                  placeholder={t('secureTrack.form.reference.placeholder')}
                   value={referenceNumber}
                   onChange={(e) => setReferenceNumber(e.target.value)}
                   required
                   className="font-mono"
                   pattern="^UK-\d{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-\d{2}$"
                 />
-                <p className="text-xs text-muted-foreground">
-                  Format: UK-YYYY-XXXX-XXXX-XX (found in your confirmation email)
-                </p>
+                <p className="text-xs text-muted-foreground">{t('secureTrack.form.reference.hint')}</p>
               </div>
 
               {/* Security Code */}
               <div className="space-y-2">
-                <Label htmlFor="security">
-                  Security Code *
-                </Label>
+                <Label htmlFor="security">{t('secureTrack.form.code.label')}</Label>
                 <div className="relative">
                   <Input
                     id="security"
                     type={showSecurityCode ? 'text' : 'password'}
-                    placeholder="6-digit code"
+                    placeholder={t('secureTrack.form.code.placeholder')}
                     value={securityCode}
                     onChange={(e) => setSecurityCode(e.target.value)}
                     required
@@ -315,26 +298,24 @@ export const SecureTrackApplication: React.FC = () => {
                     }
                   </Button>
                 </div>
-                <p className="text-xs text-muted-foreground">
-                  The 6-digit code sent to your email with your confirmation
-                </p>
+                <p className="text-xs text-muted-foreground">{t('secureTrack.form.code.hint')}</p>
               </div>
 
               {/* Additional Verification */}
               <div className="space-y-4">
-                <Label>Additional Verification (Optional)</Label>
+                <Label>{t('secureTrack.form.additional.label')}</Label>
                 <Tabs 
                   value={verificationMethod} 
                   onValueChange={(v) => setVerificationMethod(v as any)}
                 >
                   <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="code">Code Only</TabsTrigger>
-                    <TabsTrigger value="email">+ Email</TabsTrigger>
-                    <TabsTrigger value="dob">+ Date of Birth</TabsTrigger>
+                    <TabsTrigger value="code">{t('secureTrack.form.additional.tabs.code')}</TabsTrigger>
+                    <TabsTrigger value="email">{t('secureTrack.form.additional.tabs.email')}</TabsTrigger>
+                    <TabsTrigger value="dob">{t('secureTrack.form.additional.tabs.dob')}</TabsTrigger>
                   </TabsList>
                   
                   <TabsContent value="email" className="space-y-2">
-                    <Label htmlFor="email">Email Address</Label>
+                    <Label htmlFor="email">{t('secureTrack.form.email.label')}</Label>
                     <Input
                       id="email"
                       type="email"
@@ -342,22 +323,18 @@ export const SecureTrackApplication: React.FC = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                     />
-                    <p className="text-xs text-muted-foreground">
-                      The email used when submitting your application
-                    </p>
+                    <p className="text-xs text-muted-foreground">{t('secureTrack.form.email.hint')}</p>
                   </TabsContent>
                   
                   <TabsContent value="dob" className="space-y-2">
-                    <Label htmlFor="dob">Primary Applicant's Date of Birth</Label>
+                    <Label htmlFor="dob">{t('secureTrack.form.dob.label')}</Label>
                     <Input
                       id="dob"
                       type="date"
                       value={dateOfBirth}
                       onChange={(e) => setDateOfBirth(e.target.value)}
                     />
-                    <p className="text-xs text-muted-foreground">
-                      Date of birth of the primary applicant
-                    </p>
+                    <p className="text-xs text-muted-foreground">{t('secureTrack.form.dob.hint')}</p>
                   </TabsContent>
                 </Tabs>
               </div>
@@ -379,7 +356,7 @@ export const SecureTrackApplication: React.FC = () => {
                 {loading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Verifying...
+                    {t('secureTrack.form.verifying')}
                   </>
                 ) : (
                   <>
@@ -416,7 +393,7 @@ export const SecureTrackApplication: React.FC = () => {
           <CardTitle className="flex items-center justify-between">
             <span className="flex items-center gap-2">
               <CheckCircle className="h-6 w-6 text-green-600" />
-              Application Status
+              {t('secureTrack.status.title')}
             </span>
             <Button
               variant="outline"
@@ -429,33 +406,29 @@ export const SecureTrackApplication: React.FC = () => {
               }}
             >
               <Lock className="h-4 w-4 mr-1" />
-              Lock
+              {t('secureTrack.status.lock')}
             </Button>
           </CardTitle>
-          <CardDescription>
-            Reference: {applicationData.reference}
-          </CardDescription>
+          <CardDescription>{t('secureTrack.status.reference')} {applicationData.reference}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Status Overview */}
           <div className="grid gap-4 md:grid-cols-2">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Application Status</CardTitle>
+                <CardTitle className="text-sm font-medium">{t('secureTrack.status.app')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Badge className={getStatusColor(applicationData.status)}>
                   {applicationData.status.toUpperCase()}
                 </Badge>
-                <p className="text-xs text-muted-foreground mt-2">
-                  Estimated: {applicationData.estimatedProcessingTime}
-                </p>
+                <p className="text-xs text-muted-foreground mt-2">{t('secureTrack.status.estimated')} {applicationData.estimatedProcessingTime}</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium">Payment Status</CardTitle>
+                <CardTitle className="text-sm font-medium">{t('secureTrack.status.payment')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <Badge className={getStatusColor(applicationData.paymentStatus)}>
@@ -464,7 +437,7 @@ export const SecureTrackApplication: React.FC = () => {
                 {applicationData.paymentStatus === 'paid' && (
                   <p className="text-xs text-muted-foreground mt-2">
                     <CheckCircle className="h-3 w-3 inline mr-1 text-green-600" />
-                    Payment confirmed
+                    {t('secureTrack.status.paymentConfirmed')}
                   </p>
                 )}
               </CardContent>
@@ -473,7 +446,7 @@ export const SecureTrackApplication: React.FC = () => {
 
           {/* Progress Bar */}
           <div className="space-y-2">
-            <Label>Processing Progress</Label>
+            <Label>{t('secureTrack.status.progress')}</Label>
             <Progress 
               value={
                 applicationData.status === 'draft' ? 0 :
@@ -487,16 +460,16 @@ export const SecureTrackApplication: React.FC = () => {
 
           {/* Timeline */}
           <div className="space-y-3">
-            <Label>Application Timeline</Label>
+            <Label>{t('secureTrack.status.timeline')}</Label>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-muted-foreground" />
-                <span>Created: {formatDate(applicationData.lastUpdated)}</span>
+                <span>{t('secureTrack.status.created')} {formatDate(applicationData.lastUpdated)}</span>
               </div>
               {applicationData.submittedDate && (
                 <div className="flex items-center gap-2">
                   <FileText className="h-4 w-4 text-muted-foreground" />
-                  <span>Submitted: {formatDate(applicationData.submittedDate)}</span>
+                  <span>{t('secureTrack.status.submitted')} {formatDate(applicationData.submittedDate)}</span>
                 </div>
               )}
             </div>
@@ -505,7 +478,7 @@ export const SecureTrackApplication: React.FC = () => {
           {/* Applicants */}
           {applicationData.applicants.length > 0 && (
             <div className="space-y-3">
-              <Label>Applicants ({applicationData.applicants.length})</Label>
+            <Label>{t('secureTrack.status.applicants', { count: applicationData.applicants.length })}</Label>
               <div className="space-y-2">
                 {applicationData.applicants.map((applicant, index) => (
                   <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
@@ -525,10 +498,7 @@ export const SecureTrackApplication: React.FC = () => {
           {/* Security Notice */}
           <Alert>
             <Shield className="h-4 w-4" />
-            <AlertDescription className="text-xs">
-              This session will expire in 30 minutes for security. 
-              Your data is protected and only visible after verification.
-            </AlertDescription>
+            <AlertDescription className="text-xs">{t('secureTrack.status.session')}</AlertDescription>
           </Alert>
         </CardContent>
       </Card>

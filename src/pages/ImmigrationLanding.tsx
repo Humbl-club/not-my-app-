@@ -2,8 +2,10 @@ import React from 'react';
 import { SEOHead } from '@/components/SEOHead';
 import { resources } from '@/content/resources';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const ImmigrationLanding: React.FC = () => {
+  const { t } = useTranslation();
   const picks = resources.filter(r => [
     'uk-eta-vs-standard-visa-differences',
     'uk-eta-requirements-documents-eligibility',
@@ -12,16 +14,11 @@ const ImmigrationLanding: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white">
-      <SEOHead
-        title="UK Immigration Information: ETA vs Visa, Eligibility, How to Apply"
-        description="Understand UK ETA vs standard visas, who needs an ETA, and how to apply—plus official resources and best practices."
-        keywords="UK immigration info, ETA vs visa UK, UK ETA eligibility, apply UK ETA"
-        type="article"
-      />
+      <SEOHead title={t('immigration.seo.title')} description={t('immigration.seo.description')} keywords={t('immigration.seo.keywords')} type="article" />
 
       <div className="container mx-auto px-4 py-10 max-w-5xl">
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">UK Immigration Information</h1>
-        <p className="text-gray-600 mb-8">High‑level guidance on the UK ETA and how it compares to traditional visas. For definitive policy, visit GOV.UK.</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-4">{t('immigration.title')}</h1>
+        <p className="text-gray-600 mb-8">{t('immigration.intro')}</p>
 
         <div className="grid md:grid-cols-3 gap-6">
           {picks.map((r) => (
@@ -36,8 +33,8 @@ const ImmigrationLanding: React.FC = () => {
         </div>
 
         <div className="mt-10">
-          <a className="text-blue-700 hover:underline" href="https://www.gov.uk/browse/visas-immigration" target="_blank" rel="noopener noreferrer">
-            Visit GOV.UK: Visas and Immigration →
+          <a className="text-blue-700 hover:underline" href={t('immigration.ctaHref')} target="_blank" rel="noopener noreferrer">
+            {t('immigration.cta')}
           </a>
         </div>
       </div>
@@ -46,4 +43,3 @@ const ImmigrationLanding: React.FC = () => {
 };
 
 export default ImmigrationLanding;
-

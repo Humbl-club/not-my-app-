@@ -24,6 +24,7 @@ import { applicationIntegration } from '@/services/applicationIntegrationService
 import { supabase } from '@/lib/supabase';
 import supabaseService from '@/services/supabaseService';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 interface TestResult {
   name: string;
@@ -33,15 +34,16 @@ interface TestResult {
 }
 
 export const TestIntegration: React.FC = () => {
+  const { t } = useTranslation();
   const [tests, setTests] = useState<TestResult[]>([
-    { name: 'Database Connection', status: 'pending', icon: <Database className="h-4 w-4" /> },
-    { name: 'Storage Service', status: 'pending', icon: <Cloud className="h-4 w-4" /> },
-    { name: 'Authentication', status: 'pending', icon: <CheckCircle className="h-4 w-4" /> },
-    { name: 'Application Creation', status: 'pending', icon: <FileImage className="h-4 w-4" /> },
-    { name: 'Document Upload', status: 'pending', icon: <Cloud className="h-4 w-4" /> },
-    { name: 'Payment Intent', status: 'pending', icon: <CreditCard className="h-4 w-4" /> },
-    { name: 'Email Service', status: 'pending', icon: <Mail className="h-4 w-4" /> },
-    { name: 'Real-time Updates', status: 'pending', icon: <Zap className="h-4 w-4" /> }
+    { name: t('testIntegration.tests.db'), status: 'pending', icon: <Database className="h-4 w-4" /> },
+    { name: t('testIntegration.tests.storage'), status: 'pending', icon: <Cloud className="h-4 w-4" /> },
+    { name: t('testIntegration.tests.auth'), status: 'pending', icon: <CheckCircle className="h-4 w-4" /> },
+    { name: t('testIntegration.tests.appCreate'), status: 'pending', icon: <FileImage className="h-4 w-4" /> },
+    { name: t('testIntegration.tests.upload'), status: 'pending', icon: <Cloud className="h-4 w-4" /> },
+    { name: t('testIntegration.tests.payment'), status: 'pending', icon: <CreditCard className="h-4 w-4" /> },
+    { name: t('testIntegration.tests.email'), status: 'pending', icon: <Mail className="h-4 w-4" /> },
+    { name: t('testIntegration.tests.realtime'), status: 'pending', icon: <Zap className="h-4 w-4" /> }
   ]);
   const [testingInProgress, setTestingInProgress] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<'online' | 'offline' | 'connecting'>('online');
@@ -70,48 +72,48 @@ export const TestIntegration: React.FC = () => {
 
     try {
       // Test 1: Database Connection
-      updateTest('Database Connection', 'testing');
+      updateTest(t('testIntegration.tests.db'), 'testing');
       const dbConnected = await supabaseService.checkConnection();
       if (dbConnected) {
-        updateTest('Database Connection', 'success', 'Connected to Supabase');
+        updateTest(t('testIntegration.tests.db'), 'success', t('testIntegration.messages.dbConnected'));
       } else {
-        updateTest('Database Connection', 'failed', 'Cannot connect to database');
+        updateTest(t('testIntegration.tests.db'), 'failed', t('testIntegration.messages.dbFailed'));
       }
 
       // Test 2: Storage Service
-      updateTest('Storage Service', 'testing');
+      updateTest(t('testIntegration.tests.storage'), 'testing');
       try {
         const { data: buckets } = await supabase.storage.listBuckets();
         if (buckets && buckets.length > 0) {
-          updateTest('Storage Service', 'success', `${buckets.length} buckets available`);
+          updateTest(t('testIntegration.tests.storage'), 'success', `${buckets.length} buckets available`);
         } else {
-          updateTest('Storage Service', 'failed', 'No storage buckets found');
+          updateTest(t('testIntegration.tests.storage'), 'failed', t('testIntegration.messages.noBuckets'));
         }
       } catch (error: any) {
-        updateTest('Storage Service', 'failed', error.message);
+        updateTest(t('testIntegration.tests.storage'), 'failed', error.message);
       }
 
       // Test 3: Authentication
-      updateTest('Authentication', 'testing');
+      updateTest(t('testIntegration.tests.auth'), 'testing');
       try {
         const { data: { session } } = await supabase.auth.getSession();
-        updateTest('Authentication', 'success', session ? 'Authenticated' : 'Anonymous mode');
+        updateTest(t('testIntegration.tests.auth'), 'success', session ? t('testIntegration.messages.authn') : t('testIntegration.messages.anon'));
       } catch (error: any) {
-        updateTest('Authentication', 'failed', error.message);
+        updateTest(t('testIntegration.tests.auth'), 'failed', error.message);
       }
 
       // Test 4: Application Creation
-      updateTest('Application Creation', 'testing');
+      updateTest(t('testIntegration.tests.appCreate'), 'testing');
       try {
         const app = await applicationIntegration.initializeApplication('single', 1);
         setTestApplication(app);
-        updateTest('Application Creation', 'success', `Created: ${app.id}`);
+        updateTest(t('testIntegration.tests.appCreate'), 'success', t('testIntegration.messages.created', { id: app.id }));
       } catch (error: any) {
-        updateTest('Application Creation', 'failed', error.message);
+        updateTest(t('testIntegration.tests.appCreate'), 'failed', error.message);
       }
 
       // Test 5: Document Upload (mock)
-      updateTest('Document Upload', 'testing');
+      updateTest(t('testIntegration.tests.upload'), 'testing');
       if (testApplication) {
         try {
           // Create a mock file
@@ -123,19 +125,19 @@ export const TestIntegration: React.FC = () => {
           );
           
           if (result.success) {
-            updateTest('Document Upload', 'success', 'Upload endpoint working');
+            updateTest(t('testIntegration.tests.upload'), 'success', t('testIntegration.messages.uploadOk'));
           } else {
-            updateTest('Document Upload', 'failed', result.error);
+            updateTest(t('testIntegration.tests.upload'), 'failed', result.error);
           }
         } catch (error: any) {
           updateTest('Document Upload', 'failed', error.message);
         }
       } else {
-        updateTest('Document Upload', 'failed', 'No test application');
+        updateTest(t('testIntegration.tests.upload'), 'failed', t('testIntegration.realtime.noApp'));
       }
 
       // Test 6: Payment Intent
-      updateTest('Payment Intent', 'testing');
+      updateTest(t('testIntegration.tests.payment'), 'testing');
       try {
         const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/create-payment-intent`, {
           method: 'POST',
@@ -150,17 +152,17 @@ export const TestIntegration: React.FC = () => {
           })
         });
         
-        if (response.ok || response.status === 400) { // 400 is expected for test data
-          updateTest('Payment Intent', 'success', 'Payment service responding');
+        if (response.ok || response.status === 400) {
+          updateTest(t('testIntegration.tests.payment'), 'success', t('testIntegration.messages.paymentOk'));
         } else {
-          updateTest('Payment Intent', 'failed', `Status: ${response.status}`);
+          updateTest(t('testIntegration.tests.payment'), 'failed', `Status: ${response.status}`);
         }
       } catch (error: any) {
-        updateTest('Payment Intent', 'failed', error.message);
+        updateTest(t('testIntegration.tests.payment'), 'failed', error.message);
       }
 
       // Test 7: Email Service
-      updateTest('Email Service', 'testing');
+      updateTest(t('testIntegration.tests.email'), 'testing');
       try {
         const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-email`, {
           method: 'POST',
@@ -175,17 +177,17 @@ export const TestIntegration: React.FC = () => {
           })
         });
         
-        if (response.ok || response.status === 400) { // 400 is expected for test data
-          updateTest('Email Service', 'success', 'Email service responding');
+        if (response.ok || response.status === 400) {
+          updateTest(t('testIntegration.tests.email'), 'success', t('testIntegration.messages.emailOk'));
         } else {
-          updateTest('Email Service', 'failed', `Status: ${response.status}`);
+          updateTest(t('testIntegration.tests.email'), 'failed', `Status: ${response.status}`);
         }
       } catch (error: any) {
-        updateTest('Email Service', 'failed', error.message);
+        updateTest(t('testIntegration.tests.email'), 'failed', error.message);
       }
 
       // Test 8: Real-time Updates
-      updateTest('Real-time Updates', 'testing');
+      updateTest(t('testIntegration.tests.realtime'), 'testing');
       if (testApplication?.supabaseId) {
         try {
           let received = false;
@@ -203,13 +205,12 @@ export const TestIntegration: React.FC = () => {
           await new Promise(resolve => setTimeout(resolve, 1000));
           
           unsubscribe();
-          updateTest('Real-time Updates', received ? 'success' : 'failed', 
-                    received ? 'Subscriptions working' : 'No updates received');
+          updateTest(t('testIntegration.tests.realtime'), received ? 'success' : 'failed', received ? t('testIntegration.realtime.subsWorking') : t('testIntegration.realtime.noUpdates'));
         } catch (error: any) {
-          updateTest('Real-time Updates', 'failed', error.message);
+          updateTest(t('testIntegration.tests.realtime'), 'failed', error.message);
         }
       } else {
-        updateTest('Real-time Updates', 'failed', 'No test application');
+        updateTest(t('testIntegration.tests.realtime'), 'failed', t('testIntegration.realtime.noApp'));
       }
 
       // Show summary
@@ -217,14 +218,14 @@ export const TestIntegration: React.FC = () => {
       const failedCount = tests.filter(t => t.status === 'failed').length;
       
       if (failedCount === 0) {
-        toast.success(`All ${successCount} tests passed! Integration complete.`);
+        toast.success(t('testIntegration.summary.allPassed', { count: successCount }));
       } else {
-        toast.warning(`${successCount} passed, ${failedCount} failed. Check details.`);
+        toast.warning(t('testIntegration.summary.someFailed', { passed: successCount, failed: failedCount }));
       }
 
     } catch (error) {
       console.error('Test suite error:', error);
-      toast.error('Test suite failed to complete');
+      toast.error(t('testIntegration.summary.suiteFailed'));
     } finally {
       setTestingInProgress(false);
     }
@@ -246,13 +247,13 @@ export const TestIntegration: React.FC = () => {
   const getStatusBadge = (status: TestResult['status']) => {
     switch (status) {
       case 'success':
-        return <Badge className="bg-green-100 text-green-800">Passed</Badge>;
+        return <Badge className="bg-green-100 text-green-800">{t('testIntegration.status.passed')}</Badge>;
       case 'failed':
-        return <Badge className="bg-red-100 text-red-800">Failed</Badge>;
+        return <Badge className="bg-red-100 text-red-800">{t('testIntegration.status.failed')}</Badge>;
       case 'testing':
-        return <Badge className="bg-blue-100 text-blue-800">Testing...</Badge>;
+        return <Badge className="bg-blue-100 text-blue-800">{t('testIntegration.status.testing')}</Badge>;
       default:
-        return <Badge variant="secondary">Pending</Badge>;
+        return <Badge variant="secondary">{t('testIntegration.status.pending')}</Badge>;
     }
   };
 
@@ -261,7 +262,7 @@ export const TestIntegration: React.FC = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
-            <span>Phase 1: Frontend-Backend Integration Test</span>
+            <span>{t('testIntegration.title')}</span>
             <Badge variant={connectionStatus === 'online' ? 'default' : 'destructive'}>
               {connectionStatus}
             </Badge>
@@ -273,7 +274,7 @@ export const TestIntegration: React.FC = () => {
             <AlertDescription>
               <div className="flex items-center justify-between">
                 <span>
-                  Supabase Connection: {connectionStatus === 'online' ? 'Connected' : 'Disconnected'}
+                  {t('testIntegration.connection.label')} {connectionStatus === 'online' ? t('testIntegration.connection.connected') : t('testIntegration.connection.disconnected')}
                 </span>
                 <Button
                   size="sm"
@@ -282,7 +283,7 @@ export const TestIntegration: React.FC = () => {
                   disabled={testingInProgress}
                 >
                   <RefreshCw className="h-4 w-4 mr-1" />
-                  Check
+                  {t('testIntegration.connection.check')}
                 </Button>
               </div>
             </AlertDescription>
@@ -323,12 +324,12 @@ export const TestIntegration: React.FC = () => {
               {testingInProgress ? (
                 <>
                   <Loader2 className="h-5 w-5 animate-spin" />
-                  Running Tests...
+                  {t('testIntegration.buttons.running')}
                 </>
               ) : (
                 <>
                   <CheckCircle className="h-5 w-5" />
-                  Run Integration Tests
+                  {t('testIntegration.buttons.run')}
                 </>
               )}
             </Button>

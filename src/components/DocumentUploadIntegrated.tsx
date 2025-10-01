@@ -22,7 +22,6 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { documentService } from '@/services/supabaseService';
 import { applicationIntegration } from '@/services/applicationIntegrationService';
-import { imageAnalysisService } from '@/services/imageAnalysisService.lazy';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 
@@ -68,28 +67,11 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
 
   const getDocumentRequirements = () => {
     if (documentType === 'photo') {
-      return [
-        'Clear, recent photograph',
-        'White or light background',
-        'Face clearly visible',
-        'No glasses or head coverings (unless religious)',
-        'Minimum 600x600 pixels',
-        'Maximum file size: 5MB'
-      ];
+      return (t('upload.requirements.photo', { returnObjects: true }) as string[]) || [];
     } else if (documentType === 'passport') {
-      return [
-        'Clear scan or photo of passport bio page',
-        'All details clearly readable',
-        'No glare or shadows',
-        'Include machine-readable zone',
-        'Maximum file size: 10MB'
-      ];
+      return (t('upload.requirements.passport', { returnObjects: true }) as string[]) || [];
     } else {
-      return [
-        'Clear, readable document',
-        'PDF or image format',
-        'Maximum file size: 10MB'
-      ];
+      return (t('upload.requirements.supporting', { returnObjects: true }) as string[]) || [];
     }
   };
 
@@ -102,7 +84,7 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
     if (!allowedTypes.includes(file.type)) {
       return { 
         valid: false, 
-        error: `Invalid file type. Allowed: ${allowedTypes.join(', ')}` 
+        error: t('upload.error.invalidType', { types: allowedTypes.join(', ') })
       };
     }
 
@@ -111,37 +93,15 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
     if (file.size > maxSize) {
       return { 
         valid: false, 
-        error: `File too large. Maximum size: ${maxSize / 1048576}MB` 
+        error: t('upload.error.tooLarge', { max: Math.floor(maxSize / 1048576) })
       };
     }
 
-    // For photos, perform additional validation
+    // No quality analysis/validation for photos
     if (documentType === 'photo' && file.type.startsWith('image/')) {
-      try {
-        setAnalyzing(true);
-        
-        // Create preview URL
-        const url = URL.createObjectURL(file);
-        setPreviewUrl(url);
-
-        // Analyze the photo
-        const analysis = await imageAnalysisService.analyzePhoto(url);
-        setAnalysisResult(analysis);
-
-        if (analysis.score < 50) {
-          return { 
-            valid: false, 
-            error: 'Photo quality too low. Please upload a clearer image.' 
-          };
-        }
-
-        return { valid: true };
-      } catch (error) {
-        console.error('Photo analysis failed:', error);
-        return { valid: true }; // Allow upload even if analysis fails
-      } finally {
-        setAnalyzing(false);
-      }
+      // Still create preview
+      const url = URL.createObjectURL(file);
+      setPreviewUrl(url);
     }
 
     return { valid: true };
@@ -159,8 +119,8 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
     // Validate file
     const validation = await validateFile(file);
     if (!validation.valid) {
-      toast.error(validation.error || 'Invalid file');
-      if (onError) onError(validation.error || 'Invalid file');
+      toast.error(validation.error || t('upload.error.invalid'));
+      if (onError) onError(validation.error || t('upload.error.invalid'));
       return;
     }
 
@@ -182,8 +142,7 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
       const result = await applicationIntegration.uploadDocument(
         applicantId,
         file,
-        documentType,
-        analysisResult?.score
+        documentType
       );
 
       clearInterval(progressInterval);
@@ -196,7 +155,7 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
           score: analysisResult?.score
         });
 
-        toast.success(`${getDocumentTitle()} uploaded successfully!`);
+        toast.success(t('upload.successWith', { title: getDocumentTitle() }));
         
         if (onUploadComplete) {
           onUploadComplete(result.documentId, {
@@ -207,14 +166,14 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
           });
         }
       } else {
-        throw new Error(result.error || 'Upload failed');
+        throw new Error(result.error || t('upload.error.failed'));
       }
     } catch (error: any) {
       console.error('Upload error:', error);
-      toast.error(error.message || 'Failed to upload document');
+      toast.error(error.message || t('upload.error.failedGeneric'));
       
       if (onError) {
-        onError(error.message || 'Upload failed');
+        onError(error.message || t('upload.error.failed'));
       }
     } finally {
       setUploading(false);
@@ -243,7 +202,7 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
           </span>
           {required && (
             <Badge variant="destructive" className="text-xs">
-              Required
+              {t('common.required')}
             </Badge>
           )}
         </CardTitle>
@@ -253,7 +212,7 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
         <div className="bg-blue-50 p-4 rounded-lg space-y-2">
           <h4 className="font-medium text-sm text-blue-900 flex items-center gap-2">
             <Shield className="h-4 w-4" />
-            Requirements:
+            {t('upload.requirements.title')}
           </h4>
           <ul className="text-xs text-blue-800 space-y-1">
             {getDocumentRequirements().map((req, index) => (
@@ -275,25 +234,25 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
               {uploading ? (
                 <div className="space-y-3">
                   <Loader2 className="h-10 w-10 mx-auto text-blue-600 animate-spin" />
-                  <p className="text-sm text-gray-600">Uploading...</p>
+                  <p className="text-sm text-gray-600">{t('upload.status.uploading')}</p>
                   <Progress value={uploadProgress} className="max-w-xs mx-auto" />
                 </div>
               ) : analyzing ? (
                 <div className="space-y-3">
                   <Loader2 className="h-10 w-10 mx-auto text-blue-600 animate-spin" />
-                  <p className="text-sm text-gray-600">Analyzing image quality...</p>
+                  <p className="text-sm text-gray-600">{t('upload.status.analyzing')}</p>
                 </div>
               ) : (
                 <div className="space-y-3">
                   <Upload className="h-10 w-10 mx-auto text-gray-400" />
                   <div>
                     <p className="text-sm font-medium text-gray-700">
-                      Click to upload or drag and drop
+                      {t('upload.prompt')}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
                       {documentType === 'photo' 
-                        ? 'JPG, PNG up to 5MB'
-                        : 'JPG, PNG, PDF up to 10MB'
+                        ? t('upload.hint.photo')
+                        : t('upload.hint.document')
                       }
                     </p>
                   </div>
@@ -319,47 +278,15 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
                 <div className="relative">
                   <img
                     src={previewUrl}
-                    alt="Photo preview"
+                    alt={t('upload.photoPreview')}
                     className="max-w-xs max-h-64 rounded-lg shadow-lg"
                   />
-                  {analysisResult && (
-                    <div className="absolute top-2 right-2 bg-white rounded-lg shadow-md p-2">
-                      <div className="flex items-center gap-1">
-                        {getScoreIcon(analysisResult.score)}
-                        <span className={`font-bold text-sm ${getScoreColor(analysisResult.score)}`}>
-                          {analysisResult.score}%
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                  {/* No score display */}
                 </div>
               </div>
             )}
 
-            {/* Analysis Results */}
-            {analysisResult && documentType === 'photo' && (
-              <Alert className={
-                analysisResult.score >= 75 ? 'border-green-200 bg-green-50' :
-                analysisResult.score >= 50 ? 'border-yellow-200 bg-yellow-50' :
-                'border-red-200 bg-red-50'
-              }>
-                <AlertDescription className="space-y-2">
-                  <div className="font-medium">
-                    Photo Quality Score: {analysisResult.score}%
-                  </div>
-                  {analysisResult.issues && analysisResult.issues.length > 0 && (
-                    <div className="text-sm space-y-1">
-                      <p className="font-medium">Issues detected:</p>
-                      <ul className="list-disc list-inside">
-                        {analysisResult.issues.map((issue: string, index: number) => (
-                          <li key={index}>{issue}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </AlertDescription>
-              </Alert>
-            )}
+            {/* No analysis results */}
           </div>
         ) : (
           /* Success State */
@@ -367,12 +294,12 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
             <Alert className="border-green-200 bg-green-50">
               <CheckCircle className="h-4 w-4 text-green-600" />
               <AlertDescription className="ml-2">
-                <div className="font-medium">Document uploaded successfully!</div>
+                <div className="font-medium">{t('upload.success')}</div>
                 <div className="text-sm text-gray-600 mt-1">
-                  File: {uploadedDocument.name}
+                  {t('upload.file')}: {uploadedDocument.name}
                   {uploadedDocument.score && (
                     <span className="ml-2">
-                      (Quality: {uploadedDocument.score}%)
+                      ({t('upload.quality')}: {uploadedDocument.score}%)
                     </span>
                   )}
                 </div>
@@ -390,7 +317,7 @@ export const DocumentUploadIntegrated: React.FC<DocumentUploadIntegratedProps> =
                 className="gap-2"
               >
                 <Upload className="h-4 w-4" />
-                Replace Document
+                {t('upload.replace')}
               </Button>
             </div>
           </div>

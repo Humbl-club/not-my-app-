@@ -47,12 +47,10 @@ const Documents = () => {
                 <div className="mt-4 text-sm text-muted-foreground">
                   <h4 className="font-medium mb-2">{t('application.documents.passport.requirements.title')}</h4>
                   <ul className="list-disc list-inside space-y-1">
-                    <li>The photo must be unaltered by effects or filters</li>
-                    <li>Original, not a screenshot or photocopy</li>
-                    <li>Of a physical passport, not a digital passport</li>
-                    <li>In colour</li>
-                    <li>Horizontal (landscape)</li>
-                    <li>A jpg or jpeg file</li>
+                    {(t('application.documents.passport.requirements.extra', { returnObjects: true }) as string[]).map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
+                    <li>{t('application.documents.passport.requirements.format')}</li>
                     <li>{t('application.documents.passport.requirements.readable')}</li>
                     <li>{t('application.documents.passport.requirements.visible')}</li>
                     <li>{t('application.documents.passport.requirements.noGlare')}</li>
@@ -89,19 +87,19 @@ const Documents = () => {
                   <h4 className="font-medium mb-2">{t('application.documents.photo.requirements.title')}</h4>
                   <div className="space-y-3">
                     <div>
-                      <p className="font-medium text-foreground mb-1">The photo must be:</p>
+                      <p className="font-medium text-foreground mb-1">{t('application.documents.photo.requirements.headings.mustBe')}</p>
                       <ul className="list-disc list-inside space-y-1">
-                        <li>different to the one in your passport</li>
-                        <li>recently taken (no more than 3 months old)</li>
-                        <li>vertical (portrait)</li>
-                        <li>a jpg or jpeg file</li>
+                        {(t('application.documents.photo.requirements.mustBe', { returnObjects: true }) as string[]).map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
                       </ul>
                     </div>
                     <div>
-                      <p className="font-medium text-foreground mb-1">You must not:</p>
+                      <p className="font-medium text-foreground mb-1">{t('application.documents.photo.requirements.headings.mustNot')}</p>
                       <ul className="list-disc list-inside space-y-1">
-                        <li>upload a photo of another photo</li>
-                        <li>use any effects or filters</li>
+                        {(t('application.documents.photo.requirements.mustNot', { returnObjects: true }) as string[]).map((item, idx) => (
+                          <li key={idx}>{item}</li>
+                        ))}
                       </ul>
                     </div>
                   </div>

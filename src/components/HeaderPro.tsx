@@ -4,12 +4,14 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, Shield, Phone } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { t } from '@/i18n/translations';
+import { t as legacyT } from '@/i18n/translations';
+import { useTranslation } from 'react-i18next';
 import { LanguageService } from '@/services/languageService';
 
 export const HeaderPro: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useTranslation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [currentLang, setCurrentLang] = useState('en');
@@ -38,10 +40,10 @@ export const HeaderPro: React.FC = () => {
 
 
   const navItems = [
-    { label: t('nav.apply', currentLang), path: '/application', highlight: true },
-    { label: t('nav.track', currentLang), path: '/track' },
-    { label: t('nav.requirements', currentLang), path: '/requirements' },
-    { label: t('nav.help', currentLang), path: '/help' },
+    { label: legacyT('nav.apply', currentLang), path: '/application', highlight: true },
+    { label: legacyT('nav.track', currentLang), path: '/track' },
+    { label: legacyT('nav.requirements', currentLang), path: '/requirements' },
+    { label: legacyT('nav.help', currentLang), path: '/help' },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -54,11 +56,11 @@ export const HeaderPro: React.FC = () => {
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <Shield className="w-4 h-4" />
-              <span>Official UK ETA Service</span>
+              <span>{t('header.topbar.official')}</span>
             </div>
             <div className="hidden md:flex items-center gap-2">
               <Phone className="w-4 h-4" />
-              <span>24/7 Support</span>
+              <span>{t('header.topbar.support')}</span>
             </div>
           </div>
           <div className="flex items-center gap-4">
@@ -83,13 +85,13 @@ export const HeaderPro: React.FC = () => {
             >
               <div className="relative">
                 <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
-                  <span className="text-white font-bold text-xl">UK</span>
+                  <span className="text-white font-bold text-xl">{t('header.logo.short')}</span>
                 </div>
                 <div className="absolute -right-1 -top-1 w-3 h-3 bg-green-500 rounded-full animate-pulse" />
               </div>
               <div>
-                <div className="font-bold text-xl text-gray-900">ETA Gateway</div>
-                <div className="text-xs text-gray-600 -mt-1">Official Travel Authorization</div>
+                <div className="font-bold text-xl text-gray-900">{t('header.logo.title')}</div>
+                <div className="text-xs text-gray-600 -mt-1">{t('header.logo.subtitle')}</div>
               </div>
             </div>
 
@@ -127,7 +129,7 @@ export const HeaderPro: React.FC = () => {
                 onClick={() => navigate('/account')}
                 className="font-medium border-2"
               >
-                My Applications
+                {t('header.actions.myApplications')}
               </Button>
             </div>
 
@@ -183,7 +185,7 @@ export const HeaderPro: React.FC = () => {
               }}
               className="w-full font-medium border-2"
             >
-              My Applications
+              {t('header.actions.myApplications')}
             </Button>
           </div>
         </nav>

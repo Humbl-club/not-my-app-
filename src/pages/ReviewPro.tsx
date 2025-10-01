@@ -29,9 +29,11 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { DataManager } from '@/utils/dataManager';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 const ReviewPro = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   
   const [loading, setLoading] = useState(true);
   const [applicants, setApplicants] = useState<any[]>([]);
@@ -65,7 +67,7 @@ const ReviewPro = () => {
   };
 
   const formatDate = (dateString: string) => {
-    if (!dateString) return 'Not provided';
+    if (!dateString) return t('admin.files.notProvided');
     const date = new Date(dateString);
     return date.toLocaleDateString('en-GB', {
       day: 'numeric',
@@ -76,7 +78,7 @@ const ReviewPro = () => {
 
   const getCountryName = (code: string) => {
     // This would normally come from a countries list
-    return code || 'Not provided';
+    return code || t('admin.files.notProvided');
   };
 
   if (loading) {
@@ -86,7 +88,7 @@ const ReviewPro = () => {
         <div className="flex items-center justify-center py-32">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading application data...</p>
+            <p className="text-gray-600">{t('review.messages.processing')}</p>
           </div>
         </div>
         <FooterPro />
@@ -104,30 +106,20 @@ const ReviewPro = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full mb-4">
               <FileText className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-700">
-                Review Application
-              </span>
+              <span className="text-sm font-medium text-blue-700">{t('review.header.title')}</span>
             </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              Review Your Application
-            </h1>
-            <p className="text-lg text-gray-600">
-              Please review all information carefully before submitting
-            </p>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">{t('review.pageTitle')}</h1>
+            <p className="text-lg text-gray-600">{t('review.disclaimer')}</p>
             
             {/* Quick Stats */}
             <div className="flex justify-center gap-6 mt-6">
               <div className="flex items-center gap-2">
                 <Users className="w-4 h-4 text-blue-600" />
-                <span className="text-sm text-gray-700">
-                  <strong>{applicants.length}</strong> {applicants.length === 1 ? 'Applicant' : 'Applicants'}
-                </span>
+                <span className="text-sm text-gray-700"><strong>{applicants.length}</strong> {t('review.stats.applicants')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-green-600" />
-                <span className="text-sm text-gray-700">
-                  All Information Complete
-                </span>
+                <span className="text-sm text-gray-700">{t('review.stats.complete')}</span>
               </div>
             </div>
           </div>
@@ -140,10 +132,7 @@ const ReviewPro = () => {
           {/* Important Notice */}
           <Alert className="border-amber-200 bg-amber-50 mb-8">
             <AlertCircle className="h-4 w-4 text-amber-600" />
-            <AlertDescription className="text-amber-800">
-              <strong>Important:</strong> Please ensure all information is accurate and matches your passport exactly. 
-              False or incorrect information may result in denial of your ETA application.
-            </AlertDescription>
+            <AlertDescription className="text-amber-800">{t('review.disclaimer')}</AlertDescription>
           </Alert>
 
           {/* Applicants List */}
@@ -181,22 +170,17 @@ const ReviewPro = () => {
                           <CardTitle className="text-xl">
                             {applicant.firstName} {applicant.lastName}
                           </CardTitle>
-                          <p className="text-sm text-gray-600">
-                            {isMainApplicant ? 'Primary Applicant' : `Additional Applicant ${index + 1}`}
-                          </p>
+                          <p className="text-sm text-gray-600">{isMainApplicant ? t('review.summary.mainApplicant') : t('review.summary.additionalApplicant', { number: index + 1 })}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Badge className="bg-green-100 text-green-700 border-green-200">
-                          <CheckCircle className="w-4 h-4 mr-1" />
-                          Complete
-                        </Badge>
+                        <Badge className="bg-green-100 text-green-700 border-green-200"><CheckCircle className="w-4 h-4 mr-1" />{t('paymentPro.applicants.complete')}</Badge>
                         <Button
                           variant="ghost"
                           size="sm"
                           className="text-gray-500"
                         >
-                          {isExpanded ? 'Hide Details' : 'Show Details'}
+                          {isExpanded ? t('review.actions.hideDetails') : t('review.actions.showDetails')}
                         </Button>
                       </div>
                     </div>
@@ -211,7 +195,7 @@ const ReviewPro = () => {
                         <div className="flex items-center justify-between mb-4">
                           <h3 className="font-semibold flex items-center gap-2">
                             <FileText className="w-4 h-4 text-blue-600" />
-                            Personal Information
+                            {t('review.summary.title')}
                           </h3>
                           <Button
                             variant="outline"
@@ -219,7 +203,7 @@ const ReviewPro = () => {
                             onClick={() => handleEdit((index + 1).toString(), 'personal')}
                           >
                             <Edit className="w-4 h-4 mr-1" />
-                            Edit
+                            {t('review.summary.editButton')}
                           </Button>
                         </div>
                         
@@ -325,7 +309,7 @@ const ReviewPro = () => {
                               <div className="relative rounded-lg overflow-hidden border-2 border-gray-200">
                                 <img 
                                   src={applicant.passportPhoto} 
-                                  alt="Passport" 
+                                  alt={t('documents.alt.passport')}
                                   className="w-full h-32 object-cover bg-gray-50"
                                 />
                                 <Badge className="absolute top-2 right-2 bg-green-100 text-green-700">
@@ -342,7 +326,7 @@ const ReviewPro = () => {
                               <div className="relative rounded-lg overflow-hidden border-2 border-gray-200">
                                 <img 
                                   src={applicant.personalPhoto} 
-                                  alt="Personal" 
+                                  alt={t('documents.alt.personal')}
                                   className="w-full h-32 object-cover bg-gray-50"
                                 />
                                 <Badge className="absolute top-2 right-2 bg-green-100 text-green-700">
@@ -361,31 +345,31 @@ const ReviewPro = () => {
                       <div>
                         <h3 className="font-semibold flex items-center gap-2 mb-4">
                           <Shield className="w-4 h-4 text-red-600" />
-                          Security Declarations
+                          {t('review.security.title')}
                         </h3>
                         
                         <div className="space-y-2 text-sm">
                           <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                            <span className="text-gray-600">Criminal Convictions</span>
+                            <span className="text-gray-600">{t('review.security.criminal')}</span>
                             <Badge className={cn(
                               "border",
                               applicant.hasCriminalConvictions === 'no'
                                 ? "bg-green-100 text-green-700 border-green-200"
                                 : "bg-red-100 text-red-700 border-red-200"
                             )}>
-                              {applicant.hasCriminalConvictions === 'no' ? 'No' : 'Yes'}
+                              {applicant.hasCriminalConvictions === 'no' ? t('review.security.no') : t('review.security.yes')}
                             </Badge>
                           </div>
                           
                           <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                            <span className="text-gray-600">War Crimes Convictions</span>
+                            <span className="text-gray-600">{t('review.security.warCrimes')}</span>
                             <Badge className={cn(
                               "border",
                               applicant.hasWarCrimesConvictions === 'no'
                                 ? "bg-green-100 text-green-700 border-green-200"
                                 : "bg-red-100 text-red-700 border-red-200"
                             )}>
-                              {applicant.hasWarCrimesConvictions === 'no' ? 'No' : 'Yes'}
+                              {applicant.hasWarCrimesConvictions === 'no' ? t('review.security.no') : t('review.security.yes')}
                             </Badge>
                           </div>
                         </div>
@@ -402,31 +386,29 @@ const ReviewPro = () => {
             <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50">
               <CardTitle className="flex items-center gap-2">
                 <CreditCard className="w-5 h-5 text-green-600" />
-                Payment Summary
+                {t('review.paymentSummary.title')}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Number of Applicants</span>
+                  <span className="text-gray-600">{t('review.paymentSummary.numApplicants')}</span>
                   <span className="font-medium">{applicants.length}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Fee per Applicant</span>
+                  <span className="text-gray-600">{t('review.paymentSummary.feePerApplicant')}</span>
                   <span className="font-medium">£16.00</span>
                 </div>
                 <Separator />
                 <div className="flex justify-between text-lg font-bold">
-                  <span>Total Amount</span>
+                  <span>{t('review.paymentSummary.totalAmount')}</span>
                   <span className="text-green-600">£{(applicants.length * 16).toFixed(2)}</span>
                 </div>
               </div>
               
               <Alert className="mt-4 border-blue-200 bg-blue-50">
                 <Info className="h-4 w-4 text-blue-600" />
-                <AlertDescription className="text-blue-800 text-sm">
-                  Payment will be processed on the next page using secure encryption
-                </AlertDescription>
+                <AlertDescription className="text-blue-800 text-sm">{t('review.paymentSummary.paymentInfo')}</AlertDescription>
               </Alert>
             </CardContent>
           </Card>
@@ -436,15 +418,11 @@ const ReviewPro = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-amber-900">
                 <AlertCircle className="w-5 h-5 text-amber-600" />
-                Declaration
+                {t('review.declaration.title')}
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-amber-800 leading-relaxed">
-                By proceeding to payment, I declare that all information provided in this application is true, 
-                complete, and accurate to the best of my knowledge. I understand that providing false information 
-                may result in the refusal of my ETA application and may affect future travel to the UK.
-              </p>
+              <p className="text-sm text-amber-800 leading-relaxed">{t('review.declaration.text')}</p>
             </CardContent>
           </Card>
 
@@ -456,14 +434,14 @@ const ReviewPro = () => {
               className="px-6 py-3 rounded-xl"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Manage
+              {t('review.actions.backManage')}
             </Button>
             
             <Button
               onClick={handleSubmit}
               className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
             >
-              Proceed to Payment
+              {t('review.header.proceedToPayment')}
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </div>
@@ -473,13 +451,11 @@ const ReviewPro = () => {
             <div className="flex items-start gap-4">
               <Info className="w-6 h-6 text-blue-600 mt-1" />
               <div>
-                <h3 className="font-semibold mb-2">Before You Submit</h3>
+                <h3 className="font-semibold mb-2">{t('review.before.title')}</h3>
                 <ul className="space-y-1 text-sm text-gray-600">
-                  <li>• Ensure all names match passport exactly</li>
-                  <li>• Verify email addresses are correct for each applicant</li>
-                  <li>• Check that all photos are clear and meet requirements</li>
-                  <li>• Confirm passport numbers are accurate</li>
-                  <li>• Review security declarations carefully</li>
+                  {(t('review.before.items', { returnObjects: true }) as string[]).map((item, idx) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
                 </ul>
               </div>
             </div>

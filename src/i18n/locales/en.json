@@ -1,4 +1,42 @@
 {
+  "common": {
+    "loading": "Loading...",
+    "required": "Required",
+    "unknown": "Unknown",
+    "select": "Select nationality",
+    "other": "Other (please specify below)",
+    "remove": "Remove nationality",
+    "specify": "Please specify your other nationality",
+    "enterValue": "Enter nationality name",
+    "maxLimit": "Maximum {{count}} additional nationalities allowed",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "features": {
+    "section": {
+      "badge": "Why Choose Us",
+      "title": { "line1": "Enterprise-Grade Features for", "line2": "Seamless Travel Authorization" },
+      "description": "Built with the same standards used by Fortune 500 companies. Every feature designed for security, speed, and reliability."
+    },
+    "main": [
+      { "title": "Lightning Fast Processing", "description": "Get your UK ETA approved in as little as 48 hours with our streamlined application process.", "badge": "FASTEST", "highlight": true },
+      { "title": "Bank-Grade Security", "description": "Your data is protected with 256-bit SSL encryption and complies with UK data protection laws." },
+      { "title": "Global Support Network", "description": "Apply from anywhere in the world with support in 6 languages and local payment methods." }
+    ],
+    "additional": [
+      { "title": "Document Upload", "description": "Simple capture or upload — no checks" },
+      { "title": "Secure Payments", "description": "Multiple payment options available" },
+      { "title": "24/7 Support", "description": "Expert help whenever you need" },
+      { "title": "Mobile Optimized", "description": "Apply from any device seamlessly" },
+      { "title": "Data Protection", "description": "GDPR and UK compliant" },
+      { "title": "Save Progress", "description": "Resume application anytime" }
+    ],
+    "cta": {
+      "title": "Ready to Experience the Difference?",
+      "subtitle": "Join thousands of satisfied travelers who trust us with their UK travel authorization.",
+      "button": "Start Your Application"
+    }
+  },
   "header": {
     "phone": "+1 (555) 123-4567",
     "email": "support@etashub.com",
@@ -6,7 +44,19 @@
     "title": "ETAsHub",
     "subtitle": "Your Gateway to Global Travel",
     "trackApplication": "Track Application",
-    "startApplication": "Apply Now"
+    "startApplication": "Apply Now",
+    "topbar": {
+      "official": "Official UK ETA Service",
+      "support": "24/7 Support"
+    },
+    "logo": {
+      "short": "UK",
+      "title": "ETA Gateway",
+      "subtitle": "Official Travel Authorization"
+    },
+    "actions": {
+      "myApplications": "My Applications"
+    }
   },
   "hero": {
     "title": "Apply for Your UK ETA",
@@ -17,6 +67,37 @@
     "startApplication": "Start Your Application",
     "disclaimer": "ETAsHub is a private service provider and not affiliated with the UK government. You may apply directly on GOV.UK for the government fee only. Our service provides administrative assistance, tracking, and secure storage in addition to the government process.",
     "valueProposition": "Simplify Your Travel — Focus on Your Journey, We Handle the Admin"
+  },
+  "home": {
+    "badge": "UK ETA Application Service",
+    "heading": {
+      "line1": "Travel to the UK",
+      "line2": "Made Simple"
+    },
+    "description": "Apply for your UK Electronic Travel Authorization online. Secure SSL encryption and multi-language support.",
+    "benefits": {
+      "quick": { "value": "3 Minutes", "label": "Quick Apply" },
+      "secure": { "value": "Secure", "label": "256-bit SSL" },
+      "flow": { "value": "Multi-Step", "label": "Form Process" }
+    },
+    "cta": {
+      "start": "Start Your Application",
+      "track": "Track Application"
+    },
+    "card": {
+      "title": "UK ETA",
+      "subtitle": "Electronic Travel Authorization",
+      "status": "Active",
+      "reference": "Reference Number",
+      "validFrom": "Valid From",
+      "validUntil": "Valid Until",
+      "entry": "Multiple Entry"
+    },
+    "stats": {
+      "processing": { "value": "48h", "label": "Processing" },
+      "validity": { "value": "2yr", "label": "Validity" },
+      "price": { "value": "£42", "label": "Per Person" }
+    }
   },
   "trust": {
     "processing": "Average processing time",
@@ -51,9 +132,85 @@
     "step4": {"title": "Receive Authorization", "description": "Get your electronic travel authorization via email. Track your application status online 24/7.", "time": "1-3 business days"}
   },
   "footer": {
-    "links": {"terms": "Terms & Conditions", "privacy": "Privacy Policy", "cookies": "Cookie Policy", "refund": "Refund Policy"},
-    "contact": "Contact: support@uketaservice.com | Company Registration: [Details]",
-    "copyright": "© 2024 UK ETA Application Service. All rights reserved."
+    "newsletter": {
+      "title": "Stay Updated",
+      "subtitle": "Get travel tips, visa updates, and exclusive offers delivered to your inbox",
+      "placeholder": "Enter your email",
+      "subscribe": "Subscribe"
+    },
+    "tagline": "Your trusted partner for UK Electronic Travel Authorization. Fast, secure, and professional visa services with industry-leading approval rates.",
+    "contact": {
+      "telHref": "tel:+44-800-123-4567",
+      "phone": "+44 800 123 4567",
+      "mailHref": "mailto:support@etagateway.uk",
+      "email": "support@etagateway.uk",
+      "availability": "24/7 Online Support"
+    },
+    "categories": {
+      "services": "Services",
+      "support": "Support",
+      "company": "Company",
+      "resources": "Resources"
+    },
+    "links": {
+      "services": {
+        "ukEta": "UK ETA Application",
+        "track": "Track Application",
+        "group": "Group Applications",
+        "requirements": "Document Requirements",
+        "photoGuide": "Photo Guidelines"
+      },
+      "support": {
+        "help": "Help Center",
+        "contact": "Contact Us",
+        "faq": "FAQs",
+        "processing": "Processing Times",
+        "refunds": "Refund Policy"
+      },
+      "company": {
+        "about": "About Us",
+        "privacy": "Privacy Policy",
+        "terms": "Terms of Service",
+        "cookies": "Cookie Policy",
+        "security": "Security"
+      },
+      "resources": {
+        "guide": "Travel Guide",
+        "immigration": "UK Immigration Info",
+        "embassies": "Embassy Contacts",
+        "insurance": "Travel Insurance",
+        "blog": "Blog"
+      }
+    },
+    "sections": {
+      "security": "Security & Compliance",
+      "payments": "Accepted Payments",
+      "languages": "Available Languages"
+    },
+    "certifications": {
+      "ssl": "SSL Secured",
+      "encrypted": "Data Encrypted",
+      "iso": "ISO Certified",
+      "gdpr": "GDPR Compliant"
+    },
+    "payments": {
+      "visa": "Visa",
+      "mastercard": "Mastercard",
+      "amex": "Amex",
+      "paypal": "PayPal",
+      "apple": "Apple Pay",
+      "google": "Google Pay"
+    },
+    "languages": {
+      "supported": "Support in 6+ languages worldwide"
+    },
+    "bottom": {
+      "copy": "© {{year}} UK ETA Gateway. All rights reserved. Not affiliated with UK Government.",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "cookies": "Cookies",
+      "sitemap": "Sitemap"
+    }
   },
   "legal": {
     "title": "Legal Disclaimer",
@@ -118,7 +275,14 @@
           "readable": "Clear, readable image of passport personal details page",
           "visible": "All text must be visible and legible",
           "noGlare": "No glare or shadows",
-          "format": "JPG or JPEG format only"
+          "format": "JPG or JPEG format only",
+          "extra": [
+            "The photo must be unaltered by effects or filters",
+            "Original, not a screenshot or photocopy",
+            "Of a physical passport, not a digital passport",
+            "In colour",
+            "Horizontal (landscape)"
+          ]
         }
       },
       "photo": {
@@ -131,7 +295,18 @@
           "noObjects": "No people or objects in background",
           "visibility": "Full head, shoulders, and upper body visible",
           "lighting": "Even lighting with no shadows or glare",
-          "features": "Clear visibility of facial features"
+          "features": "Clear visibility of facial features",
+          "mustBe": [
+            "Different to the one in your passport",
+            "Recently taken (no more than 3 months old)",
+            "Vertical (portrait)",
+            "JPG or JPEG file"
+          ],
+          "mustNot": [
+            "Upload a photo of another photo",
+            "Use any effects or filters"
+          ],
+          "headings": { "mustBe": "The photo must be:", "mustNot": "You must not:" }
         }
       }
     },
@@ -300,14 +475,351 @@
       "percentComplete": "% complete"
     }
   },
+  "applicationPro": {
+    "badge": "Application Type",
+    "title": "Choose Your Application Type",
+    "subtitle": "Select whether you're applying for yourself or for a group of travelers",
+    "individual": {
+      "title": "Individual Application",
+      "subtitle": "Apply for a single person's UK ETA",
+      "bullets": [
+        "Quick 10-minute process",
+        "Single payment of £16",
+        "Immediate processing",
+        "Save and resume anytime"
+      ],
+      "cta": "Start Individual Application"
+    },
+    "group": {
+      "title": "Group Application",
+      "subtitle": "Apply for multiple travelers together",
+      "bullets": [
+        "Up to 50 applicants",
+        "Single payment for all",
+        "Manage all applications together",
+        "Perfect for families or tours"
+      ],
+      "cta": "Start Group Application"
+    },
+    "info": {
+      "title": "Important Information",
+      "secure": { "title": "Secure Process", "desc": "256-bit SSL encryption protects your data" },
+      "save": { "title": "Save Progress", "desc": "Resume your application anytime within 30 days" },
+      "multi": { "title": "Multi-Language", "desc": "Available in 6 languages for your convenience" }
+    },
+    "back": "Back to Home"
+  },
+  "applicationManager": {
+    "progress": {
+      "step": "Step 2 of 5: Manage Applicants",
+      "complete": "{{percent}}% Complete"
+    },
+    "badge": {
+      "individual": "Individual Application",
+      "group": "Group Application"
+    },
+    "title": {
+      "individual": "Manage Your Application",
+      "group": "Manage Your Applicants"
+    },
+    "subtitle": {
+      "individual": "Complete your personal information and documents",
+      "group": "Add and manage up to {{max}} applicants in one application"
+    },
+    "summary": {
+      "complete": "Complete",
+      "inProgress": "In Progress",
+      "available": "Available"
+    },
+    "applicantCard": {
+      "primary": "Primary Applicant",
+      "additional": "Additional Applicant {{n}}",
+      "main": "Main Applicant",
+      "applicant": "Applicant {{n}}",
+      "complete": "Complete",
+      "personal": "Personal Information",
+      "completed": "Completed",
+      "notStarted": "Not Started",
+      "documents": "Documents & Photo",
+      "uploaded": "Uploaded",
+      "required": "Required",
+      "editHint": "Click the edit button to complete this applicant's information"
+    },
+    "add": {
+      "title": "Add Another Applicant",
+      "subtitle": "You can add up to {{remaining}} more {{remaining, plural, one {applicant} other {applicants}}}",
+      "button": "Add Applicant"
+    },
+    "help": {
+      "title": "Important Information",
+      "items": [
+        "Each applicant needs their own passport and photo",
+        "All information must match passport details exactly",
+        "You can save and resume your application at any time",
+        "Single payment covers all applicants (£16 per person)"
+      ]
+    },
+    "nav": {
+      "back": "Back",
+      "continue": "Continue to Payment",
+      "completeAll": "Complete all applicants to continue"
+    }
+  },
+  "accountProgress": {
+    "loading": "Loading your saved applications...",
+    "badge": "Your Applications",
+    "title": "Manage Your Applications",
+    "subtitle": "Resume saved applications or start a new UK ETA application",
+    "stats": { "active": "Active", "expired": "Expired" },
+    "actions": { "start": "Start New Application", "refresh": "Refresh", "startNow": "Start Your Application" },
+    "empty": {
+      "title": "No Saved Applications",
+      "body": "You don't have any saved applications on this device. Start a new application to get your UK ETA."
+    },
+    "card": {
+      "applicants": "Applicant(s)",
+      "savedAt": "Saved {{date}} at {{time}}",
+      "expired": "Expired",
+      "progress": "Application Progress",
+      "lastStep": "Last Step",
+      "more": "more",
+      "resume": "Resume Application",
+      "removeExpired": "Remove Expired Application"
+    },
+    "info": {
+      "secure": { "title": "Secure Storage", "desc": "Your data is encrypted and stored locally on this device only" },
+      "autosave": { "title": "Auto-Save", "desc": "Applications are saved for 30 minutes and can be resumed anytime" },
+      "multiple": { "title": "Multiple Applications", "desc": "Save and manage multiple applications simultaneously" }
+    },
+    "help": {
+      "title": "How Save & Resume Works",
+      "items": [
+        "Applications are automatically saved as you progress",
+        "Data is stored locally for 30 minutes for security",
+        "No account or login required - device-based storage",
+        "Clear your browser data to remove all saved applications"
+      ]
+    },
+    "toasts": {
+      "loadFailed": "Failed to load saved applications",
+      "restored": "Application restored successfully!",
+      "continuingFrom": "Continuing from {{step}}",
+      "resumeFailed": "Failed to resume application",
+      "confirmDelete": "Are you sure you want to delete this saved application? This action cannot be undone.",
+      "deleted": "Application deleted successfully",
+      "deleteFailed": "Failed to delete application"
+    }
+  },
+  "insurance": {
+    "seo": {
+      "title": "Travel Insurance Guidance for UK Visitors",
+      "description": "Understand typical cover types (medical, trip cancellation, baggage) and why insurance is recommended when visiting the UK.",
+      "keywords": "UK travel insurance, travel insurance guidance, medical cover UK travel"
+    },
+    "title": "Travel Insurance Guidance",
+    "intro": "We do not sell insurance, but here’s general guidance to consider before your trip:",
+    "list": [
+      "Medical coverage for emergencies during your stay",
+      "Trip cancellation/interruption benefits",
+      "Baggage loss and delay coverage",
+      "24/7 assistance services"
+    ],
+    "footer": "Compare policies from reputable providers and ensure your coverage dates match your travel dates. Always read the policy wording carefully."
+  },
+  "guide": {
+    "seo": {
+      "title": "UK Travel Guide for ETA | Step‑by‑Step, Requirements, Photos",
+      "description": "Your complete UK ETA travel guide: application steps, requirements, and photo checklist—plus tips to avoid delays.",
+      "keywords": "UK travel guide ETA, apply UK ETA, UK ETA requirements, ETA photo checklist"
+    },
+    "title": "UK ETA Travel Guide",
+    "intro": "Start here for a smooth application. Follow our guides below and apply with confidence.",
+    "browseAll": "Browse all resources →"
+  },
+  "embassies": {
+    "seo": {
+      "title": "Embassy Contacts | UK Embassies & Consulates Worldwide",
+      "description": "Find official contact details for UK embassies, high commissions, and consulates worldwide with links to GOV.UK directories.",
+      "keywords": "UK embassy contacts, UK consulate contact, British embassy worldwide, contact embassy UK"
+    },
+    "title": "Embassy Contacts",
+    "intro": "Use the official GOV.UK directories below to locate the correct UK embassy, high commission, or consulate for your country.",
+    "links": [
+      { "name": "Find UK Embassies and Consulates", "url": "https://www.gov.uk/world/embassies" },
+      { "name": "Find Foreign Embassies in the UK", "url": "https://www.gov.uk/government/publications/foreign-embassies-in-the-uk" }
+    ],
+    "tip": "Tip: Have your passport and application reference handy when contacting an office."
+  },
+  "immigration": {
+    "seo": {
+      "title": "UK Immigration Information: ETA vs Visa, Eligibility, How to Apply",
+      "description": "Understand UK ETA vs standard visas, who needs an ETA, and how to apply—plus official resources and best practices.",
+      "keywords": "UK immigration info, ETA vs visa UK, UK ETA eligibility, apply UK ETA"
+    },
+    "title": "UK Immigration Information",
+    "intro": "High‑level guidance on the UK ETA and how it compares to traditional visas. For definitive policy, visit GOV.UK.",
+    "cta": "Visit GOV.UK: Visas and Immigration →",
+    "ctaHref": "https://www.gov.uk/browse/visas-immigration"
+  },
+  "resourcesIndex": {
+    "seo": {
+      "title": "UK ETA Resources & Guides | Requirements, Photos, Processing",
+      "description": "Explore expert guides on UK ETA requirements, photo checklist, how to apply, group applications, processing times, tracking, privacy, and more.",
+      "keywords": "UK ETA resources, UK ETA guides, apply UK ETA, UK ETA photo requirements, track UK ETA, UK visa authorization",
+      "image": "https://etagateway.uk/og-image.png",
+      "ldName": "UK ETA Resources & Guides",
+      "ldDescription": "Authoritative resources about UK ETA requirements, how to apply, photo specs, processing times, and more."
+    },
+    "title": "UK ETA Resources & Guides",
+    "intro": "Clear, trustworthy information to help you apply correctly the first time. Browse essential topics below.",
+    "button": "Read guide"
+  },
+  "resourceArticle": {
+    "notFound": {
+      "title": "Resource Not Found",
+      "body": "The guide you’re looking for doesn’t exist. Go back to",
+      "link": "resources"
+    },
+    "meta": {
+      "by": "",
+      "published": "Published",
+      "updated": "Updated"
+    },
+    "faq": "Frequently Asked Questions",
+    "related": "Related Guides",
+    "back": "← Back to all resources"
+  },
+  "blog": {
+    "seo": {
+      "title": "UK ETA Blog & Guides",
+      "description": "Latest guidance on UK ETA requirements, application steps, photo rules, processing times, and more.",
+      "keywords": "UK ETA blog, UK ETA guides, UK visa authorization articles"
+    },
+    "title": "UK ETA Blog"
+  },
+  "testIntegration": {
+    "title": "Phase 1: Frontend-Backend Integration Test",
+    "connection": {
+      "label": "Supabase Connection:",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "check": "Check"
+    },
+    "tests": {
+      "db": "Database Connection",
+      "storage": "Storage Service",
+      "auth": "Authentication",
+      "appCreate": "Application Creation",
+      "upload": "Document Upload",
+      "payment": "Payment Intent",
+      "email": "Email Service",
+      "realtime": "Real-time Updates"
+    },
+    "status": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "testing": "Testing...",
+      "pending": "Pending"
+    },
+    "buttons": {
+      "run": "Run Integration Tests",
+      "running": "Running Tests..."
+    },
+    "summary": {
+      "allPassed": "All {{count}} tests passed! Integration complete.",
+      "someFailed": "{{passed}} passed, {{failed}} failed. Check details.",
+      "suiteFailed": "Test suite failed to complete"
+    },
+    "realtime": {
+      "subsWorking": "Subscriptions working",
+      "noUpdates": "No updates received",
+      "noApp": "No test application"
+    },
+    "messages": {
+      "dbConnected": "Connected to Supabase",
+      "dbFailed": "Cannot connect to database",
+      "noBuckets": "No storage buckets found",
+      "authn": "Authenticated",
+      "anon": "Anonymous mode",
+      "created": "Created: {{id}}",
+      "uploadOk": "Upload endpoint working",
+      "paymentOk": "Payment service responding",
+      "emailOk": "Email service responding"
+    },
+    "labels": {
+      "testAppId": "Test Application ID:",
+      "supabaseId": "Supabase ID:",
+      "type": "Type:",
+      "status": "Status:"
+    }
+  },
+  "secureTrack": {
+    "lock": {
+      "title": "Account Locked",
+      "message": "Too many failed attempts. Please try again in {{minutes}} minutes."
+    },
+    "form": {
+      "title": "Track Your Application Securely",
+      "desc": "Enter your reference number and verification details to view your application status.",
+      "notice": "For security, you'll need your reference number and security code sent to your email. You have {{attempts}} attempts remaining.",
+      "reference": { "label": "Reference Number *", "placeholder": "UK-YYYY-XXXX-XXXX-XX", "hint": "Format: UK-YYYY-XXXX-XXXX-XX (found in your confirmation email)" },
+      "code": { "label": "Security Code *", "placeholder": "6-digit code", "hint": "The 6-digit code sent to your email with your confirmation" },
+      "additional": { "label": "Additional Verification (Optional)", "tabs": { "code": "Code Only", "email": "+ Email", "dob": "+ Date of Birth" } },
+      "email": { "label": "Email Address", "hint": "The email used when submitting your application" },
+      "dob": { "label": "Primary Applicant's Date of Birth", "hint": "Date of birth of the primary applicant" },
+      "verifying": "Verifying...",
+      "verify": "Verify"
+    },
+    "toasts": {
+      "verified": "Verification successful! Loading your application...",
+      "verifyFailed": "Verification failed",
+      "verifyError": "An error occurred during verification. Please try again.",
+      "loadFailed": "Failed to load application data"
+    },
+    "status": {
+      "title": "Application Status",
+      "lock": "Lock",
+      "reference": "Reference:",
+      "app": "Application Status",
+      "payment": "Payment Status",
+      "paymentConfirmed": "Payment confirmed",
+      "estimated": "Estimated:",
+      "progress": "Processing Progress",
+      "timeline": "Application Timeline",
+      "created": "Created:",
+      "submitted": "Submitted:",
+      "applicants": "Applicants ({{count}})",
+      "session": "This session will expire in 30 minutes for security. Your data is protected and only visible after verification.",
+      "estimatedTimes": { "submitted": "3-5 business days", "processing": "1-2 business days", "approved": "Completed", "rejected": "Review required", "draft": "Not submitted" }
+    }
+  },
   "tracking": {
     "title": "Track Your Application",
     "subtitle": "Enter your reference number to check your application status",
     "lookupTitle": "Application Lookup",
     "referenceNumber": "Reference Number",
+    "securityCode": "Security Code",
     "referencePlaceholder": "Enter your reference number (e.g., ETA-2024-001234)",
     "trackButton": "Track Application",
     "hint": "Your reference number was provided in your confirmation email.",
+    "securityCodePlaceholder": "6-digit code",
+    "securityVerification": "Security Verification",
+    "hintReferenceFocused": "Found in your confirmation email",
+    "hintSecurityFocused": "Sent with your confirmation email",
+    "backHome": "Back to Home",
+    "session": "Your session will expire after 30 minutes of inactivity for security.",
+    "toasts": {
+      "found": "Application found!",
+      "foundDemo": "Application found (Demo Mode)",
+      "notFound": "Application not found",
+      "invalid": "Invalid reference or security code",
+      "security": "Please complete the security verification",
+      "checkEmail": "Check your email for the security code"
+    },
+    "help": {
+      "cantFind": "Can't find your security code?",
+      "contactPrefix": "Need help? Contact support at"
+    },
     "applicationStatus": "Application Status: {{ref}}",
     "labels": {
       "applicantName": "Applicant Name",
@@ -352,6 +864,55 @@
       "complex": "Complex Cases: Up to 10 days"
     }
   },
+  "trackPro": {
+    "badge": "Application Tracking",
+    "title": "Track Your UK ETA Application",
+    "subtitle": "Enter your tracking code to check the current status of your application",
+    "errors": {
+      "empty": "Please enter a tracking code",
+      "format": "Invalid tracking code format. Should be: ETA-XXXX-XXXX"
+    },
+    "form": {
+      "title": "Enter Your Tracking Code",
+      "referenceLabel": "Application Reference Number",
+      "referencePlaceholder": "ETA-1234-5678",
+      "hint": "Your tracking code was sent to your email after payment completion",
+      "submit": "Track Application",
+      "tracking": "Tracking Application...",
+      "securityNotice": "Your tracking information is secured with 256-bit encryption",
+      "trackAnother": "Track Another Application"
+    },
+    "details": {
+      "reference": "Reference Number",
+      "currentStatus": "Current Status",
+      "submittedDate": "Submitted Date",
+      "paymentStatus": "Payment Status",
+      "paymentReceived": "Payment Received",
+      "paymentPending": "Pending",
+      "paid": "Paid"
+    },
+    "timeline": {
+      "title": "Processing Timeline"
+    },
+    "statusMessages": {
+      "submitted": "Your application has been received and is in the queue for review.",
+      "in_review": "Your application is currently being reviewed by our team. This typically takes 48-72 hours.",
+      "approved": "Congratulations! Your UK ETA has been approved. You can download your authorization below.",
+      "denied": "Unfortunately, your application has been denied. Please check your email for more information.",
+      "need_info": "We need additional information from you. Please check your email for instructions.",
+      "default": "Status update will be sent to your email address."
+    },
+    "help": {
+      "processing": { "title": "Processing Time", "desc": "Most applications are processed within 48-72 hours" },
+      "email": { "title": "Email Updates", "desc": "Check your email (including spam) for status updates" },
+      "security": { "title": "Secure & Private", "desc": "Your data is protected with enterprise-grade security" }
+    },
+    "cta": {
+      "title": "Don't Have a Tracking Code?",
+      "subtitle": "Start your UK ETA application today and receive your tracking code instantly",
+      "button": "Start New Application"
+    }
+  },
   "confirmation": {
     "title": "Application Submitted Successfully!",
     "subtitle": "Your UK ETA application has been received and is now being processed.",
@@ -359,6 +920,8 @@
     "referenceNumber": "Application Reference",
     "submissionDate": "Submission Date",
     "processingTime": "Expected Processing Time",
+    "processingTimeValue": "24-72 hours",
+    "applicants": { "label": "Applicants ({{count}})", "main": "Main Applicant", "other": "Applicant {{number}}" },
     "amountPaid": "Total Amount Paid",
     "nextSteps": {
       "title": "What Happens Next?",
@@ -408,6 +971,143 @@
     },
     "validation": {
       "emptyData": "No application data found. Please complete the application first."
+    },
+    "actions": {
+      "showDetails": "Show Details",
+      "hideDetails": "Hide Details",
+      "backManage": "Back to Manage"
+    },
+    "stats": {
+      "applicants": "Applicant(s)",
+      "complete": "All Information Complete"
+    },
+    "security": {
+      "title": "Security Declarations",
+      "criminal": "Criminal Convictions",
+      "warCrimes": "War Crimes Convictions",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "paymentSummary": {
+      "title": "Payment Summary",
+      "numApplicants": "Number of Applicants",
+      "feePerApplicant": "Fee per Applicant",
+      "totalAmount": "Total Amount",
+      "paymentInfo": "Payment will be processed on the next page using secure encryption"
+    },
+    "declaration": {
+      "title": "Declaration",
+      "text": "By proceeding to payment, I declare that all information provided in this application is true, complete, and accurate to the best of my knowledge. I understand that providing false information may result in the refusal of my ETA application and may affect future travel to the UK."
+    },
+    "before": {
+      "title": "Before You Submit",
+      "items": [
+        "Ensure all names match passport exactly",
+        "Verify email addresses are correct for each applicant",
+        "Check that all photos are clear and meet requirements",
+        "Confirm passport numbers are accurate",
+        "Review security declarations carefully"
+      ]
+    }
+  },
+  "applicantForm": {
+    "nameSection": {
+      "title": "Full Name",
+      "helper": "Enter your name exactly as it appears on your passport"
+    },
+    "personal": {
+      "title": "Personal Details"
+    },
+    "labels": {
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "passportNumber": "Passport Number",
+      "middleNames": "Middle Name(s)",
+      "dob": "Date of Birth",
+      "nationality": "Nationality"
+    },
+    "loading": "Loading applicant information...",
+    "progress": {
+      "step": "Step 3 of 5: Personal Information",
+      "autosave": "Auto-saves every 30 seconds",
+      "savedSecurely": "All progress is saved securely",
+      "complete": "{{percent}}% Complete",
+      "applicantBadge": "Applicant {{current}} of {{total}}"
+    },
+    "header": "Personal Information",
+    "subtitleMain": "Please provide your personal details as they appear on your passport",
+    "subtitleAdditional": "Please provide details for applicant {{number}}",
+    "toasts": {
+      "autosaved": "Progress saved automatically",
+      "saved": "Personal information saved successfully!",
+      "saveFailed": "Failed to save information. Please try again."
+    },
+    "placeholders": {
+      "firstName": "John",
+      "secondNames": "Optional",
+      "lastName": "Smith",
+      "passportNumber": "A12345678",
+      "city": "London",
+      "postal": "SW1A 1AA",
+      "country": "Select country",
+      "jobTitle": "Software Engineer",
+      "selectNationality": "Select nationality",
+      "addressLine2": "Apartment, suite, etc. (optional)"
+    },
+    "address": {
+      "line1": "Address Line 1",
+      "line2": "Address Line 2",
+      "city": "City",
+      "postal": "Postal Code",
+      "country": "Country"
+    },
+    "employment": {
+      "title": "Employment Information",
+      "question": "Are you currently employed?"
+    },
+    "security": {
+      "title": "Security Questions",
+      "disclaimer": "You must answer these questions truthfully. False information may result in denial of entry.",
+      "criminal": "Have you ever been convicted of a criminal offense?",
+      "warCrimes": "Have you ever been convicted of war crimes or crimes against humanity?"
+    },
+    "errors": {
+      "fixAbove": "Please correct the errors above before continuing"
+    },
+    "nav": {
+      "back": "Back",
+      "saving": "Saving...",
+      "continue": "Continue to Documents"
+    },
+    "help": {
+      "title": "Need Help?",
+      "items": [
+        "All fields marked with * are required",
+        "Your information must match your passport exactly",
+        "Your progress is automatically saved every 30 seconds",
+        "You can return to edit this information at any time"
+      ]
+    },
+    "validation": {
+      "firstName": { "required": "First name is required", "tooLong": "First name is too long" },
+      "secondNames": { "tooLong": "Middle names are too long" },
+      "lastName": { "required": "Last name is required", "tooLong": "Last name is too long" },
+      "namePattern": "Use only letters, spaces, hyphens and apostrophes",
+      "dob": { "invalid": "Invalid date of birth" },
+      "nationality": { "required": "Nationality is required" },
+      "email": { "required": "Email is required", "invalid": "Invalid email address" },
+      "passport": {
+        "min": "Passport number must be at least 6 characters",
+        "max": "Passport number must be at most 10 characters",
+        "pattern": "Use only letters and numbers"
+      },
+      "address": {
+        "line1": "Address line 1 is required",
+        "city": "City is required",
+        "postal": "Postal code is required",
+        "country": "Country is required"
+      },
+      "job": { "titleRequired": "Job title is required" }
     }
   },
   "jobSelector": {
@@ -423,5 +1123,834 @@
     "englishJobTitle": "Enter job title in English",
     "cancel": "Cancel",
     "noJobsFound": "No jobs found."
+  },
+  "documents": {
+    "header": {
+      "tag": "Document Upload",
+      "title": "Upload Your Documents",
+      "subtitle": "Please provide required documents",
+      "forApplicant": "Documents for {{name}}"
+    },
+    "stepLabel": "Step 2 of 5: Documents & Photos",
+    "applicantBadge": "Applicant {{current}} of {{total}}",
+    "capturedPassport": "Passport photo captured successfully!",
+    "capturedPersonal": "Personal photo captured successfully!",
+    "tabs": {
+      "passport": "Passport Photo Page",
+      "personal": "Personal Photo",
+      "uploaded": "Uploaded"
+    },
+    "photoRequirements": {
+      "title": "Photo Requirements",
+      "need": "What We Need",
+      "avoid": "What to Avoid",
+      "items": {
+        "clear": "Clear, recent passport-style photo",
+        "recent": "Taken within the last 6 months",
+        "background": "Plain light-colored background",
+        "visible": "Face clearly visible, eyes open",
+        "noAccessories": "No sunglasses or hats",
+        "blurry": "Blurry or low-quality images",
+        "filters": "Photos with filters or effects",
+        "busy": "Dark or busy backgrounds",
+        "group": "Group photos or selfies",
+        "far": "Photos taken from too far away"
+      }
+    },
+    "personalPhoto": {
+      "hint": "Upload a recent passport-style photo of yourself against a plain background"
+    },
+    "methods": {
+      "computer": "Upload from Computer",
+      "computerHint": "Drag and drop or browse files from your device",
+      "webcam": "Use Webcam",
+      "webcamHint": "Take a photo using your computer's camera",
+      "mobile": "Mobile Camera",
+      "mobileHint": "Use your phone's camera for better quality"
+    },
+    "alt": {
+      "passport": "Passport photo",
+      "personal": "Personal photo"
+    },
+    "allUploaded": "All required documents uploaded successfully! You can now continue to the next step.",
+    "nextApplicant": "Next Applicant",
+    "continueToPayment": "Continue to Payment",
+    "security": {
+      "title": "Your Documents Are Secure",
+      "ssl": "All uploads are encrypted with 256-bit SSL encryption",
+      "storage": "Your documents are stored securely and deleted after processing",
+      "privacy": "We never share your information with third parties"
+    },
+    "actions": {
+      "replace": "Replace"
+    },
+    "errors": {
+      "bothPhotos": "Please upload both photos before continuing",
+      "saveFailed": "Failed to save documents. Please try again."
+    },
+    "loadingRequirements": "Loading document requirements...",
+    "passportPhoto": {
+      "hint": "Upload a clear photo of your passport's information page showing your photo and details"
+    },
+    "saved": "Documents saved successfully!",
+    "alt": {
+      "passport": "Passport photo",
+      "personal": "Personal photo"
+    }
+  },
+  "upload": {
+    "status": {
+      "uploading": "Uploading...",
+      "analyzing": "Analyzing image quality..."
+    },
+    "prompt": "Click to upload or drag and drop",
+    "hint": {
+      "photo": "JPG, PNG up to 5MB",
+      "document": "JPG, PNG, PDF up to 10MB"
+    },
+    "success": "Document uploaded successfully!",
+    "successWith": "{{title}} uploaded successfully!",
+    "file": "File",
+    "quality": "Quality",
+    "replace": "Replace Document",
+    "photoPreview": "Photo preview",
+    "requirements": {
+      "title": "Requirements:",
+      "photo": [
+        "Clear, recent photograph",
+        "White or light background",
+        "Face clearly visible",
+        "No glasses or head coverings (unless religious)",
+        "Minimum 600x600 pixels",
+        "Maximum file size: 5MB"
+      ],
+      "passport": [
+        "Clear scan or photo of passport bio page",
+        "All details clearly readable",
+        "No glare or shadows",
+        "Include machine-readable zone",
+        "Maximum file size: 10MB"
+      ],
+      "supporting": [
+        "Clear, readable document",
+        "PDF or image format",
+        "Maximum file size: 10MB"
+      ]
+    },
+    "error": {
+      "invalidType": "Invalid file type. Allowed: {{types}}",
+      "tooLarge": "File too large. Maximum size: {{max}}MB",
+      "invalid": "Invalid file",
+      "failed": "Upload failed",
+      "failedGeneric": "Failed to upload document"
+    }
+  },
+  "photo": {
+    "capture": {
+      "title": "Capture Photo",
+      "secureUpload": "Secure Upload",
+      "passportRequirements": "Passport photo guidelines",
+      "personalRequirements": "Personal photo guidelines",
+      "tip": {
+        "background": "Plain, light background",
+        "lighting": "Good lighting, no shadows",
+        "centered": "Face clearly visible and centered",
+        "recent": "Recent photo (last 6 months)",
+        "noFilters": "No filters or editing"
+      },
+      "upload": "Upload File",
+      "webcam": "Use Webcam",
+      "mobile": "Mobile Camera",
+      "dropHint": "Click to browse or drag a photo here",
+      "chooseFile": "Choose File",
+      "requirements": "JPG or PNG • Max 5MB",
+      "takePhoto": "Take Photo",
+      "startCamera": "Start Camera",
+      "mobileHint": "Use your phone's camera or photo library",
+      "openMobile": "Open Camera / Photos",
+      "mobileBest": "Works best on mobile devices",
+      "tryAgain": "Try Again",
+      "usePhoto": "Use This Photo",
+      "alt": { "captured": "Captured photo" }
+    }
+  },
+  "admin": {
+    "files": {
+      "loading": "Loading documents...",
+      "none": "No files uploaded for this applicant yet.",
+      "title": "Document Files ({{count}})",
+      "downloadAll": "Download All",
+      "passport": "Passport Photo",
+      "personal": "Personal Photo",
+      "preview": "Preview",
+      "detailsTitle": "File Details",
+      "type": "Type",
+      "size": "Size",
+      "format": "Format",
+      "applicant": "Applicant",
+      "name": "Name",
+      "email": "Email",
+      "passportNumber": "Passport",
+      "notProvided": "Not provided",
+      "download": "Download",
+      "securityTitle": "File Security Notice",
+      "securityBody": "All files have been automatically processed for security (EXIF data removed, malware scanned)."
+    },
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "subtitle": "UK ETA Gateway Management",
+      "refresh": "Refresh",
+      "exportCsv": "Export CSV",
+      "logout": "Log out",
+      "toasts": {
+        "loadFailed": "Failed to load dashboard data",
+        "statusUpdated": "Application status updated to {{status}}",
+        "statusFailed": "Failed to update application status",
+        "emailSent": "Email sent successfully",
+        "emailFailed": "Failed to send email",
+        "exportSuccess": "Data exported successfully",
+        "exportFailed": "Failed to export data"
+      },
+      "filters": {
+        "searchPlaceholder": "Search by reference, email, or applicant...",
+        "status": "Status",
+        "all": "All",
+        "options": {
+          "draft": "Draft",
+          "submitted": "Submitted",
+          "processing": "Processing",
+          "approved": "Approved",
+          "rejected": "Rejected"
+        }
+      },
+      "table": {
+        "title": "Applications",
+        "reference": "Reference",
+        "applicant": "Applicant",
+        "email": "Email",
+        "status": "Status",
+        "payment": "Payment",
+        "submitted": "Submitted",
+        "actions": "Actions",
+        "empty": "No applications found",
+        "noApplicant": "No applicant data",
+        "more": "+{{count}} more",
+        "na": "N/A"
+      },
+      "pagination": {
+        "showing": "Showing {{from}} to {{to}} of {{total}} applications",
+        "previous": "Previous",
+        "next": "Next"
+      },
+      "modal": {
+        "title": "Application Details",
+        "reference": "Reference Number",
+        "status": "Status",
+        "applicants": "Applicants",
+        "passport": "Passport",
+        "email": "Email",
+        "payment": "Payment",
+        "applicationType": "Application Type",
+        "created": "Created",
+        "updated": "Last Updated",
+        "submitted": "Submitted",
+        "notProvided": "Not provided",
+        "view": "View Details",
+        "sendEmail": "Send Email"
+      }
+    },
+    "export": {
+      "trigger": "Export Complete Application",
+      "title": "Export Application {{ref}}",
+      "summary": {
+        "title": "Export Summary",
+        "reference": "Reference:",
+        "status": "Status:",
+        "applicants": "Applicants:",
+        "files": "Files:"
+      },
+      "options": {
+        "title": "Export Options",
+        "includeFiles": "Include uploaded files ({{count}} documents)",
+        "includeFormData": "Include formatted application report",
+        "includeMetadata": "Include raw JSON data and metadata"
+      },
+      "format": { "label": "Export Format:", "zip": "ZIP Archive", "json": "JSON Data" },
+      "includes": {
+        "title": "What Will Be Exported",
+        "formData": "Complete application form data (names, passport info, contact details)",
+        "files": "All uploaded files ({{count}} documents) organized by applicant",
+        "metadata": "Application metadata (timestamps, status history, payment info)",
+        "report": "Export report with date/time and admin information"
+      },
+      "button": { "exporting": "Exporting...", "label": "Export Application" },
+      "toasts": {
+        "completed": "Export completed!",
+        "success": "Application {{ref}} exported successfully",
+        "failed": "Export failed",
+        "tryAgain": "Please try again or contact support"
+      }
+    },
+    "export": {
+      "report": {
+        "header1": "UK ELECTRONIC TRAVEL AUTHORIZATION (ETA)",
+        "header2": "APPLICATION EXPORT REPORT",
+        "section": {
+          "summary": "APPLICATION SUMMARY",
+          "applicants": "APPLICANT DETAILS",
+          "export": "EXPORT INFORMATION"
+        },
+        "reference": "Reference Number:",
+        "applicationType": "Application Type:",
+        "individual": "INDIVIDUAL",
+        "currentStatus": "Current Status:",
+        "paymentStatus": "Payment Status:",
+        "paymentAmount": "Payment Amount:",
+        "submitted": "Submitted:",
+        "created": "Created:",
+        "updated": "Last Updated:",
+        "contactEmail": "Contact Email:",
+        "notSubmitted": "Not submitted",
+        "notProvided": "Not provided",
+        "applicantN": "APPLICANT {{n}}",
+        "personalInfo": "Personal Information:",
+        "fullName": "Full Name:",
+        "dob": "Date of Birth:",
+        "nationality": "Nationality:",
+        "contactInfo": "Contact Information:",
+        "email": "Email:",
+        "phone": "Phone:",
+        "passportDetails": "Passport Details:",
+        "passportNumber": "Passport Number:",
+        "issueDate": "Issue Date:",
+        "expiryDate": "Expiry Date:",
+        "documentStatus": "Document Status:",
+        "passportPhoto": "Passport Photo:",
+        "personalPhoto": "Personal Photo:",
+        "uploaded": "Uploaded",
+        "missing": "Missing",
+        "noApplicants": "No applicant data available",
+        "exportDate": "Export Date:",
+        "exportedBy": "Exported By:",
+        "exportedBySystem": "UK ETA Admin System",
+        "exportFormat": "Export Format:",
+        "filesIncluded": "Files Included:",
+        "totalFiles": "Total Files:",
+        "footerLine1": "This export contains all submitted information for application {{ref}}.",
+        "footerLine2": "All personal data is handled in accordance with UK Data Protection Act 2018.",
+        "confidential": "CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY"
+      }
+    },
+    "login": {
+      "title": "UK ETA Admin Portal",
+      "subtitle": "Sign in to access the administration panel",
+      "email": "Email Address",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submit": "Sign In",
+      "signingIn": "Signing in...",
+      "invalid": "Invalid credentials.",
+      "failed": "Login failed. Please try again.",
+      "secure": "Secure admin access with enterprise-grade security"
+    }
+  },
+  "admin": {
+    "etaApproval": {
+      "title": "Approve & Deliver ETAs",
+      "reference": "Reference:",
+      "clientEmail": "Client Email:",
+      "currentStatus": "Current Status:",
+      "selectApplicants": "Select Applicants to Approve:",
+      "notes": "Admin Notes (Optional):",
+      "approvingWill": "Approving will:",
+      "bullets": {
+        "validity": "Generate official ETA documents with 2-year validity",
+        "addToDashboard": "Automatically add them to the client's dashboard",
+        "email": "Send email notification to {{email}}",
+        "immediateDownload": "Allow immediate download by the client"
+      },
+      "processing": "Processing...",
+      "approveButton": "Approve & Deliver ETAs ({{count}})",
+      "reject": "Reject",
+      "errors": {
+        "selectOne": "Please select at least one applicant to approve",
+        "processFailed": "Failed to process approval",
+        "approveFailed": "Failed to approve application"
+      },
+      "deliveredTitle": "ETAs Delivered Successfully",
+      "deliveredCount": "{{count}} ETA document(s) have been:",
+      "deliveredNote": "The client can now log into their dashboard to view and download these documents.",
+      "success": {
+        "title": "✅ Successfully approved and delivered {{count}} ETA(s)",
+        "description": "Documents have been automatically added to {{email}}'s dashboard"
+      }
+    }
+  },
+  "notFound": {
+    "title": "Oops! Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "home": "Return to Home"
+  },
+  "errorBoundary": {
+    "title": "Oops! Something went wrong",
+    "subtitle": "We encountered an unexpected error. Please try refreshing the page or return to the home page.",
+    "home": "Go Home",
+    "retry": "Try Again"
+  },
+  "languageSelector": {
+    "searchPlaceholder": "Search languages...",
+    "popular": "Popular Languages",
+    "all": "All Languages",
+    "results": "Search Results",
+    "none": "No languages found"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "more": "More pages",
+    "prevAria": "Go to previous page",
+    "nextAria": "Go to next page"
+  },
+  "feedback": {
+    "processing": "Processing...",
+    "progress": "Progress"
+  },
+  "resume": {
+    "loading": {
+      "title": "Loading Your Application",
+      "subtitle": "Please wait while we restore your progress..."
+    },
+    "errors": {
+      "invalid": "Invalid resume link",
+      "loadFailed": "Failed to load application",
+      "unexpected": "An unexpected error occurred"
+    },
+    "unable": {
+      "title": "Unable to Load Application",
+      "reasonsTitle": "This could happen if:",
+      "reasons": [
+        "The resume link has expired (30 days)",
+        "The link has already been used",
+        "The link is invalid or corrupted"
+      ],
+      "goHome": "Go Home",
+      "startNew": "Start New Application"
+    },
+    "none": {
+      "title": "No Application Found",
+      "subtitle": "We couldn't find a saved application with this link.",
+      "startNew": "Start New Application"
+    },
+    "restored": {
+      "title": "Application Successfully Restored",
+      "details": "Application Details",
+      "applicants": "Applicants:",
+      "progress": "Progress:",
+      "saved": "Saved:",
+      "expires": "Expires:",
+      "applicantsRestored": "Applicants Restored:",
+      "mainApplicant": "Main Applicant",
+      "applicantN": "Applicant {{n}}",
+      "partial": "Partially completed",
+      "goHome": "Go Home",
+      "continue": "Continue Application"
+    },
+    "toasts": {
+      "loaded": "Application loaded successfully!",
+      "restoredDesc": "{{count}} applicant(s) restored"
+    }
+  },
+  "help": {
+    "title": "Help Center",
+    "subtitle": "Find answers to your questions and get help with your UK ETA application",
+    "searchPlaceholder": "Search for help...",
+    "faq": "Frequently Asked Questions",
+    "guides": "User Guides",
+    "noResults": "No results found. Try a different search term.",
+    "categories": {
+      "all": "All Topics",
+      "application": "Application Process",
+      "payment": "Payment & Fees",
+      "processing": "Processing & Approval",
+      "travel": "Travel Information",
+      "technical": "Technical Support"
+    },
+    "quick": {
+      "live": {
+        "title": "Live Chat",
+        "description": "Chat with our support team",
+        "availability": "Available 24/7"
+      },
+      "phone": {
+        "title": "Phone Support",
+        "description": "Call us for immediate help",
+        "number": "+44 20 1234 5678"
+      },
+      "email": {
+        "title": "Email Support",
+        "description": "Send us your questions",
+        "address": "support@etagateway.uk"
+      }
+    },
+    "guidesList": [
+      { "title": "Getting Started Guide", "description": "Learn how to start your UK ETA application", "type": "PDF" },
+      { "title": "Photo Requirements", "description": "Detailed guide on photo specifications", "type": "PDF" },
+      { "title": "Video Tutorial", "description": "Step-by-step application walkthrough", "type": "Video" },
+      { "title": "Troubleshooting Guide", "description": "Common issues and solutions", "type": "PDF" }
+    ],
+    "actions": {
+      "watch": "Watch",
+      "download": "Download"
+    },
+    "cta": {
+      "title": "Still Need Help?",
+      "subtitle": "Our support team is available 24/7 to assist you with your application",
+      "chat": "Start Live Chat",
+      "call": "Call Support"
+    },
+    "faqs": [
+      { "category": "application", "question": "How long does the ETA application take to complete?", "answer": "The online application typically takes 10-15 minutes to complete. You will need your passport, travel details, and a valid payment card." },
+      { "category": "application", "question": "What documents do I need for the application?", "answer": "You need a valid passport, a recent passport-style photograph, travel dates, accommodation details in the UK, and a payment card for the application fee." },
+      { "category": "application", "question": "Can I apply for multiple people at once?", "answer": "Yes, you can apply for up to 50 people in a single group application. Each person will need their individual documents and information." },
+      { "category": "application", "question": "How far in advance should I apply?", "answer": "We recommend applying at least 3 working days before your travel date. However, you can apply up to 3 months in advance." },
+      { "category": "payment", "question": "How much does the UK ETA cost?", "answer": "The UK ETA costs £39 per person. This is a one-time fee that covers your authorization for 2 years or until your passport expires." },
+      { "category": "payment", "question": "What payment methods are accepted?", "answer": "We accept all major credit and debit cards including Visa, Mastercard, American Express, and Discover. Payment is processed securely through Stripe." },
+      { "category": "payment", "question": "Can I get a refund if my application is rejected?", "answer": "The application fee is non-refundable once submitted. However, if there is a technical error on our side, we will process a full refund." },
+      { "category": "processing", "question": "How long does it take to get my ETA approved?", "answer": "Most applications are processed within 3 working days. During peak periods, it may take up to 5 working days. You will receive email updates on your application status." },
+      { "category": "processing", "question": "How will I receive my ETA?", "answer": "Once approved, your ETA will be electronically linked to your passport. You will also receive a confirmation email with a PDF document that you can print and carry with you." },
+      { "category": "processing", "question": "What happens if my application is rejected?", "answer": "If your application is rejected, you will receive an email explaining the reason. You may be able to reapply or may need to apply for a different type of visa depending on the rejection reason." },
+      { "category": "travel", "question": "How long is the ETA valid?", "answer": "The UK ETA is valid for 2 years from the date of approval or until your passport expires, whichever comes first. You can enter the UK multiple times during this period." },
+      { "category": "travel", "question": "How long can I stay in the UK with an ETA?", "answer": "With an ETA, you can stay in the UK for up to 6 months per visit. You cannot work or study for more than 30 days." },
+      { "category": "travel", "question": "Do children need their own ETA?", "answer": "Yes, every traveler including infants and children need their own ETA. Each person must have their own application linked to their passport." },
+      { "category": "technical", "question": "I made a mistake on my application. Can I correct it?", "answer": "Once submitted, applications cannot be edited. If you made a critical error, you may need to submit a new application. Contact our support team for guidance." },
+      { "category": "technical", "question": "How do I track my application?", "answer": "You can track your application using the reference number and security code provided after submission. Visit the Track Application page and enter your details." },
+      { "category": "technical", "question": "Is my personal information secure?", "answer": "Yes, we use bank-level encryption to protect your data. All information is transmitted securely and stored in compliance with GDPR and UK data protection laws." }
+    ]
+  },
+  "requirements": {
+    "hero": {
+      "title": "UK ETA Requirements",
+      "subtitle": "Check if you need an Electronic Travel Authorization for the UK"
+    },
+    "whoNeeds": {
+      "title": "Who Needs an ETA",
+      "items": [
+        "Visitors for tourism or business (up to 6 months)",
+        "Transit passengers",
+        "Short-term study (up to 6 months)",
+        "Medical treatment visitors",
+        "Academic visitors"
+      ]
+    },
+    "whoDoesntNeed": {
+      "title": "Who Doesn't Need an ETA",
+      "items": [
+        "British and Irish citizens",
+        "Those with UK visa or residence permit",
+        "Diplomats with valid credentials",
+        "Military personnel on duty",
+        "Children under 2 years (on parent's ETA)"
+      ]
+    },
+    "whatYouNeed": "What You'll Need to Apply",
+    "requirements": [
+      { "title": "Valid Passport", "items": ["Passport valid for entire stay in UK", "Machine-readable passport required", "Passport from an eligible country"] },
+      { "title": "Digital Photo", "items": ["Recent photo (within 6 months)", "Clear face visibility", "Plain light background", "No glasses or headwear (except religious)"] },
+      { "title": "Payment Method", "items": ["Visa, Mastercard, or American Express", "PayPal accepted", "Fee: £16 per person (as of April 9, 2025)", "Non-refundable"] },
+      { "title": "Personal Information", "items": ["Full name as on passport", "Date and place of birth", "Contact information", "UK accommodation address (if available)"] }
+    ],
+    "eligibleCountries": {
+      "title": "Eligible Countries",
+      "rolloutInfo": "As of September 2025: The UK ETA system is FULLY ROLLED OUT. All visa-waiver nationals now need an ETA. The fee increased to £16 on April 9, 2025. Valid for 2 years, allows multiple entries up to 6 months each.",
+      "alreadyRequired": "Already Required (Since 2023/2024):",
+      "requiredJan": "Required from January 8, 2025:",
+      "requiredApr": "Required from April 2, 2025 (Can apply from March 5, 2025):",
+      "plusOthers": "Plus other non-visa nationals",
+      "notEligible": "Not eligible for ETA (visa required): China, India, Russia, Jordan (removed Sept 2024), Colombia (removed), and all other countries that normally require a visa for UK entry cannot use the ETA system.",
+      "countries": {
+        "gcc": ["Qatar", "Kuwait", "United Arab Emirates", "Oman", "Bahrain", "Saudi Arabia"],
+        "january": ["United States", "Canada", "Australia", "New Zealand", "Japan", "Singapore", "South Korea", "Mexico", "Brazil", "Argentina", "Chile", "Uruguay", "Malaysia", "Brunei", "Hong Kong", "Taiwan", "Israel", "Macao", "Paraguay", "Costa Rica", "Guatemala", "Nicaragua", "Panama", "El Salvador", "Honduras", "Antigua and Barbuda", "Bahamas", "Barbados", "St Kitts and Nevis", "Trinidad and Tobago", "Samoa", "Tonga", "Kiribati", "Fiji", "Papua New Guinea"],
+        "european": ["All EU Countries (except Ireland)", "Iceland", "Liechtenstein", "Norway", "Switzerland", "Andorra", "Monaco", "San Marino", "Vatican City"]
+      }
+    },
+    "important": {
+      "title": "Important Information",
+      "items": [
+        "ETA is valid for 2 years or until passport expires",
+        "Multiple entries allowed during validity period",
+        "Maximum stay of 6 months per visit",
+        "Processing time: Usually within 3 working days",
+        "Apply at least 3 days before travel"
+      ]
+    },
+    "process": {
+      "title": "Application Process",
+      "steps": [
+        { "title": "Fill Application", "description": "Complete the online form with your personal and travel information" },
+        { "title": "Upload Documents", "description": "Provide passport details and upload a digital photo" },
+        { "title": "Pay & Submit", "description": "Pay the fee and receive your ETA via email" }
+      ]
+    },
+    "cta": {
+      "title": "Ready to Apply for Your UK ETA?",
+      "subtitle": "The application process takes approximately 10 minutes to complete. Make sure you have all required documents ready.",
+      "start": "Start Application",
+      "track": "Track Existing Application",
+      "badges": {
+        "ssl": "SSL Secured",
+        "save": "Save & Resume",
+        "multi": "Multi-language"
+      }
+    }
+  },
+  "processTimeline": {
+    "badge": "Simple 5-Step Process",
+    "title": {
+      "line1": "Your UK Journey Starts",
+      "line2": "In Just 11 Minutes"
+    },
+    "subtitle": "Our streamlined process ensures you complete your application quickly and accurately, with professional guidance at every step.",
+    "stats": {
+      "avg": "Average Completion Time",
+      "documents": "Documents Required",
+      "processing": "Processing Time",
+      "success": "Success Rate"
+    },
+    "panel": {
+      "avg": "11 min",
+      "documents": "2",
+      "processing": "48h",
+      "success": "99.8%"
+    },
+    "bottom": {
+      "title": "Ready to Begin Your Application?",
+      "subtitle": "Our intelligent form system guides you through each step, ensuring nothing is missed. Plus, you can save your progress and return anytime.",
+      "secure": "Secure Process",
+      "save": "Save & Resume",
+      "cta": "Start Application Now"
+    },
+    "steps": [
+      { "number": "1", "title": "Start Application", "description": "Begin your journey with basic information", "duration": "2 minutes", "details": ["Choose individual or group application", "Enter primary contact information", "Select your nationality", "Save progress automatically"] },
+      { "number": "2", "title": "Personal Details", "description": "Provide passport and travel information", "duration": "5 minutes", "details": ["Enter passport information", "Provide travel dates and purpose", "Add accommodation details", "Include emergency contacts"] },
+      { "number": "3", "title": "Document Upload", "description": "Submit required documents and photo", "duration": "3 minutes", "details": ["Upload passport photo", "Take photo via webcam or mobile", "Simple capture via camera or upload"] },
+      { "number": "4", "title": "Payment", "description": "Secure payment processing", "duration": "1 minute", "details": ["Multiple payment methods accepted", "Secure Stripe processing", "Instant payment confirmation", "Full invoice provided"] },
+      { "number": "5", "title": "Confirmation", "description": "Receive your application reference", "duration": "Instant", "details": ["Unique reference number issued", "Email confirmation sent", "Track application status online", "48-hour processing begins"] }
+    ]
+  },
+  "statistics": {
+    "badge": "Service Information",
+    "title": {
+      "key": "Key Service",
+      "features": " Features"
+    },
+    "subtitle": "Important information about the UK ETA application process and our service.",
+    "cards": [
+      { "value": "48", "label": "Processing Time", "suffix": " hours" },
+      { "value": "256", "label": "Bit SSL Encryption", "suffix": "-bit" },
+      { "value": "24", "label": "Support Available", "suffix": "/7" },
+      { "value": "6", "label": "Languages Supported", "suffix": "" }
+    ]
+  },
+  "trust": {
+    "badges": {
+      "security": "256-bit SSL Secured",
+      "verified": "Verified Service",
+      "performance": "99.9% Uptime",
+      "users": "50,000+ Applications"
+    },
+    "secureConnection": "Secure Connection",
+    "securedBy": "Secured by",
+    "providers": {
+      "stripe": "Stripe",
+      "pciDss": "PCI DSS",
+      "level1": "Level 1"
+    },
+    "metrics": {
+      "applicationsProcessed": "Applications Processed",
+      "successRate": "Success Rate",
+      "averageProcessing": "Average Processing"
+    },
+    "verification": {
+      "pending": "Verification Pending",
+      "verified": "Verified & Secure",
+      "required": "Verification Required"
+    },
+    "defaults": {
+      "applications": "52341",
+      "successRate": "99.8",
+      "avgTime": "48 hours"
+    }
+  },
+  "paymentPro": {
+    "loading": "Calculating fees...",
+    "progress": {
+      "step": "Step 5 of 5: Payment",
+      "final": "Final Step"
+  },
+  "visaStorage": {
+    "title": "Digital Visa Wallet",
+    "subtitle": "Securely store and access your electronic visas",
+    "secured": "End-to-end encrypted",
+    "status": {
+      "active": "Active",
+      "expired": "Expired",
+      "expiring-soon": "Expiring Soon"
+    },
+    "applicant": "Applicant",
+    "issueDate": "Issue Date",
+    "expiryDate": "Expires",
+    "validity": "Validity",
+    "expired": "Expired",
+    "expiringSoon": "{{days}} days left",
+    "valid": "Valid",
+    "download": "Download",
+    "qrCode": "QR Code",
+    "securityNotice": "This document is digitally signed and encrypted for your security",
+    "empty": {
+      "title": "No visas stored yet",
+      "description": "Your approved visas will appear here for secure storage and easy access",
+      "action": "Apply for Your First Visa"
+    }
+  },
+  "reminders": {
+    "title": "Smart Reminders",
+    "subtitle": "Never miss important visa deadlines and travel dates",
+    "settings": "Settings",
+    "active": "Active Reminders",
+    "priority": { "high": "High", "medium": "Medium", "low": "Low" },
+    "overdue": "Overdue",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays": "In {{days}} days",
+    "inWeeks": "In {{weeks}} weeks",
+    "inMonths": "In {{months}} months",
+    "visaLabel": "Visa: {{id}}",
+    "notifyVia": "Notify via:",
+    "snooze": "Snooze",
+    "done": "Done",
+    "settingsTitle": "Notification Preferences",
+    "channels": "Notification Channels",
+    "email": "Email Notifications",
+    "sms": "SMS Notifications",
+    "push": "Push Notifications",
+    "timing": "Reminder Timing",
+    "advance30": "30 days before expiry",
+    "advance7": "7 days before expiry",
+    "advance1": "1 day before expiry",
+    "recent": "Recent Notifications",
+    "completed": "Completed"
+  },
+  "clientDashboard": {
+    "toasts": {
+      "loginFirst": "Please log in to view your dashboard",
+      "loadFailed": "Failed to load dashboard",
+      "loginToDownload": "Please log in to download",
+      "downloading": "Downloading ETA {{eta}}",
+      "downloadFailed": "Failed to download",
+      "downloadError": "Download failed",
+      "preview": "Preview will open in new window"
+    },
+    "header": {
+      "title": "Your ETA Dashboard",
+      "subtitle": "View and download your approved travel authorizations",
+      "refresh": "Refresh",
+      "signOut": "Sign Out"
+    },
+    "stats": {
+      "total": "Total Applications",
+      "approved": "Approved ETAs",
+      "documents": "Documents Ready"
+    },
+    "tabs": {
+      "all": "All Applications ({{count}})",
+      "approved": "Approved ({{count}})",
+      "pending": "Pending ({{count}})"
+    },
+    "empty": "No applications found in this category",
+    "submitted": "Submitted:",
+    "etaReady": "{{count}} ETA(s) ready for download",
+    "download": "Download",
+    "validLabel": "Valid:",
+    "downloadedLabel": "Downloaded:",
+    "alerts": {
+      "validity": "Your ETA documents are valid for 2 years from the issue date. Please download and save them securely.",
+      "generating": "Your ETA documents are being generated",
+      "autoAppear": "They will appear here automatically when ready",
+      "processing": "Application is still being processed",
+      "availableAfterApproval": "ETAs will be available once approved"
+    }
+  },
+  "dashboard": {
+    "title": "Your Dashboard",
+    "applicationsCount": "{{count}} Applications",
+    "searchPlaceholder": "Search by reference or ETA number...",
+    "filters": { "all": "All", "approved": "Approved", "pending": "Pending" },
+    "stats": {
+      "total": "Total Applications",
+      "approved": "Approved",
+      "processing": "Processing",
+      "ready": "Ready to Download"
+    },
+    "downloaded": "Downloaded {{eta}}",
+    "downloadedCount": "Downloaded {{count}}x",
+    "validUntil": "Valid until {{date}}",
+    "processing": { "title": "Application is being processed", "subtitle": "ETAs will be available here once approved" },
+    "submitted": { "title": "Awaiting review", "subtitle": "Your application is in the queue for processing" },
+    "actions": { "email": "Email Documents", "share": "Share" },
+    "menu": { "profile": "Profile", "security": "Security", "viewDetails": "View Details", "downloadReceipt": "Download Receipt", "contactSupport": "Contact Support" },
+    "empty": "No applications found",
+    "startNew": "Start New Application"
+  },
+    "header": {
+      "badge": "Secure Payment",
+      "title": "Complete Your Payment",
+      "subtitle": "Review your application and complete the payment to submit"
+    },
+    "applicants": {
+      "title": "Applicants ({{count}})",
+      "add": "Add Applicant",
+      "complete": "Complete",
+      "cannotRemove": "Cannot remove the last applicant",
+      "removed": "Applicant removed successfully"
+    },
+    "buttons": {
+      "processing": "Processing Payment...",
+      "enterDetails": "Enter Card Details",
+      "continue": "Continue to Payment",
+      "backMethod": "Back to Payment Method",
+      "backReview": "Back to Review"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "subtotal": "Subtotal",
+      "processingFee": "Processing Fee",
+      "total": "Total",
+      "govFee": "Official UK Government ETA fee: £16 per person",
+      "ssl": "SSL Secured",
+      "pci": "PCI Compliant"
+    },
+    "help": {
+      "title": "Payment Help",
+      "items": [
+        "Payment is processed securely",
+        "You'll receive confirmation via email",
+        "Processing takes 48-72 hours",
+        "Non-refundable once submitted"
+      ]
+    },
+    "terms": "I agree to the terms and conditions and confirm that all information provided is accurate. I understand that providing false information may result in denial of my ETA application.",
+    "toasts": {
+      "authorized": "Payment authorized!",
+      "charged": "Card ending in {{last4}} charged £{{amount}}",
+      "processed": "Payment processed successfully!",
+      "submitting": "Submitting your application to the UK ETA system...",
+      "submitted": "Application submitted successfully!",
+      "reference": "Your reference number is {{reference}}",
+      "failed": "Payment failed",
+      "tryAgain": "Please try again or contact support",
+      "mustAgree": "Please agree to the terms and conditions",
+      "incomplete": "Some applicants have incomplete information. Please go back and complete all fields.",
+      "submissionFailed": "Submission failed"
+    }
   }
 }

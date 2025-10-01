@@ -44,10 +44,9 @@ All running at `http://127.0.0.1:54321/functions/v1/`
 - Handles multiple applicants
 
 #### **verify-document**
-- AI-powered photo validation
-- Document verification workflow
-- Automatic status updates
-- Quality scoring
+- Server-side document checks (no AI)
+- Verification workflow and status updates
+- Optional malware scanning and metadata normalization
 
 #### **send-email**
 - Beautiful HTML email templates

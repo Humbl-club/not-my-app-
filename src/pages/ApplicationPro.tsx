@@ -14,9 +14,11 @@ import {
   Info
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const ApplicationPro = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <div className="min-h-screen bg-white">
@@ -28,14 +30,10 @@ const ApplicationPro = () => {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full mb-4">
               <Info className="w-4 h-4 text-blue-600" />
-              <span className="text-sm font-medium text-blue-700">Application Type</span>
+              <span className="text-sm font-medium text-blue-700">{t('applicationPro.badge')}</span>
             </div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Choose Your Application Type
-            </h1>
-            <p className="text-xl text-gray-600">
-              Select whether you're applying for yourself or for a group of travelers
-            </p>
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">{t('applicationPro.title')}</h1>
+            <p className="text-xl text-gray-600">{t('applicationPro.subtitle')}</p>
           </div>
         </div>
       </section>
@@ -58,28 +56,18 @@ const ApplicationPro = () => {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3 mb-6">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Quick 10-minute process</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Single payment of £16</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Immediate processing</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Save and resume anytime</span>
-                  </li>
+                  {(t('applicationPro.individual.bullets', { returnObjects: true }) as string[]).map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">{item}</span>
+                    </li>
+                  ))}
                 </ul>
                 <Button 
                   className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-6 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
                   onClick={() => navigate('/application/manage?type=individual')}
                 >
-                  Start Individual Application
+                  {t('applicationPro.individual.cta')}
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </CardContent>
@@ -91,35 +79,23 @@ const ApplicationPro = () => {
                 <div className="w-16 h-16 bg-gradient-to-br from-purple-100 to-pink-100 rounded-2xl flex items-center justify-center mb-4">
                   <Users className="w-8 h-8 text-purple-600" />
                 </div>
-                <CardTitle className="text-2xl">Group Application</CardTitle>
-                <p className="text-gray-600 mt-2">
-                  Apply for multiple travelers together
-                </p>
+                <CardTitle className="text-2xl">{t('applicationPro.group.title')}</CardTitle>
+                <p className="text-gray-600 mt-2">{t('applicationPro.group.subtitle')}</p>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3 mb-6">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Up to 50 applicants</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Single payment for all</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Manage all applications together</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-gray-700">Perfect for families or tours</span>
-                  </li>
+                  {(t('applicationPro.group.bullets', { returnObjects: true }) as string[]).map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <CheckCircle className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                      <span className="text-gray-700">{item}</span>
+                    </li>
+                  ))}
                 </ul>
                 <Button 
                   className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold py-6 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
                   onClick={() => navigate('/application/manage?type=group')}
                 >
-                  Start Group Application
+                  {t('applicationPro.group.cta')}
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </CardContent>
@@ -128,36 +104,28 @@ const ApplicationPro = () => {
 
           {/* Info Section */}
           <div className="mt-12 bg-gradient-to-r from-gray-50 to-gray-100 rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-              Important Information
-            </h2>
+            <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">{t('applicationPro.info.title')}</h2>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="text-center">
                 <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md">
                   <Shield className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Secure Process</h3>
-                <p className="text-sm text-gray-600">
-                  256-bit SSL encryption protects your data
-                </p>
+                <h3 className="font-semibold mb-2">{t('applicationPro.info.secure.title')}</h3>
+                <p className="text-sm text-gray-600">{t('applicationPro.info.secure.desc')}</p>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md">
                   <Clock className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Save Progress</h3>
-                <p className="text-sm text-gray-600">
-                  Resume your application anytime within 30 days
-                </p>
+                <h3 className="font-semibold mb-2">{t('applicationPro.info.save.title')}</h3>
+                <p className="text-sm text-gray-600">{t('applicationPro.info.save.desc')}</p>
               </div>
               <div className="text-center">
                 <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mx-auto mb-3 shadow-md">
                   <Globe className="w-6 h-6 text-purple-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Multi-Language</h3>
-                <p className="text-sm text-gray-600">
-                  Available in 9 languages for your convenience
-                </p>
+                <h3 className="font-semibold mb-2">{t('applicationPro.info.multi.title')}</h3>
+                <p className="text-sm text-gray-600">{t('applicationPro.info.multi.desc')}</p>
               </div>
             </div>
           </div>
@@ -169,7 +137,7 @@ const ApplicationPro = () => {
               onClick={() => navigate('/')}
               className="text-gray-600 hover:text-gray-900"
             >
-              ← Back to Home
+              ← {t('applicationPro.back')}
             </Button>
           </div>
         </div>

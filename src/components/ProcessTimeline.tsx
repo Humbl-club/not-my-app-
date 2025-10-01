@@ -13,6 +13,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 interface TimelineStep {
   number: string;
@@ -104,74 +105,17 @@ const TimelineCard: React.FC<TimelineStep & { isActive: boolean; onClick: () => 
 export const ProcessTimeline: React.FC = () => {
   const navigate = useNavigate();
   const [activeStep, setActiveStep] = useState(0);
-
-  const steps: TimelineStep[] = [
-    {
-      number: '1',
-      title: 'Start Application',
-      description: 'Begin your journey with basic information',
-      icon: <UserPlus className="w-6 h-6" />,
-      duration: '2 minutes',
-      details: [
-        'Choose individual or group application',
-        'Enter primary contact information',
-        'Select your nationality',
-        'Save progress automatically'
-      ]
-    },
-    {
-      number: '2',
-      title: 'Personal Details',
-      description: 'Provide passport and travel information',
-      icon: <FileText className="w-6 h-6" />,
-      duration: '5 minutes',
-      details: [
-        'Enter passport information',
-        'Provide travel dates and purpose',
-        'Add accommodation details',
-        'Include emergency contacts'
-      ]
-    },
-    {
-      number: '3',
-      title: 'Document Upload',
-      description: 'Submit required documents and photo',
-      icon: <Camera className="w-6 h-6" />,
-      duration: '3 minutes',
-      details: [
-        'Upload passport photo (AI verified)',
-        'Take photo via webcam or mobile',
-        'Instant quality checking',
-        'Automatic format compliance'
-      ]
-    },
-    {
-      number: '4',
-      title: 'Payment',
-      description: 'Secure payment processing',
-      icon: <CreditCard className="w-6 h-6" />,
-      duration: '1 minute',
-      details: [
-        'Multiple payment methods accepted',
-        'Secure Stripe processing',
-        'Instant payment confirmation',
-        'Full invoice provided'
-      ]
-    },
-    {
-      number: '5',
-      title: 'Confirmation',
-      description: 'Receive your application reference',
-      icon: <CheckCircle className="w-6 h-6" />,
-      duration: 'Instant',
-      details: [
-        'Unique reference number issued',
-        'Email confirmation sent',
-        'Track application status online',
-        '48-hour processing begins'
-      ]
-    }
-  ];
+  const { t } = useTranslation();
+  const stepsRaw = (t('processTimeline.steps', { returnObjects: true }) as any[]) || [];
+  const icons = [UserPlus, FileText, Camera, CreditCard, CheckCircle];
+  const steps: TimelineStep[] = stepsRaw.map((s, idx) => ({
+    number: s.number || String(idx + 1),
+    title: s.title,
+    description: s.description,
+    icon: React.createElement(icons[idx] || CheckCircle, { className: 'w-6 h-6' }),
+    duration: s.duration,
+    details: s.details || []
+  }));
 
   return (
     <section className="py-20 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
@@ -186,18 +130,15 @@ export const ProcessTimeline: React.FC = () => {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 rounded-full mb-4">
             <Info className="w-4 h-4 text-purple-600" />
-            <span className="text-sm font-medium text-purple-700">Simple 5-Step Process</span>
+            <span className="text-sm font-medium text-purple-700">{t('processTimeline.badge')}</span>
           </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Your UK Journey Starts
+            {t('processTimeline.title.line1')}
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
-              In Just 11 Minutes
+              {t('processTimeline.title.line2')}
             </span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Our streamlined process ensures you complete your application quickly and accurately, 
-            with professional guidance at every step.
-          </p>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">{t('processTimeline.subtitle')}</p>
         </div>
 
         {/* Timeline */}
@@ -216,21 +157,16 @@ export const ProcessTimeline: React.FC = () => {
         <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-8 lg:p-12">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-4">
-                Ready to Begin Your Application?
-              </h3>
-              <p className="text-lg text-gray-600 mb-6">
-                Our intelligent form system guides you through each step, ensuring nothing is missed.
-                Plus, you can save your progress and return anytime.
-              </p>
+              <h3 className="text-3xl font-bold text-gray-900 mb-4">{t('processTimeline.bottom.title')}</h3>
+              <p className="text-lg text-gray-600 mb-6">{t('processTimeline.bottom.subtitle')}</p>
               <div className="flex items-center gap-4 mb-8">
                 <div className="flex items-center gap-2">
                   <Shield className="w-5 h-5 text-green-600" />
-                  <span className="text-sm font-medium text-gray-700">Secure Process</span>
+                  <span className="text-sm font-medium text-gray-700">{t('processTimeline.bottom.secure')}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Clock className="w-5 h-5 text-blue-600" />
-                  <span className="text-sm font-medium text-gray-700">Save & Resume</span>
+                  <span className="text-sm font-medium text-gray-700">{t('processTimeline.bottom.save')}</span>
                 </div>
               </div>
               <Button
@@ -238,7 +174,7 @@ export const ProcessTimeline: React.FC = () => {
                 onClick={() => navigate('/application')}
                 className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
               >
-                Start Application Now
+                {t('processTimeline.bottom.cta')}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
             </div>
@@ -248,20 +184,20 @@ export const ProcessTimeline: React.FC = () => {
               <div className="relative bg-white rounded-2xl shadow-xl p-8">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Average Completion Time</span>
-                    <span className="font-bold text-2xl text-gray-900">11 min</span>
+                    <span className="text-gray-600">{t('processTimeline.stats.avg')}</span>
+                    <span className="font-bold text-2xl text-gray-900">{t('processTimeline.panel.avg')}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Documents Required</span>
-                    <span className="font-bold text-2xl text-gray-900">2</span>
+                    <span className="text-gray-600">{t('processTimeline.stats.documents')}</span>
+                    <span className="font-bold text-2xl text-gray-900">{t('processTimeline.panel.documents')}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Processing Time</span>
-                    <span className="font-bold text-2xl text-gray-900">48h</span>
+                    <span className="text-gray-600">{t('processTimeline.stats.processing')}</span>
+                    <span className="font-bold text-2xl text-gray-900">{t('processTimeline.panel.processing')}</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-gray-600">Success Rate</span>
-                    <span className="font-bold text-2xl text-green-600">99.8%</span>
+                    <span className="text-gray-600">{t('processTimeline.stats.success')}</span>
+                    <span className="font-bold text-2xl text-green-600">{t('processTimeline.panel.success')}</span>
                   </div>
                 </div>
               </div>

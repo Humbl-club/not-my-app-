@@ -50,11 +50,7 @@ export function NationalityRadioSection<T extends FieldValues>({
         name={getFieldName('hasAdditionalNationalities')}
         render={({ field }) => (
           <FormItem className="space-y-3">
-            <FormLabel className="text-base font-semibold">
-              {t('application.additionalNationalities.label', { 
-                defaultValue: 'Do you hold another nationality?' 
-              })}
-            </FormLabel>
+            <FormLabel className="text-base font-semibold">{t('application.additionalNationalities.label')}</FormLabel>
             <FormControl>
               <RadioGroup
                 onValueChange={(value) => field.onChange(value === 'yes')}
@@ -63,15 +59,11 @@ export function NationalityRadioSection<T extends FieldValues>({
               >
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="yes" id="nationality-yes" />
-                  <FormLabel htmlFor="nationality-yes" className="font-normal cursor-pointer">
-                    {t('application.options.yes', { defaultValue: 'Yes' })}
-                  </FormLabel>
+                  <FormLabel htmlFor="nationality-yes" className="font-normal cursor-pointer">{t('review.security.yes')}</FormLabel>
                 </div>
                 <div className="flex items-center space-x-2">
                   <RadioGroupItem value="no" id="nationality-no" />
-                  <FormLabel htmlFor="nationality-no" className="font-normal cursor-pointer">
-                    {t('application.options.no', { defaultValue: 'No' })}
-                  </FormLabel>
+                  <FormLabel htmlFor="nationality-no" className="font-normal cursor-pointer">{t('review.security.no')}</FormLabel>
                 </div>
               </RadioGroup>
             </FormControl>
@@ -87,12 +79,7 @@ export function NationalityRadioSection<T extends FieldValues>({
           name={getFieldName('additionalNationalities')} 
           render={({ field, fieldState }) => (
             <FormItem>
-              <FormLabel className="text-base font-semibold">
-                {t('application.additionalNationalities.addButton', { 
-                  defaultValue: 'Additional Nationalities' 
-                })}
-                <span className="text-destructive ml-1">*</span>
-              </FormLabel>
+              <FormLabel className="text-base font-semibold">{t('application.additionalNationalities.addButton')}<span className="text-destructive ml-1">*</span></FormLabel>
               <FormControl>
                 <div className="space-y-3">
                   {field.value?.map((nationality: string, index: number) => (
@@ -108,19 +95,11 @@ export function NationalityRadioSection<T extends FieldValues>({
                         className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 aria-[invalid=true]:border-destructive aria-[invalid=true]:bg-destructive/5 aria-[invalid=true]:focus-visible:ring-destructive disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                         aria-invalid={!!fieldState.error}
                       >
-                        <option value="">
-                          {t('common.select', { 
-                            defaultValue: 'Select nationality' 
-                          })}
-                        </option>
+                        <option value="">{t('common.select')}</option>
                         {nationalities.map((n) => (
                           <option key={n.code} value={n.code}>{n.name}</option>
                         ))}
-                        <option value="OTHER">
-                          {t('common.other', { 
-                            defaultValue: 'Other (please specify below)' 
-                          })}
-                        </option>
+                        <option value="OTHER">{t('common.other')}</option>
                       </select>
                       
                       {/* Remove button */}
@@ -145,15 +124,9 @@ export function NationalityRadioSection<T extends FieldValues>({
                   {/* Manual input for "Other" nationality */}
                   {field.value?.some((nat: string) => nat === 'OTHER') && (
                     <div className="mt-3">
-                      <FormLabel className="text-sm font-medium">
-                        {t('common.specify', { 
-                          defaultValue: 'Please specify your other nationality' 
-                        })}
-                      </FormLabel>
+                      <FormLabel className="text-sm font-medium">{t('common.specify')}</FormLabel>
                       <Input
-                        placeholder={t('common.enterValue', { 
-                          defaultValue: 'Enter nationality name' 
-                        })}
+                        placeholder={t('common.enterValue')}
                         className="mt-1"
                       />
                     </div>
@@ -171,20 +144,13 @@ export function NationalityRadioSection<T extends FieldValues>({
                       className="flex items-center gap-2"
                     >
                       <Plus className="h-4 w-4" />
-                      {t('application.additionalNationalities.addButton', { 
-                        defaultValue: 'Add another nationality' 
-                      })}
+                      {t('application.additionalNationalities.addButton')}
                     </Button>
                   )}
 
                   {/* Limit message */}
                   {(field.value?.length || 0) >= 8 && (
-                    <p className="text-sm text-muted-foreground">
-                      {t('common.maxLimit', { 
-                        defaultValue: 'Maximum 8 additional nationalities allowed',
-                        count: 8
-                      })}
-                    </p>
+                    <p className="text-sm text-muted-foreground">{t('common.maxLimit', { count: 8 })}</p>
                   )}
                 </div>
               </FormControl>

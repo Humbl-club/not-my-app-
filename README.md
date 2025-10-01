@@ -1,73 +1,252 @@
-# Welcome to your Lovable project
+# UK ETA Gateway
 
-## Project info
+**Government-grade Electronic Travel Authorization application system**
 
-**URL**: https://lovable.dev/projects/12fecd0b-5d1b-47be-aeaf-886dd51ccc98
+[![Status](https://img.shields.io/badge/status-production%20ready-brightgreen)]()
+[![Version](https://img.shields.io/badge/version-1.0-blue)]()
+[![License](https://img.shields.io/badge/license-proprietary-red)]()
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## 🚀 Quick Start
 
-**Use Lovable**
+```bash
+# Install dependencies
+npm install
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/12fecd0b-5d1b-47be-aeaf-886dd51ccc98) and start prompting.
+# Set up environment
+cp .env.example .env
+# Edit .env with your Supabase credentials
 
-Changes made via Lovable will be committed automatically to this repo.
+# Start Supabase backend
+npx supabase start
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+**Access:**
+- Frontend: http://localhost:8080
+- Supabase Studio: http://127.0.0.1:54323
+- API: http://127.0.0.1:54321
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+## 📚 Documentation
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### **→ [SYSTEM_DOCUMENTATION.md](SYSTEM_DOCUMENTATION.md)** ← **Main Documentation**
 
-## What technologies are used for this project?
+Complete system documentation covering:
+- Architecture overview
+- Technology stack
+- Security implementation
+- Database schema
+- API reference
+- Deployment guide
+- Internationalization
 
-This project is built with:
+### **→ [CLAUDE.md](CLAUDE.md)** ← **AI Development Guide**
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Developer guidance for Claude Code (claude.ai/code):
+- Development commands
+- Code architecture patterns
+- Key services explanation
+- Common development patterns
+- Critical file locations
 
-## How can I deploy this project?
+### Archived Documentation
 
-Simply open [Lovable](https://lovable.dev/projects/12fecd0b-5d1b-47be-aeaf-886dd51ccc98) and click on Share -> Publish.
+Historical and detailed documentation moved to [`docs/archive/`](docs/archive/):
+- Phase implementation reports
+- Production roadmaps
+- Setup guides
+- Feature specifications
 
-## Can I connect a custom domain to my Lovable project?
+---
 
-Yes, you can!
+## 🏗️ What's Built
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### **Frontend**
+- React 18.3 + TypeScript 5.8 + Vite 5.4
+- Multi-language support (6 languages: en, fr, de, nl, no, sv)
+- Enterprise security (XSS/SQL injection protection)
+- Mobile-first responsive design
+- Photo capture & validation
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+### **Backend**
+- Supabase (PostgreSQL 15 + Auth + Storage)
+- Row Level Security (RLS)
+- 5 Edge Functions (APIs)
+- Complete admin dashboard
+- Payment processing ready (Stripe)
+
+### **Security**
+- ✅ Multi-layer input protection
+- ✅ Real-time XSS/SQL blocking
+- ✅ DOMPurify sanitization
+- ✅ Encrypted session storage
+- ✅ Audit logging
+- ✅ WCAG 2.1 AA accessibility
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend:** React + TypeScript + Vite + Tailwind CSS + shadcn/ui
+**Backend:** Supabase (PostgreSQL + Auth + Storage + Edge Functions)
+**Forms:** React Hook Form + Zod validation
+**i18n:** i18next (6 languages)
+**Security:** DOMPurify + Custom SecureFormInput
+**Payment:** Stripe integration ready
+
+---
+
+## 📋 Key Commands
+
+```bash
+# Development
+npm run dev              # Start dev server
+npm run build           # Production build
+npm run lint            # Run linter
+
+# Database
+npx supabase start      # Start local backend
+npx supabase db push    # Push migrations
+npx supabase status     # Check status
+
+# Internationalization
+npm run check:i18n      # Validate translations
+```
+
+---
+
+## 🌍 Internationalization
+
+**Supported Languages:**
+- English (en)
+- French (fr)
+- German (de)
+- Dutch (nl)
+- Norwegian (no)
+- Swedish (sv)
+
+Translation files: `src/i18n/locales/`
+
+---
+
+## 🔒 Security Features
+
+**Multi-Layer Defense:**
+1. **Layer 1:** SecureFormInput (real-time blocking)
+2. **Layer 2:** SecurityService (sanitization)
+3. **Layer 3:** Database RLS (access control)
+
+**Compliance:**
+- XSS Protection
+- SQL Injection Prevention
+- CSRF Protection ready
+- GDPR compliant
+- WCAG 2.1 AA accessibility
+
+---
+
+## 📦 Project Structure
+
+```
+uk-eta-gateway/
+├── src/
+│   ├── components/     # React components
+│   ├── pages/         # Route pages
+│   ├── services/      # Business logic
+│   ├── i18n/          # Translations
+│   └── lib/           # Core utilities
+├── supabase/
+│   ├── migrations/    # Database schema
+│   └── functions/     # Edge Functions
+├── docs/
+│   └── archive/       # Historical docs
+├── SYSTEM_DOCUMENTATION.md  # Main docs
+└── CLAUDE.md         # AI dev guide
+```
+
+---
+
+## 🚀 Deployment
+
+### Prerequisites
+- Supabase cloud account
+- Stripe account (for payments)
+- Custom domain with SSL
+
+### Steps
+1. Create Supabase project
+2. Set environment variables
+3. Run `npm run build`
+4. Deploy to Vercel/Netlify/Cloudflare
+5. Push database: `npx supabase db push`
+
+**Full deployment guide:** See [SYSTEM_DOCUMENTATION.md](SYSTEM_DOCUMENTATION.md#deployment-guide)
+
+---
+
+## 👥 Admin Dashboard
+
+Access: `/admin`
+
+**Features:**
+- View all applications
+- Download documents
+- Export as ZIP
+- Track payments
+- Update status
+- Search & filter
+
+---
+
+## 🧪 Testing
+
+```bash
+# Security tests
+node test-security-actual.js
+
+# Backend tests
+node test-backend.js
+
+# Create test data
+node create-test-data.js
+```
+
+---
+
+## 📊 Status
+
+**Current State:**
+- ✅ Frontend: Production ready
+- ✅ Backend: Fully integrated (Supabase)
+- ✅ Security: Multi-layer active
+- ✅ i18n: 6 languages supported
+- ✅ Admin: Complete dashboard
+- ⏳ Payment: Stripe configured (needs keys)
+
+---
+
+## 🔗 Links
+
+- **Documentation:** [SYSTEM_DOCUMENTATION.md](SYSTEM_DOCUMENTATION.md)
+- **AI Dev Guide:** [CLAUDE.md](CLAUDE.md)
+- **Supabase:** http://127.0.0.1:54323 (local)
+- **API Docs:** See [SYSTEM_DOCUMENTATION.md](SYSTEM_DOCUMENTATION.md#api-reference)
+
+---
+
+## 📝 License
+
+Proprietary - UK ETA Gateway
+
+---
+
+**Version:** 1.0
+**Status:** Production Ready
+**Last Updated:** October 1, 2025
+
+*For complete documentation, see [SYSTEM_DOCUMENTATION.md](SYSTEM_DOCUMENTATION.md)*

@@ -41,8 +41,10 @@ import { validateDateOfBirth } from '@/components/ui/date-of-birth-input';
 import { EMAIL_PATTERN } from '@/components/ui/email-input';
 import { PASSPORT_NAME_PATTERN } from '@/components/ui/passport-name-input';
 import { Input } from '@/components/ui/input';
+import { useTranslation } from 'react-i18next';
 
 const ApplicantFormPro = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
   
@@ -68,37 +70,35 @@ const ApplicantFormPro = () => {
   const applicantSchema = useMemo(() => z.object({
     // Personal Information
     firstName: z.string()
-      .min(1, 'First name is required')
-      .regex(PASSPORT_NAME_PATTERN, 'Use only letters, spaces, hyphens and apostrophes')
-      .max(50, 'First name is too long'),
+      .min(1, t('applicantForm.validation.firstName.required'))
+      .regex(PASSPORT_NAME_PATTERN, t('applicantForm.validation.namePattern'))
+      .max(50, t('applicantForm.validation.firstName.tooLong')),
     
     secondNames: z.string()
-      .regex(PASSPORT_NAME_PATTERN, 'Use only letters, spaces, hyphens and apostrophes')
-      .max(100, 'Middle names are too long')
+      .regex(PASSPORT_NAME_PATTERN, t('applicantForm.validation.namePattern'))
+      .max(100, t('applicantForm.validation.secondNames.tooLong'))
       .optional()
       .or(z.literal('')),
     
     lastName: z.string()
-      .min(1, 'Last name is required')
-      .regex(PASSPORT_NAME_PATTERN, 'Use only letters, spaces, hyphens and apostrophes')
-      .max(50, 'Last name is too long'),
+      .min(1, t('applicantForm.validation.lastName.required'))
+      .regex(PASSPORT_NAME_PATTERN, t('applicantForm.validation.namePattern'))
+      .max(50, t('applicantForm.validation.lastName.tooLong')),
     
     dateOfBirth: z.string()
-      .refine((val) => validateDateOfBirth(val) === null, {
-        message: 'Invalid date of birth'
-      }),
+      .refine((val) => validateDateOfBirth(val) === null, { message: t('applicantForm.validation.dob.invalid') }),
     
-    nationality: z.string().min(2, 'Nationality is required'),
+    nationality: z.string().min(2, t('applicantForm.validation.nationality.required')),
     
     // Contact Information
     email: z.string()
-      .min(1, 'Email is required')
-      .regex(EMAIL_PATTERN, 'Invalid email address'),
+      .min(1, t('applicantForm.validation.email.required'))
+      .regex(EMAIL_PATTERN, t('applicantForm.validation.email.invalid')),
     
     passportNumber: z.string()
-      .min(6, 'Passport number must be at least 6 characters')
-      .max(10, 'Passport number must be at most 10 characters')
-      .regex(/^[A-Z0-9]+$/i, 'Use only letters and numbers'),
+      .min(6, t('applicantForm.validation.passport.min'))
+      .max(10, t('applicantForm.validation.passport.max'))
+      .regex(/^[A-Z0-9]+$/i, t('applicantForm.validation.passport.pattern')),
     
     // Address
     useSameAddressAsPrimary: z.boolean().default(false),
@@ -123,28 +123,28 @@ const ApplicantFormPro = () => {
       if (!data.address?.line1) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Address line 1 is required',
+          message: t('applicantForm.validation.address.line1'),
           path: ['address', 'line1'],
         });
       }
       if (!data.address?.city) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'City is required',
+          message: t('applicantForm.validation.address.city'),
           path: ['address', 'city'],
         });
       }
       if (!data.address?.postalCode) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Postal code is required',
+          message: t('applicantForm.validation.address.postal'),
           path: ['address', 'postalCode'],
         });
       }
       if (!data.address?.country) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: 'Country is required',
+          message: t('applicantForm.validation.address.country'),
           path: ['address', 'country'],
         });
       }
@@ -152,13 +152,9 @@ const ApplicantFormPro = () => {
     
     // Job title validation
     if (data.hasJob === 'yes' && !data.jobTitle) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Job title is required',
-        path: ['jobTitle'],
-      });
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: t('applicantForm.validation.job.titleRequired'), path: ['jobTitle'] });
     }
-  }), [isMainApplicant]);
+  }), [isMainApplicant, t]);
 
   type ApplicantFormData = z.infer<typeof applicantSchema>;
 
@@ -276,7 +272,7 @@ const ApplicantFormPro = () => {
   const handleAutoSave = async () => {
     const values = form.getValues();
     DataManager.updateApplicant(id || '1', values);
-    toast.success('Progress saved automatically', {
+    toast.success(t('applicantForm.toasts.autosaved'), {
       duration: 2000,
       icon: <Save className="w-4 h-4" />
     });
@@ -289,13 +285,13 @@ const ApplicantFormPro = () => {
       // Save applicant data
       DataManager.updateApplicant(id || '1', values);
       
-      toast.success('Personal information saved successfully!');
+      toast.success(t('applicantForm.toasts.saved'));
       
       // Proceed to manager to continue the flow
       navigate('/application/manage');
     } catch (error) {
       console.error('Error saving data:', error);
-      toast.error('Failed to save information. Please try again.');
+      toast.error(t('applicantForm.toasts.saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -308,7 +304,7 @@ const ApplicantFormPro = () => {
         <div className="flex items-center justify-center py-32">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading applicant information...</p>
+            <p className="text-gray-600">{t('applicantForm.loading')}</p>
           </div>
         </div>
         <FooterPro />
@@ -330,32 +326,18 @@ const ApplicantFormPro = () => {
                   <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">
                     3
                   </div>
-                  <span className="text-sm font-medium text-gray-700">
-                    Step 3 of 5: Personal Information
-                  </span>
+                  <span className="text-sm font-medium text-gray-700">{t('applicantForm.progress.step')}</span>
                 </div>
-                {isGroupApplication && (
-                  <Badge variant="outline" className="bg-white">
-                    Applicant {applicantNumber} of {totalApplicants}
-                  </Badge>
-                )}
+                {isGroupApplication && (<Badge variant="outline" className="bg-white">{t('applicantForm.progress.applicantBadge', { current: applicantNumber, total: totalApplicants })}</Badge>)}
               </div>
-              <span className="text-sm text-gray-600">
-                {completionPercentage}% Complete
-              </span>
+              <span className="text-sm text-gray-600">{t('applicantForm.progress.complete', { percent: completionPercentage })}</span>
             </div>
             <Progress value={completionPercentage} className="h-2" />
             
             {/* Quick Progress Info */}
             <div className="flex items-center justify-between mt-3">
-              <div className="flex items-center gap-2 text-xs text-gray-600">
-                <Clock className="w-3 h-3" />
-                Auto-saves every 30 seconds
-              </div>
-              <div className="flex items-center gap-2 text-xs text-green-600">
-                <CheckCircle className="w-3 h-3" />
-                All progress is saved securely
-              </div>
+              <div className="flex items-center gap-2 text-xs text-gray-600"><Clock className="w-3 h-3" />{t('applicantForm.progress.autosave')}</div>
+              <div className="flex items-center gap-2 text-xs text-green-600"><CheckCircle className="w-3 h-3" />{t('applicantForm.progress.savedSecurely')}</div>
             </div>
           </div>
         </div>
@@ -372,18 +354,10 @@ const ApplicantFormPro = () => {
               ) : (
                 <Users className="w-4 h-4 text-purple-600" />
               )}
-              <span className="text-sm font-medium text-blue-700">
-                {isMainApplicant ? 'Primary Applicant' : `Additional Applicant ${applicantNumber}`}
-              </span>
+              <span className="text-sm font-medium text-blue-700">{isMainApplicant ? t('review.summary.mainApplicant') : t('review.summary.additionalApplicant', { number: applicantNumber })}</span>
             </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              Personal Information
-            </h1>
-            <p className="text-lg text-gray-600">
-              {isMainApplicant 
-                ? 'Please provide your personal details as they appear on your passport'
-                : `Please provide details for applicant ${applicantNumber}`}
-            </p>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">{t('applicantForm.header')}</h1>
+            <p className="text-lg text-gray-600">{isMainApplicant ? t('applicantForm.subtitleMain') : t('applicantForm.subtitleAdditional', { number: applicantNumber })}</p>
           </div>
 
           <Form {...form}>
@@ -393,7 +367,7 @@ const ApplicantFormPro = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <FileText className="w-5 h-5 text-blue-600" />
-                    Full Name
+                    {t('applicantForm.nameSection.title')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -404,12 +378,12 @@ const ApplicantFormPro = () => {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            First Name <span className="text-red-500">*</span>
+                            {t('applicantForm.labels.firstName')} <span className="text-red-500">*</span>
                           </FormLabel>
                           <FormControl>
                             <SecureFormInput 
                               {...field} 
-                              placeholder="John"
+                              placeholder={t('applicantForm.placeholders.firstName')}
                               forceUppercase={true}
                               validatePattern={/^[A-Z][A-Z\s'-]*$/}
                             />
@@ -424,7 +398,7 @@ const ApplicantFormPro = () => {
                       name="secondNames"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Middle Name(s)</FormLabel>
+                          <FormLabel>{t('applicantForm.labels.middleNames')}</FormLabel>
                           <FormControl>
                             <SecureFormInput 
                               {...field} 
@@ -444,12 +418,12 @@ const ApplicantFormPro = () => {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            Last Name <span className="text-red-500">*</span>
+                            {t('applicantForm.labels.lastName')} <span className="text-red-500">*</span>
                           </FormLabel>
                           <FormControl>
                             <SecureFormInput 
                               {...field} 
-                              placeholder="Smith"
+                              placeholder={t('applicantForm.placeholders.lastName')}
                               forceUppercase={true}
                               validatePattern={/^[A-Z][A-Z\s'-]*$/}
                             />
@@ -463,7 +437,7 @@ const ApplicantFormPro = () => {
                   <Alert className="border-blue-200 bg-blue-50">
                     <Info className="h-4 w-4 text-blue-600" />
                     <AlertDescription className="text-blue-800">
-                      Enter your name exactly as it appears on your passport
+                      {t('applicantForm.nameSection.helper')}
                     </AlertDescription>
                   </Alert>
                 </CardContent>
@@ -474,7 +448,7 @@ const ApplicantFormPro = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Calendar className="w-5 h-5 text-purple-600" />
-                    Personal Details
+                    {t('applicantForm.personal.title')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -485,7 +459,7 @@ const ApplicantFormPro = () => {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            Date of Birth <span className="text-red-500">*</span>
+                            {t('applicantForm.labels.dob')} <span className="text-red-500">*</span>
                           </FormLabel>
                           <FormControl>
                             <Input 
@@ -505,14 +479,14 @@ const ApplicantFormPro = () => {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            Nationality <span className="text-red-500">*</span>
+                            {t('applicantForm.labels.nationality')} <span className="text-red-500">*</span>
                           </FormLabel>
                           <FormControl>
                             <select
                               {...field}
                               className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                             >
-                              <option value="">Select nationality</option>
+                              <option value="">{t('applicantForm.placeholders.selectNationality')}</option>
                               {nationalities.map((n) => (
                                 <option key={n.code} value={n.code}>
                                   {n.name}
@@ -532,12 +506,12 @@ const ApplicantFormPro = () => {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>
-                          Passport Number <span className="text-red-500">*</span>
+                          {t('applicantForm.labels.passportNumber')} <span className="text-red-500">*</span>
                         </FormLabel>
                         <FormControl>
                           <SecureFormInput 
                             {...field} 
-                            placeholder="A12345678"
+                            placeholder={t('applicantForm.placeholders.passportNumber')}
                             className="uppercase"
                             forceUppercase={true}
                             validatePattern={/^[A-Z0-9]{0,10}$/}
@@ -630,7 +604,7 @@ const ApplicantFormPro = () => {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>
-                              Address Line 1 <span className="text-red-500">*</span>
+                              {t('applicantForm.address.line1')} <span className="text-red-500">*</span>
                             </FormLabel>
                             <FormControl>
                               <SecureFormInput 
@@ -649,11 +623,11 @@ const ApplicantFormPro = () => {
                         name="address.line2"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Address Line 2</FormLabel>
+                            <FormLabel>{t('applicantForm.address.line2')}</FormLabel>
                             <FormControl>
                               <SecureFormInput 
                                 {...field} 
-                                placeholder="Apartment, suite, etc. (optional)"
+                                placeholder={t('applicantForm.placeholders.addressLine2')}
                                 sanitizeOnBlur={true}
                               />
                             </FormControl>
@@ -669,12 +643,12 @@ const ApplicantFormPro = () => {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel>
-                                City <span className="text-red-500">*</span>
+                                {t('applicantForm.address.city')} <span className="text-red-500">*</span>
                               </FormLabel>
                               <FormControl>
                                 <SecureFormInput 
                                   {...field} 
-                                  placeholder="London"
+                                  placeholder={t('applicantForm.placeholders.city')}
                                   sanitizeOnBlur={true}
                                 />
                               </FormControl>
@@ -689,12 +663,12 @@ const ApplicantFormPro = () => {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel>
-                                Postal Code <span className="text-red-500">*</span>
+                                {t('applicantForm.address.postal')} <span className="text-red-500">*</span>
                               </FormLabel>
                               <FormControl>
                                 <SecureFormInput 
                                   {...field} 
-                                  placeholder="SW1A 1AA"
+                                  placeholder={t('applicantForm.placeholders.postal')}
                                   forceUppercase={true}
                                   sanitizeOnBlur={true}
                                 />
@@ -711,14 +685,14 @@ const ApplicantFormPro = () => {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>
-                              Country <span className="text-red-500">*</span>
+                              {t('applicantForm.address.country')} <span className="text-red-500">*</span>
                             </FormLabel>
                             <FormControl>
                               <select
                                 {...field}
                                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                               >
-                                <option value="">Select country</option>
+                                <option value="">{t('applicantForm.placeholders.country')}</option>
                                 {nationalities.map((n) => (
                                   <option key={n.code} value={n.code}>
                                     {n.name}
@@ -738,10 +712,7 @@ const ApplicantFormPro = () => {
               {/* Employment */}
               <Card className="shadow-lg border-2">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Briefcase className="w-5 h-5 text-orange-600" />
-                    Employment Information
-                  </CardTitle>
+                  <CardTitle className="flex items-center gap-2"><Briefcase className="w-5 h-5 text-orange-600" />{t('applicantForm.employment.title')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <FormField
@@ -749,9 +720,7 @@ const ApplicantFormPro = () => {
                     name="hasJob"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>
-                          Are you currently employed? <span className="text-red-500">*</span>
-                        </FormLabel>
+                        <FormLabel>{t('applicantForm.employment.question')} <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
                           <RadioGroup
                             onValueChange={field.onChange}
@@ -762,17 +731,13 @@ const ApplicantFormPro = () => {
                               <FormControl>
                                 <RadioGroupItem value="yes" />
                               </FormControl>
-                              <FormLabel className="font-normal cursor-pointer">
-                                Yes
-                              </FormLabel>
+                              <FormLabel className="font-normal cursor-pointer">{t('review.security.yes')}</FormLabel>
                             </FormItem>
                             <FormItem className="flex items-center space-x-2 space-y-0">
                               <FormControl>
                                 <RadioGroupItem value="no" />
                               </FormControl>
-                              <FormLabel className="font-normal cursor-pointer">
-                                No
-                              </FormLabel>
+                              <FormLabel className="font-normal cursor-pointer">{t('review.security.no')}</FormLabel>
                             </FormItem>
                           </RadioGroup>
                         </FormControl>
@@ -788,14 +753,10 @@ const ApplicantFormPro = () => {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            Job Title <span className="text-red-500">*</span>
+                            {t('application.personalInfo.job.label') || 'Job Title'} <span className="text-red-500">*</span>
                           </FormLabel>
                           <FormControl>
-                            <SecureFormInput 
-                              {...field} 
-                              placeholder="Software Engineer"
-                              sanitizeOnBlur={true}
-                            />
+                            <SecureFormInput {...field} placeholder={t('applicantForm.placeholders.jobTitle')} sanitizeOnBlur={true} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -808,27 +769,17 @@ const ApplicantFormPro = () => {
               {/* Security Questions */}
               <Card className="shadow-lg border-2 border-red-100">
                 <CardHeader className="bg-red-50">
-                  <CardTitle className="flex items-center gap-2 text-red-900">
-                    <Shield className="w-5 h-5 text-red-600" />
-                    Security Questions
-                  </CardTitle>
+                  <CardTitle className="flex items-center gap-2 text-red-900"><Shield className="w-5 h-5 text-red-600" />{t('applicantForm.security.title')}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6 pt-6">
-                  <Alert className="border-red-200 bg-red-50">
-                    <AlertCircle className="h-4 w-4 text-red-600" />
-                    <AlertDescription className="text-red-800">
-                      You must answer these questions truthfully. False information may result in denial of entry.
-                    </AlertDescription>
-                  </Alert>
+                  <Alert className="border-red-200 bg-red-50"><AlertCircle className="h-4 w-4 text-red-600" /><AlertDescription className="text-red-800">{t('applicantForm.security.disclaimer')}</AlertDescription></Alert>
                   
                   <FormField
                     control={form.control}
                     name="hasCriminalConvictions"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>
-                          Have you ever been convicted of a criminal offense? <span className="text-red-500">*</span>
-                        </FormLabel>
+                        <FormLabel>{t('applicantForm.security.criminal')} <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
                           <RadioGroup
                             onValueChange={field.onChange}
@@ -839,17 +790,13 @@ const ApplicantFormPro = () => {
                               <FormControl>
                                 <RadioGroupItem value="no" />
                               </FormControl>
-                              <FormLabel className="font-normal cursor-pointer">
-                                No
-                              </FormLabel>
+                              <FormLabel className="font-normal cursor-pointer">{t('review.security.no')}</FormLabel>
                             </FormItem>
                             <FormItem className="flex items-center space-x-2 space-y-0">
                               <FormControl>
                                 <RadioGroupItem value="yes" />
                               </FormControl>
-                              <FormLabel className="font-normal cursor-pointer">
-                                Yes
-                              </FormLabel>
+                              <FormLabel className="font-normal cursor-pointer">{t('review.security.yes')}</FormLabel>
                             </FormItem>
                           </RadioGroup>
                         </FormControl>
@@ -863,9 +810,7 @@ const ApplicantFormPro = () => {
                     name="hasWarCrimesConvictions"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>
-                          Have you ever been convicted of war crimes or crimes against humanity? <span className="text-red-500">*</span>
-                        </FormLabel>
+                        <FormLabel>{t('applicantForm.security.warCrimes')} <span className="text-red-500">*</span></FormLabel>
                         <FormControl>
                           <RadioGroup
                             onValueChange={field.onChange}
@@ -899,12 +844,7 @@ const ApplicantFormPro = () => {
 
               {/* Form Errors Summary */}
               {Object.keys(form.formState.errors).length > 0 && (
-                <Alert variant="destructive">
-                  <AlertCircle className="h-4 w-4" />
-                  <AlertDescription>
-                    Please correct the errors above before continuing
-                  </AlertDescription>
-                </Alert>
+                <Alert variant="destructive"><AlertCircle className="h-4 w-4" /><AlertDescription>{t('applicantForm.errors.fixAbove')}</AlertDescription></Alert>
               )}
 
               {/* Navigation */}
@@ -916,7 +856,7 @@ const ApplicantFormPro = () => {
                   className="px-6 py-3 rounded-xl"
                 >
                   <ArrowLeft className="w-4 h-4 mr-2" />
-                  Back
+                  {t('application.back') || t('applicantForm.nav.back')}
                 </Button>
                 
                 <div className="flex gap-3">
@@ -930,11 +870,11 @@ const ApplicantFormPro = () => {
                     {saving ? (
                       <>
                         <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
-                        Saving...
+                        {t('applicantForm.nav.saving')}
                       </>
                     ) : (
                       <>
-                        Continue to Documents
+                        {t('applicantForm.nav.continue')}
                         <ArrowRight className="ml-2 w-5 h-5" />
                       </>
                     )}
@@ -949,12 +889,11 @@ const ApplicantFormPro = () => {
             <div className="flex items-start gap-4">
               <Info className="w-6 h-6 text-blue-600 mt-1" />
               <div>
-                <h3 className="font-semibold mb-2">Need Help?</h3>
+                <h3 className="font-semibold mb-2">{t('applicantForm.help.title')}</h3>
                 <ul className="space-y-1 text-sm text-gray-600">
-                  <li>• All fields marked with * are required</li>
-                  <li>• Your information must match your passport exactly</li>
-                  <li>• Your progress is automatically saved every 30 seconds</li>
-                  <li>• You can return to edit this information at any time</li>
+                  {(t('applicantForm.help.items', { returnObjects: true }) as string[]).map((item, idx) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
                 </ul>
               </div>
             </div>

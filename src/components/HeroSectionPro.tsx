@@ -3,9 +3,11 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight, Shield, Clock, CheckCircle, Globe, Users, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 export const HeroSectionPro: React.FC = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
@@ -23,19 +25,16 @@ export const HeroSectionPro: React.FC = () => {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full">
               <div className="w-2 h-2 bg-blue-600 rounded-full animate-pulse" />
-              <span className="text-sm font-medium text-blue-700">UK ETA Application Service</span>
+              <span className="text-sm font-medium text-blue-700">{t('home.badge')}</span>
             </div>
 
             {/* Main Heading */}
             <div className="space-y-4">
               <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                Travel to the UK
-                <span className="block text-blue-600">Made Simple</span>
+                {t('home.heading.line1')}
+                <span className="block text-blue-600">{t('home.heading.line2')}</span>
               </h1>
-              <p className="text-xl text-gray-600 leading-relaxed">
-                Apply for your UK Electronic Travel Authorization online. 
-                Secure SSL encryption and multi-language support.
-              </p>
+              <p className="text-xl text-gray-600 leading-relaxed">{t('home.description')}</p>
             </div>
 
             {/* Key Benefits */}
@@ -45,8 +44,8 @@ export const HeroSectionPro: React.FC = () => {
                   <Clock className="w-5 h-5 text-green-600" />
                 </div>
                 <div>
-                  <div className="font-semibold text-gray-900">3 Minutes</div>
-                  <div className="text-sm text-gray-600">Quick Apply</div>
+                  <div className="font-semibold text-gray-900">{t('home.benefits.quick.value')}</div>
+                  <div className="text-sm text-gray-600">{t('home.benefits.quick.label')}</div>
                 </div>
               </div>
               
@@ -55,8 +54,8 @@ export const HeroSectionPro: React.FC = () => {
                   <Shield className="w-5 h-5 text-blue-600" />
                 </div>
                 <div>
-                  <div className="font-semibold text-gray-900">Secure</div>
-                  <div className="text-sm text-gray-600">256-bit SSL</div>
+                  <div className="font-semibold text-gray-900">{t('home.benefits.secure.value')}</div>
+                  <div className="text-sm text-gray-600">{t('home.benefits.secure.label')}</div>
                 </div>
               </div>
               
@@ -65,9 +64,9 @@ export const HeroSectionPro: React.FC = () => {
                   <CheckCircle className="w-5 h-5 text-purple-600" />
                 </div>
                 <div>
-                  <div className="font-semibold text-gray-900">Multi-Step</div>
-                  <div className="text-sm text-gray-600">Form Process</div>
-                </div>
+                  <div className="font-semibold text-gray-900">{t('home.benefits.flow.value')}</div>
+                  <div className="text-sm text-gray-600">{t('home.benefits.flow.label')}</div>
+            </div>
               </div>
             </div>
 
@@ -78,7 +77,7 @@ export const HeroSectionPro: React.FC = () => {
                 onClick={() => navigate('/application')}
                 className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200"
               >
-                Start Your Application
+                {t('home.cta.start')}
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Button>
               
@@ -88,7 +87,7 @@ export const HeroSectionPro: React.FC = () => {
                 onClick={() => navigate('/track')}
                 className="border-2 border-gray-300 hover:border-gray-400 px-8 py-6 text-lg font-semibold rounded-xl"
               >
-                Track Application
+                {t('home.cta.track')}
               </Button>
             </div>
 
@@ -107,20 +106,18 @@ export const HeroSectionPro: React.FC = () => {
                       <Globe className="w-6 h-6 text-blue-600" />
                     </div>
                     <div>
-                      <div className="font-semibold text-gray-900">UK ETA</div>
-                      <div className="text-sm text-gray-600">Electronic Travel Authorization</div>
+                      <div className="font-semibold text-gray-900">{t('home.card.title')}</div>
+                      <div className="text-sm text-gray-600">{t('home.card.subtitle')}</div>
                     </div>
                   </div>
-                  <div className="px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full">
-                    Active
-                  </div>
+                  <div className="px-3 py-1 bg-green-100 text-green-700 text-sm font-medium rounded-full">{t('home.card.status')}</div>
                 </div>
 
                 {/* Sample Visa Card */}
                 <div className="bg-gradient-to-br from-blue-600 to-indigo-600 rounded-xl p-6 text-white">
                   <div className="flex justify-between items-start mb-8">
                     <div>
-                      <div className="text-xs opacity-80 mb-1">Reference Number</div>
+                      <div className="text-xs opacity-80 mb-1">{t('home.card.reference')}</div>
                       <div className="font-mono text-lg">ETA-2024-XXXX</div>
                     </div>
                     <div className="w-12 h-8 bg-white/20 rounded flex items-center justify-center">
@@ -130,11 +127,11 @@ export const HeroSectionPro: React.FC = () => {
                   
                   <div className="grid grid-cols-2 gap-4 mb-6">
                     <div>
-                      <div className="text-xs opacity-80 mb-1">Valid From</div>
+                      <div className="text-xs opacity-80 mb-1">{t('home.card.validFrom')}</div>
                       <div className="font-medium">01 Jan 2024</div>
                     </div>
                     <div>
-                      <div className="text-xs opacity-80 mb-1">Valid Until</div>
+                      <div className="text-xs opacity-80 mb-1">{t('home.card.validUntil')}</div>
                       <div className="font-medium">01 Jan 2026</div>
                     </div>
                   </div>
@@ -144,23 +141,23 @@ export const HeroSectionPro: React.FC = () => {
                       <div className="w-8 h-8 bg-white/20 rounded-full" />
                       <div className="w-8 h-8 bg-white/20 rounded-full" />
                     </div>
-                    <div className="text-xs opacity-80">Multiple Entry</div>
+                    <div className="text-xs opacity-80">{t('home.card.entry')}</div>
                   </div>
                 </div>
 
                 {/* Stats Below Card */}
                 <div className="grid grid-cols-3 gap-4 mt-6">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-gray-900">48h</div>
-                    <div className="text-xs text-gray-600">Processing</div>
+                    <div className="text-2xl font-bold text-gray-900">{t('home.stats.processing.value')}</div>
+                    <div className="text-xs text-gray-600">{t('home.stats.processing.label')}</div>
                   </div>
                   <div className="text-center border-x border-gray-200">
-                    <div className="text-2xl font-bold text-gray-900">2yr</div>
-                    <div className="text-xs text-gray-600">Validity</div>
+                    <div className="text-2xl font-bold text-gray-900">{t('home.stats.validity.value')}</div>
+                    <div className="text-xs text-gray-600">{t('home.stats.validity.label')}</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-gray-900">£42</div>
-                    <div className="text-xs text-gray-600">Per Person</div>
+                    <div className="text-2xl font-bold text-gray-900">{t('home.stats.price.value')}</div>
+                    <div className="text-xs text-gray-600">{t('home.stats.price.label')}</div>
                   </div>
                 </div>
               </div>

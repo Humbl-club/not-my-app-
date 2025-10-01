@@ -12,6 +12,7 @@ import {
   Camera,
   Upload,
   Check,
+  CheckCircle,
   X,
   Info,
   AlertCircle,
@@ -28,6 +29,7 @@ import { EnhancedPhotoCapture } from '@/components/EnhancedPhotoCapture';
 import { SimpleSaveButton } from '@/components/SimpleSaveButton';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 const ApplicantDocumentsPro = () => {
   const navigate = useNavigate();
@@ -38,8 +40,7 @@ const ApplicantDocumentsPro = () => {
   const [applicant, setApplicant] = useState<any | null>(null);
   const [passportPhoto, setPassportPhoto] = useState<string | null>(null);
   const [personalPhoto, setPersonalPhoto] = useState<string | null>(null);
-  const [passportScore, setPassportScore] = useState<number>(0);
-  const [personalScore, setPersonalScore] = useState<number>(0);
+  const { t } = useTranslation();
   const [activePhoto, setActivePhoto] = useState<'passport' | 'personal'>('passport');
   
   const applicantNumber = parseInt(id || '1');
@@ -79,9 +80,8 @@ const ApplicantDocumentsPro = () => {
     loadData();
   }, [id, navigate]);
 
-  const handlePassportPhotoCapture = (photo: string, score: number) => {
+  const handlePassportPhotoCapture = (photo: string) => {
     setPassportPhoto(photo);
-    setPassportScore(score);
     
     // Auto-save photo
     const applicantData = DataManager.getApplicant(id || '1');
@@ -92,12 +92,11 @@ const ApplicantDocumentsPro = () => {
       });
     }
     
-    toast.success('Passport photo captured successfully!');
+    toast.success(t('documents.capturedPassport'));
   };
 
-  const handlePersonalPhotoCapture = (photo: string, score: number) => {
+  const handlePersonalPhotoCapture = (photo: string) => {
     setPersonalPhoto(photo);
-    setPersonalScore(score);
     
     // Auto-save photo
     const applicantData = DataManager.getApplicant(id || '1');
@@ -108,17 +107,13 @@ const ApplicantDocumentsPro = () => {
       });
     }
     
-    toast.success('Personal photo captured successfully!');
+    toast.success(t('documents.capturedPersonal'));
   };
 
   const handleContinue = async () => {
     if (!passportPhoto || !personalPhoto) {
-      toast.error('Please upload both photos before continuing');
+      toast.error(t('documents.errors.bothPhotos'));
       return;
-    }
-    
-    if (passportScore < 50 || personalScore < 50) {
-      toast.warning('Photo quality is low. Your application may be delayed.');
     }
     
     setSaving(true);
@@ -134,13 +129,13 @@ const ApplicantDocumentsPro = () => {
         });
       }
       
-      toast.success('Documents saved successfully!');
+      toast.success(t('documents.saved'));
       
       // Proceed to personal details for this applicant (docs-first flow)
       navigate(`/application/applicant/${id}`);
     } catch (error) {
       console.error('Error saving documents:', error);
-      toast.error('Failed to save documents. Please try again.');
+      toast.error(t('documents.errors.saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -161,22 +156,7 @@ const ApplicantDocumentsPro = () => {
     return 'red';
   };
 
-  const getScoreBadge = (score: number) => {
-    const color = getScoreColor(score);
-    const variants: Record<string, string> = {
-      'green': 'bg-green-100 text-green-800 border-green-200',
-      'amber': 'bg-amber-100 text-amber-800 border-amber-200',
-      'red': 'bg-red-100 text-red-800 border-red-200',
-    };
-    
-    const label = score >= 75 ? 'Excellent' : score >= 50 ? 'Acceptable' : 'Poor Quality';
-    
-    return (
-      <Badge className={cn("border", variants[color])}>
-        {label} ({score}%)
-      </Badge>
-    );
-  };
+  // Validation/score removed
 
   if (loading) {
     return (
@@ -185,7 +165,7 @@ const ApplicantDocumentsPro = () => {
         <div className="flex items-center justify-center py-32">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading document requirements...</p>
+            <p className="text-gray-600">{t('documents.loadingRequirements')}</p>
           </div>
         </div>
         <FooterPro />
@@ -207,18 +187,18 @@ const ApplicantDocumentsPro = () => {
                   <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">
                     2
                   </div>
-                  <span className="text-sm font-medium text-gray-700">
-                    Step 2 of 5: Documents & Photos
-                  </span>
+              <span className="text-sm font-medium text-gray-700">
+                {t('documents.stepLabel')}
+              </span>
                 </div>
                 {isGroupApplication && (
                   <Badge variant="outline" className="bg-white">
-                    Applicant {applicantNumber} of {totalApplicants}
+                    {t('documents.applicantBadge', { current: applicantNumber, total: totalApplicants })}
                   </Badge>
                 )}
               </div>
               <span className="text-sm text-gray-600">
-                {completionPercentage}% Complete
+                {completionPercentage}% {t('form.percentComplete')}
               </span>
             </div>
             <Progress value={completionPercentage} className="h-2" />
@@ -234,14 +214,16 @@ const ApplicantDocumentsPro = () => {
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-100 rounded-full mb-4">
               <Camera className="w-4 h-4 text-purple-600" />
               <span className="text-sm font-medium text-purple-700">
-                Document Upload
+                {t('documents.header.tag')}
               </span>
             </div>
             <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              Upload Your Documents
+              {t('documents.header.title')}
             </h1>
             <p className="text-lg text-gray-600">
-              {applicant ? `Documents for ${applicant.firstName} ${applicant.lastName}` : 'Please provide required documents'}
+              {applicant 
+                ? t('documents.header.forApplicant', { name: `${applicant.firstName} ${applicant.lastName}` })
+                : t('documents.header.subtitle')}
             </p>
           </div>
 
@@ -250,7 +232,7 @@ const ApplicantDocumentsPro = () => {
             <CardHeader className="bg-gradient-to-r from-blue-50 to-indigo-50">
               <CardTitle className="flex items-center gap-2">
                 <Info className="w-5 h-5 text-blue-600" />
-                Photo Requirements
+                {t('documents.photoRequirements.title')}
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-6">
@@ -258,28 +240,28 @@ const ApplicantDocumentsPro = () => {
                 <div>
                   <h4 className="font-semibold mb-3 flex items-center gap-2">
                     <Check className="w-4 h-4 text-green-600" />
-                    What We Need
+                    {t('documents.photoRequirements.need')}
                   </h4>
                   <ul className="space-y-2 text-sm text-gray-600">
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Clear, recent passport-style photo
+                      {t('documents.photoRequirements.items.clear')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Taken within the last 6 months
+                      {t('documents.photoRequirements.items.recent')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Plain light-colored background
+                      {t('documents.photoRequirements.items.background')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Face clearly visible, eyes open
+                      {t('documents.photoRequirements.items.visible')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      No sunglasses or hats
+                      {t('documents.photoRequirements.items.noAccessories')}
                     </li>
                   </ul>
                 </div>
@@ -287,28 +269,28 @@ const ApplicantDocumentsPro = () => {
                 <div>
                   <h4 className="font-semibold mb-3 flex items-center gap-2">
                     <X className="w-4 h-4 text-red-600" />
-                    What to Avoid
+                    {t('documents.photoRequirements.avoid')}
                   </h4>
                   <ul className="space-y-2 text-sm text-gray-600">
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Blurry or low-quality images
+                      {t('documents.photoRequirements.items.blurry')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Photos with filters or effects
+                      {t('documents.photoRequirements.items.filters')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Dark or busy backgrounds
+                      {t('documents.photoRequirements.items.busy')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Group photos or selfies
+                      {t('documents.photoRequirements.items.group')}
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Photos taken from too far away
+                      {t('documents.photoRequirements.items.far')}
                     </li>
                   </ul>
                 </div>
@@ -324,11 +306,11 @@ const ApplicantDocumentsPro = () => {
               className="flex-1"
             >
               <FileImage className="w-4 h-4 mr-2" />
-              Passport Photo Page
+              {t('documents.tabs.passport')}
               {passportPhoto && (
                 <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700">
                   <Check className="w-3 h-3 mr-1" />
-                  Uploaded
+              {t('documents.tabs.uploaded')}
                 </Badge>
               )}
             </Button>
@@ -338,11 +320,11 @@ const ApplicantDocumentsPro = () => {
               className="flex-1"
             >
               <Camera className="w-4 h-4 mr-2" />
-              Personal Photo
+              {t('documents.tabs.personal')}
               {personalPhoto && (
                 <Badge variant="secondary" className="ml-2 bg-green-100 text-green-700">
                   <Check className="w-3 h-3 mr-1" />
-                  Uploaded
+              {t('documents.tabs.uploaded')}
                 </Badge>
               )}
             </Button>
@@ -353,18 +335,9 @@ const ApplicantDocumentsPro = () => {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle>
-                  {activePhoto === 'passport' ? 'Passport Photo Page' : 'Personal Photo'}
+                  {activePhoto === 'passport' ? t('documents.tabs.passport') : t('documents.tabs.personal')}
                 </CardTitle>
-                {activePhoto === 'passport' && passportPhoto && (
-                  <div className="flex items-center gap-2">
-                    {getScoreBadge(passportScore)}
-                  </div>
-                )}
-                {activePhoto === 'personal' && personalPhoto && (
-                  <div className="flex items-center gap-2">
-                    {getScoreBadge(personalScore)}
-                  </div>
-                )}
+                {/* Score badges removed */}
               </div>
             </CardHeader>
             <CardContent>
@@ -373,7 +346,7 @@ const ApplicantDocumentsPro = () => {
                   <Alert className="border-blue-200 bg-blue-50">
                     <Info className="h-4 w-4 text-blue-600" />
                     <AlertDescription className="text-blue-800">
-                      Upload a clear photo of your passport's information page showing your photo and details
+                      {t('documents.passportPhoto.hint')}
                     </AlertDescription>
                   </Alert>
                   
@@ -382,7 +355,7 @@ const ApplicantDocumentsPro = () => {
                       <div className="relative rounded-xl overflow-hidden border-2 border-gray-200">
                         <img 
                           src={passportPhoto} 
-                          alt="Passport" 
+                          alt={t('documents.alt.passport')}
                           className="w-full h-64 object-contain bg-gray-50"
                         />
                         <div className="absolute top-2 right-2">
@@ -393,25 +366,18 @@ const ApplicantDocumentsPro = () => {
                             className="bg-white/90 backdrop-blur"
                           >
                             <RefreshCw className="w-4 h-4 mr-1" />
-                            Replace
+                            {t('documents.actions.replace')}
                           </Button>
                         </div>
                       </div>
                       
-                      {passportScore < 50 && (
-                        <Alert variant="destructive">
-                          <AlertCircle className="h-4 w-4" />
-                          <AlertDescription>
-                            Photo quality is poor. Please upload a clearer image to avoid delays.
-                          </AlertDescription>
-                        </Alert>
-                      )}
+                      {/* Validation removed */}
                     </div>
                   ) : (
                     <EnhancedPhotoCapture
                       onPhotoCapture={handlePassportPhotoCapture}
                       photoType="passport"
-                      applicantName={applicant ? `${applicant.firstName} ${applicant.lastName}` : 'Applicant'}
+                      applicantName={applicant ? `${applicant.firstName} ${applicant.lastName}` : undefined}
                     />
                   )}
                 </div>
@@ -420,7 +386,7 @@ const ApplicantDocumentsPro = () => {
                   <Alert className="border-purple-200 bg-purple-50">
                     <Info className="h-4 w-4 text-purple-600" />
                     <AlertDescription className="text-purple-800">
-                      Upload a recent passport-style photo of yourself against a plain background
+                      {t('documents.personalPhoto.hint')}
                     </AlertDescription>
                   </Alert>
                   
@@ -429,7 +395,7 @@ const ApplicantDocumentsPro = () => {
                       <div className="relative rounded-xl overflow-hidden border-2 border-gray-200">
                         <img 
                           src={personalPhoto} 
-                          alt="Personal" 
+                          alt={t('documents.alt.personal')}
                           className="w-full h-64 object-contain bg-gray-50"
                         />
                         <div className="absolute top-2 right-2">
@@ -440,25 +406,18 @@ const ApplicantDocumentsPro = () => {
                             className="bg-white/90 backdrop-blur"
                           >
                             <RefreshCw className="w-4 h-4 mr-1" />
-                            Replace
+                            {t('documents.actions.replace')}
                           </Button>
                         </div>
                       </div>
                       
-                      {personalScore < 50 && (
-                        <Alert variant="destructive">
-                          <AlertCircle className="h-4 w-4" />
-                          <AlertDescription>
-                            Photo quality is poor. Please upload a clearer image to avoid delays.
-                          </AlertDescription>
-                        </Alert>
-                      )}
+                      {/* Validation removed */}
                     </div>
                   ) : (
                     <EnhancedPhotoCapture
                       onPhotoCapture={handlePersonalPhotoCapture}
                       photoType="personal"
-                      applicantName={applicant ? `${applicant.firstName} ${applicant.lastName}` : 'Applicant'}
+                      applicantName={applicant ? `${applicant.firstName} ${applicant.lastName}` : undefined}
                     />
                   )}
                 </div>
@@ -473,9 +432,9 @@ const ApplicantDocumentsPro = () => {
                 <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <Monitor className="w-6 h-6 text-blue-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Upload from Computer</h3>
+                <h3 className="font-semibold mb-2">{t('documents.methods.computer')}</h3>
                 <p className="text-sm text-gray-600">
-                  Drag and drop or browse files from your device
+                  {t('documents.methods.computerHint')}
                 </p>
               </CardContent>
             </Card>
@@ -485,9 +444,9 @@ const ApplicantDocumentsPro = () => {
                 <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <Camera className="w-6 h-6 text-purple-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Use Webcam</h3>
+                <h3 className="font-semibold mb-2">{t('documents.methods.webcam')}</h3>
                 <p className="text-sm text-gray-600">
-                  Take a photo using your computer's camera
+                  {t('documents.methods.webcamHint')}
                 </p>
               </CardContent>
             </Card>
@@ -497,9 +456,9 @@ const ApplicantDocumentsPro = () => {
                 <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-3">
                   <Smartphone className="w-6 h-6 text-green-600" />
                 </div>
-                <h3 className="font-semibold mb-2">Mobile Camera</h3>
+                <h3 className="font-semibold mb-2">{t('documents.methods.mobile')}</h3>
                 <p className="text-sm text-gray-600">
-                  Use your phone's camera for better quality
+                  {t('documents.methods.mobileHint')}
                 </p>
               </CardContent>
             </Card>
@@ -510,7 +469,7 @@ const ApplicantDocumentsPro = () => {
             <Alert className="border-green-200 bg-green-50 mb-8">
               <CheckCircle className="h-4 w-4 text-green-600" />
               <AlertDescription className="text-green-800 font-medium">
-                All required documents uploaded successfully! You can now continue to the next step.
+                {t('documents.allUploaded')}
               </AlertDescription>
             </Alert>
           )}
@@ -523,7 +482,7 @@ const ApplicantDocumentsPro = () => {
               className="px-6 py-3 rounded-xl"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Back
+              {t('common.back')}
             </Button>
             
             <div className="flex gap-3">
@@ -537,11 +496,11 @@ const ApplicantDocumentsPro = () => {
                 {saving ? (
                   <>
                     <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
-                    Saving...
+                    {t('common.loading')}
                   </>
                 ) : (
                   <>
-                    {isGroupApplication && applicantNumber < totalApplicants ? 'Next Applicant' : 'Continue to Payment'}
+                    {isGroupApplication && applicantNumber < totalApplicants ? t('documents.nextApplicant') : t('documents.continueToPayment')}
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </>
                 )}
@@ -554,12 +513,11 @@ const ApplicantDocumentsPro = () => {
             <div className="flex items-start gap-4">
               <Shield className="w-6 h-6 text-green-600 mt-1" />
               <div>
-                <h3 className="font-semibold mb-2">Your Documents Are Secure</h3>
+                <h3 className="font-semibold mb-2">{t('documents.security.title')}</h3>
                 <ul className="space-y-1 text-sm text-gray-600">
-                  <li>• All uploads are encrypted with 256-bit SSL encryption</li>
-                  <li>• Photos are automatically analyzed for quality and compliance</li>
-                  <li>• Your documents are stored securely and deleted after processing</li>
-                  <li>• We never share your information with third parties</li>
+                  <li>• {t('documents.security.ssl')}</li>
+                  <li>• {t('documents.security.storage')}</li>
+                  <li>• {t('documents.security.privacy')}</li>
                 </ul>
               </div>
             </div>

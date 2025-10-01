@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Info, Users, Clock, Globe, Shield } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface StatProps {
   icon: React.ReactNode;
@@ -72,36 +73,15 @@ const AnimatedStat: React.FC<StatProps> = ({ icon, value, label, prefix = '', su
 };
 
 export const StatisticsSection: React.FC = () => {
-  const stats = [
-    {
-      icon: <Clock className="w-6 h-6 text-green-600" />,
-      value: '48',
-      label: 'Processing Time',
-      suffix: ' hours',
-      delay: 100,
-    },
-    {
-      icon: <Shield className="w-6 h-6 text-blue-600" />,
-      value: '256',
-      label: 'Bit SSL Encryption',
-      suffix: '-bit',
-      delay: 200,
-    },
-    {
-      icon: <Users className="w-6 h-6 text-purple-600" />,
-      value: '24',
-      label: 'Support Available',
-      suffix: '/7',
-      delay: 300,
-    },
-    {
-      icon: <Globe className="w-6 h-6 text-orange-600" />,
-      value: '9',
-      label: 'Languages Supported',
-      suffix: '',
-      delay: 400,
-    },
-  ];
+  const { t } = useTranslation();
+  const cards = (t('statistics.cards', { returnObjects: true }) as any[]) || [];
+  const stats = cards.map((c, idx) => ({
+    icon: idx === 0 ? <Clock className="w-6 h-6 text-green-600" /> : idx === 1 ? <Shield className="w-6 h-6 text-blue-600" /> : idx === 2 ? <Users className="w-6 h-6 text-purple-600" /> : <Globe className="w-6 h-6 text-orange-600" />,
+    value: c.value,
+    label: c.label,
+    suffix: c.suffix,
+    delay: 100 * (idx + 1),
+  }));
 
   return (
     <section className="py-20 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
@@ -117,15 +97,13 @@ export const StatisticsSection: React.FC = () => {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full mb-4">
             <Info className="w-4 h-4 text-blue-600" />
-            <span className="text-sm font-medium text-blue-700">Service Information</span>
+            <span className="text-sm font-medium text-blue-700">{t('statistics.badge')}</span>
           </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Key Service
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600"> Features</span>
+            {t('statistics.title.key')}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">{t('statistics.title.features')}</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Important information about the UK ETA application process and our service.
-          </p>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">{t('statistics.subtitle')}</p>
         </div>
 
         {/* Stats Grid */}

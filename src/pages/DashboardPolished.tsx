@@ -38,6 +38,7 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 
@@ -64,6 +65,7 @@ interface Application {
 export const DashboardPolished: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'approved' | 'pending'>('all');
@@ -100,49 +102,9 @@ export const DashboardPolished: React.FC = () => {
       setApplications([mappedApplication]);
       setLoading(false);
     } else {
-      // Fallback to mock data
-      setTimeout(() => {
-        setApplications([
-        {
-          id: '1',
-          referenceNumber: 'UK-2024-X7B2-9KL4-73',
-          status: 'approved',
-          submittedDate: '2024-08-25T10:30:00Z',
-          applicantCount: 2,
-          totalFee: 25.00,
-          etaDocuments: [
-            {
-              id: 'eta1',
-              etaNumber: 'ETA2024A7K9BM3X',
-              status: 'ready',
-              validFrom: '2024-08-27T00:00:00Z',
-              validUntil: '2026-08-27T00:00:00Z',
-              applicantName: 'John Doe',
-              downloadCount: 0
-            },
-            {
-              id: 'eta2',
-              etaNumber: 'ETA2024B9L2KM4Y',
-              status: 'downloaded',
-              validFrom: '2024-08-27T00:00:00Z',
-              validUntil: '2026-08-27T00:00:00Z',
-              applicantName: 'Jane Doe',
-              downloadCount: 2
-            }
-          ]
-        },
-        {
-          id: '2',
-          referenceNumber: 'UK-2024-M3K7-2PQ9-82',
-          status: 'processing',
-          submittedDate: '2024-08-26T14:15:00Z',
-          applicantCount: 1,
-          totalFee: 12.50,
-          etaDocuments: []
-        }
-      ]);
+      // No mock data; show empty state
+      setApplications([]);
       setLoading(false);
-      }, 1000);
     }
   }, [location.state]);
 
@@ -151,7 +113,7 @@ export const DashboardPolished: React.FC = () => {
     
     // Simulate download
     setTimeout(() => {
-      toast.success(`Downloaded ${etaNumber}`);
+      toast.success(t('dashboard.downloaded', { eta: etaNumber }));
       // Update download count
       setApplications(prev => prev.map(app => ({
         ...app,
@@ -167,7 +129,7 @@ export const DashboardPolished: React.FC = () => {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
-    toast.success('Copied to clipboard');
+    toast.success(t('review.messages.copied'));
   };
 
   const getStatusColor = (status: string) => {
@@ -214,9 +176,9 @@ export const DashboardPolished: React.FC = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-4">
-              <h1 className="text-xl font-semibold text-gray-900">Your Dashboard</h1>
+              <h1 className="text-xl font-semibold text-gray-900">{t('dashboard.title')}</h1>
               <Badge variant="outline" className="hidden sm:inline-flex">
-                {applications.length} Applications
+                {t('dashboard.applicationsCount', { count: applications.length })}
               </Badge>
             </div>
             
@@ -233,16 +195,16 @@ export const DashboardPolished: React.FC = () => {
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuItem>
                     <User className="h-4 w-4 mr-2" />
-                    Profile
+                    {t('dashboard.menu.profile')}
                   </DropdownMenuItem>
                   <DropdownMenuItem>
                     <Shield className="h-4 w-4 mr-2" />
-                    Security
+                    {t('dashboard.menu.security')}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => navigate('/')}>
+                  <DropdownMenuItem onClick={() => navigate('/') }>
                     <LogOut className="h-4 w-4 mr-2" />
-                    Sign Out
+                    {t('clientDashboard.header.signOut')}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -264,7 +226,7 @@ export const DashboardPolished: React.FC = () => {
               <FileText className="h-8 w-8 text-gray-400" />
               <span className="text-2xl font-bold text-gray-900">{applications.length}</span>
             </div>
-            <p className="text-sm text-gray-600">Total Applications</p>
+            <p className="text-sm text-gray-600">{t('dashboard.stats.total')}</p>
           </motion.div>
 
           <motion.div
@@ -279,7 +241,7 @@ export const DashboardPolished: React.FC = () => {
                 {applications.filter(a => a.status === 'approved').length}
               </span>
             </div>
-            <p className="text-sm text-gray-600">Approved</p>
+            <p className="text-sm text-gray-600">{t('dashboard.stats.approved')}</p>
           </motion.div>
 
           <motion.div
@@ -294,7 +256,7 @@ export const DashboardPolished: React.FC = () => {
                 {applications.filter(a => a.status === 'processing').length}
               </span>
             </div>
-            <p className="text-sm text-gray-600">Processing</p>
+            <p className="text-sm text-gray-600">{t('dashboard.stats.processing')}</p>
           </motion.div>
 
           <motion.div
@@ -311,7 +273,7 @@ export const DashboardPolished: React.FC = () => {
                 )}
               </span>
             </div>
-            <p className="text-sm text-gray-600">Ready to Download</p>
+            <p className="text-sm text-gray-600">{t('dashboard.stats.ready')}</p>
           </motion.div>
         </div>
 
@@ -322,24 +284,24 @@ export const DashboardPolished: React.FC = () => {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
               <Input
                 type="text"
-                placeholder="Search by reference or ETA number..."
+                placeholder={t('dashboard.searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
               />
             </div>
             <div className="flex gap-2">
-              {(['all', 'approved', 'pending'] as const).map(filter => (
-                <Button
-                  key={filter}
-                  variant={selectedFilter === filter ? 'default' : 'outline'}
-                  size="sm"
-                  onClick={() => setSelectedFilter(filter)}
-                  className="capitalize"
-                >
-                  {filter}
-                </Button>
-              ))}
+                  {(['all', 'approved', 'pending'] as const).map(filter => (
+                    <Button
+                      key={filter}
+                      variant={selectedFilter === filter ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => setSelectedFilter(filter)}
+                      className="capitalize"
+                    >
+                      {t(`dashboard.filters.${filter}`)}
+                    </Button>
+                  ))}
             </div>
           </div>
         </div>
@@ -415,14 +377,10 @@ export const DashboardPolished: React.FC = () => {
                                   {doc.etaNumber}
                                 </span>
                                 {doc.status === 'downloaded' && (
-                                  <Badge variant="outline" className="text-xs">
-                                    Downloaded {doc.downloadCount}x
-                                  </Badge>
+                                  <Badge variant="outline" className="text-xs">{t('dashboard.downloadedCount', { count: doc.downloadCount })}</Badge>
                                 )}
                               </div>
-                              <div className="text-xs text-gray-600 mt-1">
-                                {doc.applicantName} • Valid until {format(new Date(doc.validUntil), 'dd MMM yyyy')}
-                              </div>
+                              <div className="text-xs text-gray-600 mt-1">{doc.applicantName} • {t('dashboard.validUntil', { date: format(new Date(doc.validUntil), 'dd MMM yyyy') })}</div>
                             </div>
                           </div>
                           
@@ -430,7 +388,7 @@ export const DashboardPolished: React.FC = () => {
                             <Button
                               variant="ghost"
                               size="sm"
-                              onClick={() => toast.info('Preview opens in new window')}
+                              onClick={() => toast.info(t('clientDashboard.toasts.preview'))}
                             >
                               <Eye className="h-4 w-4" />
                             </Button>
@@ -445,7 +403,7 @@ export const DashboardPolished: React.FC = () => {
                               ) : (
                                 <Download className="h-4 w-4" />
                               )}
-                              Download
+                              {t('clientDashboard.download')}
                             </Button>
                           </div>
                         </div>
@@ -455,24 +413,16 @@ export const DashboardPolished: React.FC = () => {
                     <div className="flex items-center gap-3 p-4 bg-blue-50 rounded-lg">
                       <Clock className="h-5 w-5 text-blue-600" />
                       <div>
-                        <p className="text-sm font-medium text-blue-900">
-                          Application is being processed
-                        </p>
-                        <p className="text-xs text-blue-700 mt-0.5">
-                          ETAs will be available here once approved
-                        </p>
+                        <p className="text-sm font-medium text-blue-900">{t('dashboard.processing.title')}</p>
+                        <p className="text-xs text-blue-700 mt-0.5">{t('dashboard.processing.subtitle')}</p>
                       </div>
                     </div>
                   ) : app.status === 'submitted' ? (
                     <div className="flex items-center gap-3 p-4 bg-yellow-50 rounded-lg">
                       <AlertCircle className="h-5 w-5 text-yellow-600" />
                       <div>
-                        <p className="text-sm font-medium text-yellow-900">
-                          Awaiting review
-                        </p>
-                        <p className="text-xs text-yellow-700 mt-0.5">
-                          Your application is in the queue for processing
-                        </p>
+                        <p className="text-sm font-medium text-yellow-900">{t('dashboard.submitted.title')}</p>
+                        <p className="text-xs text-yellow-700 mt-0.5">{t('dashboard.submitted.subtitle')}</p>
                       </div>
                     </div>
                   ) : null}
@@ -483,11 +433,11 @@ export const DashboardPolished: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <Button variant="ghost" size="sm" className="text-xs">
                       <Mail className="h-3 w-3 mr-1" />
-                      Email Documents
+                      {t('dashboard.actions.email')}
                     </Button>
                     <Button variant="ghost" size="sm" className="text-xs">
                       <Globe className="h-3 w-3 mr-1" />
-                      Share
+                      {t('dashboard.actions.share')}
                     </Button>
                   </div>
                   <DropdownMenu>
@@ -497,9 +447,9 @@ export const DashboardPolished: React.FC = () => {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>View Details</DropdownMenuItem>
-                      <DropdownMenuItem>Download Receipt</DropdownMenuItem>
-                      <DropdownMenuItem>Contact Support</DropdownMenuItem>
+                      <DropdownMenuItem>{t('dashboard.menu.viewDetails')}</DropdownMenuItem>
+                      <DropdownMenuItem>{t('dashboard.menu.downloadReceipt')}</DropdownMenuItem>
+                      <DropdownMenuItem>{t('dashboard.menu.contactSupport')}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
@@ -514,10 +464,8 @@ export const DashboardPolished: React.FC = () => {
               className="bg-white rounded-xl border p-12 text-center"
             >
               <FileText className="h-12 w-12 mx-auto mb-4 text-gray-300" />
-              <p className="text-gray-600 mb-4">No applications found</p>
-              <Button onClick={() => navigate('/application')}>
-                Start New Application
-              </Button>
+              <p className="text-gray-600 mb-4">{t('dashboard.empty')}</p>
+              <Button onClick={() => navigate('/application')}>{t('dashboard.startNew')}</Button>
             </motion.div>
           )}
         </div>

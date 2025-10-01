@@ -6,6 +6,7 @@ import { LanguageService, Language, SUPPORTED_LANGUAGES } from '@/services/langu
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { useTranslation } from 'react-i18next';
 
 interface LanguageSelectorProps {
   className?: string;
@@ -25,6 +26,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
   const [currentLang, setCurrentLang] = useState<Language | undefined>();
   const [filteredLanguages, setFilteredLanguages] = useState<Language[]>(SUPPORTED_LANGUAGES);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const { t } = useTranslation();
 
   useEffect(() => {
     // Initialize language and subscribe to changes
@@ -143,7 +145,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
                   type="text"
-                  placeholder="Search languages..."
+                  placeholder={t('languageSelector.searchPlaceholder')}
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="pl-9 pr-3 py-2 text-sm"
@@ -154,7 +156,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             {/* Popular Languages */}
             {!searchTerm && (
               <div className="p-3 border-b">
-                <p className="text-xs text-gray-500 mb-2 font-medium">Popular Languages</p>
+                <p className="text-xs text-gray-500 mb-2 font-medium">{t('languageSelector.popular')}</p>
                 <div className="grid grid-cols-2 gap-1">
                   {popularLanguages.slice(0, 8).map((lang) => (
                     <button
@@ -180,7 +182,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
             <ScrollArea className="h-[300px]">
               <div className="p-3">
                 <p className="text-xs text-gray-500 mb-2 font-medium">
-                  {searchTerm ? 'Search Results' : 'All Languages'}
+                  {searchTerm ? t('languageSelector.results') : t('languageSelector.all')}
                 </p>
                 <div className="space-y-1">
                   {filteredLanguages.map((lang) => (
@@ -206,7 +208,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 </div>
                 
                 {filteredLanguages.length === 0 && (
-                  <p className="text-center text-gray-500 py-4">No languages found</p>
+                  <p className="text-center text-gray-500 py-4">{t('languageSelector.none')}</p>
                 )}
               </div>
             </ScrollArea>

@@ -5,24 +5,18 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 // Import translation files
 import en from './locales/en.json';
 import fr from './locales/fr.json';
-import es from './locales/es.json';
-import it from './locales/it.json';
-import ar from './locales/ar.json';
-import zh from './locales/zh.json';
-import ko from './locales/ko.json';
-import ja from './locales/ja.json';
 import de from './locales/de.json';
+import nl from './locales/nl.json';
+import no from './locales/no.json';
+import sv from './locales/sv.json';
 
 const resources = {
   en: { translation: en },
   fr: { translation: fr },
-  es: { translation: es },
-  it: { translation: it },
-  ar: { translation: ar },
-  zh: { translation: zh },
-  ko: { translation: ko },
-  ja: { translation: ja },
   de: { translation: de },
+  nl: { translation: nl },
+  no: { translation: no },
+  sv: { translation: sv },
 };
 
 i18n

@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
 import JSZip from 'jszip';
 import { supabase } from '@/lib/supabase';
+import { useTranslation } from 'react-i18next';
 
 interface Application {
   id: string;
@@ -46,6 +47,7 @@ export const AdminApplicationExport: React.FC<AdminApplicationExportProps> = ({
   application,
   onExport
 }) => {
+  const { t } = useTranslation();
   const [isExporting, setIsExporting] = useState(false);
   const [documents, setDocuments] = useState<any[]>([]);
   const [exportOptions, setExportOptions] = useState({
@@ -90,77 +92,90 @@ export const AdminApplicationExport: React.FC<AdminApplicationExportProps> = ({
   };
 
   const generateApplicationReport = (): string => {
-    const report = `
-UK ELECTRONIC TRAVEL AUTHORIZATION (ETA)
-APPLICATION EXPORT REPORT
+    const sep = '═══════════════════════════════════════════════════════════════════════════════';
+    const subSep = '─────────────────────────────────────────────────────────────────────────────';
+    const pad = (label: string, value: string) => `${label.padEnd(22)} ${value}`;
 
-═══════════════════════════════════════════════════════════════════════════════
+    const lines: string[] = [];
+    lines.push(t('admin.export.report.header1'));
+    lines.push(t('admin.export.report.header2'));
+    lines.push('');
+    lines.push(sep);
+    lines.push('');
+    lines.push(t('admin.export.report.section.summary'));
+    lines.push(sep);
+    lines.push('');
+    lines.push(pad(t('admin.export.report.reference'), application.reference_number));
+    lines.push(pad(t('admin.export.report.applicationType'), (application.application_type?.toUpperCase() || t('admin.export.report.individual'))));
+    lines.push(pad(t('admin.export.report.currentStatus'), (application.status?.toUpperCase() || '')));
+    lines.push(pad(t('admin.export.report.paymentStatus'), (application.payment_status?.toUpperCase() || '')));
+    lines.push(pad(t('admin.export.report.paymentAmount'), `£${(application.payment_amount / 100).toFixed(2)}`));
+    lines.push('');
+    lines.push(pad(t('admin.export.report.submitted'), application.submitted_at ? formatDate(application.submitted_at) : t('admin.export.report.notSubmitted')));
+    lines.push(pad(t('admin.export.report.created'), formatDate(application.created_at)));
+    lines.push(pad(t('admin.export.report.updated'), formatDate(application.updated_at)));
+    lines.push('');
+    lines.push(pad(t('admin.export.report.contactEmail'), application.user_email));
+    lines.push('');
+    lines.push(sep);
+    lines.push('');
+    lines.push(t('admin.export.report.section.applicants'));
+    lines.push(sep);
+    lines.push('');
 
-APPLICATION SUMMARY
-═══════════════════════════════════════════════════════════════════════════════
+    if (application.applicants?.length) {
+      lines.push(
+        application.applicants
+          .map((a, idx) => [
+            `${t('admin.export.report.applicantN', { n: idx + 1 })}:`,
+            subSep,
+            '',
+            t('admin.export.report.personalInfo'),
+            pad(t('admin.export.report.fullName'), `${a.first_name} ${a.last_name}`),
+            pad(t('admin.export.report.dob'), a.date_of_birth || t('admin.export.report.notProvided')),
+            pad(t('admin.export.report.nationality'), a.nationality || t('admin.export.report.notProvided')),
+            '',
+            t('admin.export.report.contactInfo'),
+            pad(t('admin.export.report.email'), a.email || t('admin.export.report.notProvided')),
+            pad(t('admin.export.report.phone'), a.phone || t('admin.export.report.notProvided')),
+            '',
+            t('admin.export.report.passportDetails'),
+            pad(t('admin.export.report.passportNumber'), a.passport_number || t('admin.export.report.notProvided')),
+            pad(t('admin.export.report.issueDate'), a.passport_issue_date || t('admin.export.report.notProvided')),
+            pad(t('admin.export.report.expiryDate'), a.passport_expiry_date || t('admin.export.report.notProvided')),
+            '',
+            t('admin.export.report.documentStatus'),
+            pad(t('admin.export.report.passportPhoto'), a.passportPhoto ? `✓ ${t('admin.export.report.uploaded')}` : `✗ ${t('admin.export.report.missing')}`),
+            pad(t('admin.export.report.personalPhoto'), a.personalPhoto ? `✓ ${t('admin.export.report.uploaded')}` : `✗ ${t('admin.export.report.missing')}`),
+            '',
+          ].join('\n'))
+          .join('\n')
+      );
+    } else {
+      lines.push(t('admin.export.report.noApplicants'));
+    }
 
-Reference Number:     ${application.reference_number}
-Application Type:     ${application.application_type?.toUpperCase() || 'INDIVIDUAL'}
-Current Status:       ${application.status?.toUpperCase()}
-Payment Status:       ${application.payment_status?.toUpperCase()}
-Payment Amount:       £${(application.payment_amount / 100).toFixed(2)}
+    lines.push('');
+    lines.push(sep);
+    lines.push('');
+    lines.push(t('admin.export.report.section.export'));
+    lines.push(sep);
+    lines.push('');
+    lines.push(pad(t('admin.export.report.exportDate'), formatDate(new Date().toISOString())));
+    lines.push(pad(t('admin.export.report.exportedBy'), t('admin.export.report.exportedBySystem')));
+    lines.push(pad(t('admin.export.report.exportFormat'), exportOptions.format.toUpperCase()));
+    lines.push(pad(t('admin.export.report.filesIncluded'), exportOptions.includeFiles ? t('common.yes') : t('common.no')));
+    lines.push('');
+    lines.push(pad(t('admin.export.report.totalFiles'), String(documents.length)));
+    lines.push('');
+    lines.push(sep);
+    lines.push('');
+    lines.push(t('admin.export.report.footerLine1', { ref: application.reference_number }));
+    lines.push(t('admin.export.report.footerLine2'));
+    lines.push('');
+    lines.push(t('admin.export.report.confidential'));
 
-Submitted:            ${application.submitted_at ? formatDate(application.submitted_at) : 'Not submitted'}
-Created:              ${formatDate(application.created_at)}
-Last Updated:         ${formatDate(application.updated_at)}
-
-Contact Email:        ${application.user_email}
-
-═══════════════════════════════════════════════════════════════════════════════
-
-APPLICANT DETAILS
-═══════════════════════════════════════════════════════════════════════════════
-
-${application.applicants?.map((applicant, index) => `
-APPLICANT ${index + 1}:
-─────────────────────────────────────────────────────────────────────────────
-
-Personal Information:
-  Full Name:          ${applicant.first_name} ${applicant.last_name}
-  Date of Birth:      ${applicant.date_of_birth}
-  Nationality:        ${applicant.nationality}
-  
-Contact Information:
-  Email:              ${applicant.email || 'Not provided'}
-  Phone:              ${applicant.phone || 'Not provided'}
-
-Passport Details:
-  Passport Number:    ${applicant.passport_number || 'Not provided'}
-  Issue Date:         ${applicant.passport_issue_date || 'Not provided'}
-  Expiry Date:        ${applicant.passport_expiry_date || 'Not provided'}
-
-Document Status:
-  Passport Photo:     ${applicant.passportPhoto ? '✓ Uploaded' : '✗ Missing'}
-  Personal Photo:     ${applicant.personalPhoto ? '✓ Uploaded' : '✗ Missing'}
-
-`).join('\n') || 'No applicant data available'}
-
-═══════════════════════════════════════════════════════════════════════════════
-
-EXPORT INFORMATION
-═══════════════════════════════════════════════════════════════════════════════
-
-Export Date:          ${formatDate(new Date().toISOString())}
-Exported By:          UK ETA Admin System
-Export Format:        ${exportOptions.format.toUpperCase()}
-Files Included:       ${exportOptions.includeFiles ? 'Yes' : 'No'}
-
-Total Files:          ${documents.length}
-
-═══════════════════════════════════════════════════════════════════════════════
-
-This export contains all submitted information for application ${application.reference_number}.
-All personal data is handled in accordance with UK Data Protection Act 2018.
-
-CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
-`;
-
-    return report.trim();
+    return lines.join('\n').trim();
   };
 
   const dataUrlToBlob = (dataUrl: string): Blob => {
@@ -265,15 +280,15 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
         exportAsJSON();
       }
       
-      toast.success('Export completed!', {
-        description: `Application ${application.reference_number} exported successfully`
+      toast.success(t('admin.export.toasts.completed'), {
+        description: t('admin.export.toasts.success', { ref: application.reference_number })
       });
       
       onExport?.(exportOptions.format);
     } catch (error) {
       console.error('Export failed:', error);
-      toast.error('Export failed', {
-        description: 'Please try again or contact support'
+      toast.error(t('admin.export.toasts.failed'), {
+        description: t('admin.export.toasts.tryAgain')
       });
     } finally {
       setIsExporting(false);
@@ -287,14 +302,14 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
           <Package className="h-4 w-4 mr-2" />
-          Export Complete Application
+          {t('admin.export.trigger')}
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Package className="h-5 w-5" />
-            Export Application {application.reference_number}
+            {t('admin.export.title', { ref: application.reference_number })}
           </DialogTitle>
         </DialogHeader>
 
@@ -302,15 +317,15 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
           {/* Application Summary */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Export Summary</CardTitle>
+              <CardTitle className="text-lg">{t('admin.export.summary.title')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <strong>Reference:</strong> {application.reference_number}
+                  <strong>{t('admin.export.summary.reference')}</strong> {application.reference_number}
                 </div>
                 <div>
-                  <strong>Status:</strong> 
+                  <strong>{t('admin.export.summary.status')}</strong> 
                   <Badge className="ml-2" variant={
                     application.status === 'approved' ? 'default' :
                     application.status === 'rejected' ? 'destructive' :
@@ -320,10 +335,10 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
                   </Badge>
                 </div>
                 <div>
-                  <strong>Applicants:</strong> {application.applicants?.length || 0}
+                  <strong>{t('admin.export.summary.applicants')}</strong> {application.applicants?.length || 0}
                 </div>
                 <div>
-                  <strong>Files:</strong> {totalFiles} documents
+                  <strong>{t('admin.export.summary.files')}</strong> {totalFiles}
                 </div>
               </div>
             </CardContent>
@@ -332,7 +347,7 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
           {/* Export Options */}
           <Card>
             <CardHeader>
-              <CardTitle className="text-lg">Export Options</CardTitle>
+              <CardTitle className="text-lg">{t('admin.export.options.title')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-3">
@@ -344,9 +359,7 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
                       setExportOptions(prev => ({ ...prev, includeFiles: checked as boolean }))
                     }
                   />
-                  <label htmlFor="includeFiles" className="text-sm font-medium">
-                    Include uploaded files ({totalFiles} documents)
-                  </label>
+                  <label htmlFor="includeFiles" className="text-sm font-medium">{t('admin.export.options.includeFiles', { count: totalFiles })}</label>
                 </div>
 
                 <div className="flex items-center space-x-2">
@@ -357,9 +370,7 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
                       setExportOptions(prev => ({ ...prev, includeFormData: checked as boolean }))
                     }
                   />
-                  <label htmlFor="includeFormData" className="text-sm font-medium">
-                    Include formatted application report
-                  </label>
+                  <label htmlFor="includeFormData" className="text-sm font-medium">{t('admin.export.options.includeFormData')}</label>
                 </div>
 
                 <div className="flex items-center space-x-2">
@@ -370,14 +381,12 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
                       setExportOptions(prev => ({ ...prev, includeMetadata: checked as boolean }))
                     }
                   />
-                  <label htmlFor="includeMetadata" className="text-sm font-medium">
-                    Include raw JSON data and metadata
-                  </label>
+                  <label htmlFor="includeMetadata" className="text-sm font-medium">{t('admin.export.options.includeMetadata')}</label>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium">Export Format:</label>
+                <label className="text-sm font-medium">{t('admin.export.format.label')}</label>
                 <div className="flex gap-2">
                   <Button
                     variant={exportOptions.format === 'zip' ? 'default' : 'outline'}
@@ -385,7 +394,7 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
                     onClick={() => setExportOptions(prev => ({ ...prev, format: 'zip' }))}
                   >
                     <Package className="h-4 w-4 mr-2" />
-                    ZIP Archive
+                    {t('admin.export.format.zip')}
                   </Button>
                   <Button
                     variant={exportOptions.format === 'json' ? 'default' : 'outline'}
@@ -393,7 +402,7 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
                     onClick={() => setExportOptions(prev => ({ ...prev, format: 'json' }))}
                   >
                     <FileText className="h-4 w-4 mr-2" />
-                    JSON Data
+                    {t('admin.export.format.json')}
                   </Button>
                 </div>
               </div>
@@ -405,7 +414,7 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <CheckCircle className="h-5 w-5 text-green-600" />
-                What Will Be Exported
+                {t('admin.export.includes.title')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -413,24 +422,24 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
                 {exportOptions.includeFormData && (
                   <li className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-green-600" />
-                    Complete application form data (names, passport info, contact details)
+                    {t('admin.export.includes.formData')}
                   </li>
                 )}
                 {exportOptions.includeFiles && totalFiles > 0 && (
                   <li className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-green-600" />
-                    All uploaded files ({totalFiles} documents) organized by applicant
+                    {t('admin.export.includes.files', { count: totalFiles })}
                   </li>
                 )}
                 {exportOptions.includeMetadata && (
                   <li className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-green-600" />
-                    Application metadata (timestamps, status history, payment info)
+                    {t('admin.export.includes.metadata')}
                   </li>
                 )}
                 <li className="flex items-center gap-2">
                   <CheckCircle className="h-4 w-4 text-green-600" />
-                  Export report with date/time and admin information
+                  {t('admin.export.includes.report')}
                 </li>
               </ul>
             </CardContent>
@@ -446,12 +455,12 @@ CONFIDENTIAL - UK GOVERNMENT INTERNAL USE ONLY
               {isExporting ? (
                 <>
                   <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                  Exporting...
+                  {t('admin.export.button.exporting')}
                 </>
               ) : (
                 <>
                   <Download className="h-4 w-4 mr-2" />
-                  Export Application
+                  {t('admin.export.button.label')}
                 </>
               )}
             </Button>

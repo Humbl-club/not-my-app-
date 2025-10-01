@@ -29,6 +29,7 @@ import { etaDeliveryService } from '@/services/etaDeliveryService';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 
 interface ETADocument {
   id: string;
@@ -49,6 +50,7 @@ interface Application {
 }
 
 export const ClientDashboard: React.FC = () => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(true);
   const [applications, setApplications] = useState<Application[]>([]);
   const [activeTab, setActiveTab] = useState<'all' | 'approved' | 'pending'>('all');
@@ -65,7 +67,7 @@ export const ClientDashboard: React.FC = () => {
       // Get current user
       const { data: { user } } = await supabase.auth.getUser();
       if (!user?.email) {
-        toast.error('Please log in to view your dashboard');
+        toast.error(t('clientDashboard.toasts.loginFirst'));
         return;
       }
 
@@ -77,11 +79,11 @@ export const ClientDashboard: React.FC = () => {
       if (result.success && result.dashboard) {
         setApplications(result.dashboard.applications);
       } else {
-        toast.error(result.error || 'Failed to load dashboard');
+        toast.error(result.error || t('clientDashboard.toasts.loadFailed'));
       }
     } catch (error) {
       console.error('Dashboard load error:', error);
-      toast.error('Failed to load dashboard');
+      toast.error(t('clientDashboard.toasts.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -89,7 +91,7 @@ export const ClientDashboard: React.FC = () => {
 
   const downloadETA = async (etaDocId: string, etaNumber: string) => {
     if (!userEmail) {
-      toast.error('Please log in to download');
+      toast.error(t('clientDashboard.toasts.loginToDownload'));
       return;
     }
 
@@ -100,15 +102,15 @@ export const ClientDashboard: React.FC = () => {
       if (result.success && result.url) {
         // Open download in new tab
         window.open(result.url, '_blank');
-        toast.success(`Downloading ETA ${etaNumber}`);
+        toast.success(t('clientDashboard.toasts.downloading', { eta: etaNumber }));
         
         // Refresh to show download status
         setTimeout(loadDashboard, 2000);
       } else {
-        toast.error(result.error || 'Failed to download');
+        toast.error(result.error || t('clientDashboard.toasts.downloadFailed'));
       }
     } catch (error) {
-      toast.error('Download failed');
+      toast.error(t('clientDashboard.toasts.downloadError'));
     } finally {
       setDownloadingId(null);
     }
@@ -160,19 +162,17 @@ export const ClientDashboard: React.FC = () => {
       <div className="mb-8">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h1 className="text-3xl font-bold">Your ETA Dashboard</h1>
-            <p className="text-muted-foreground mt-1">
-              View and download your approved travel authorizations
-            </p>
+            <h1 className="text-3xl font-bold">{t('clientDashboard.header.title')}</h1>
+            <p className="text-muted-foreground mt-1">{t('clientDashboard.header.subtitle')}</p>
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={loadDashboard}>
               <RefreshCw className="h-4 w-4 mr-2" />
-              Refresh
+              {t('clientDashboard.header.refresh')}
             </Button>
             <Button variant="outline" onClick={() => supabase.auth.signOut()}>
               <LogOut className="h-4 w-4 mr-2" />
-              Sign Out
+              {t('clientDashboard.header.signOut')}
             </Button>
           </div>
         </div>
@@ -190,7 +190,7 @@ export const ClientDashboard: React.FC = () => {
       <div className="grid gap-4 md:grid-cols-3 mb-6">
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium">Total Applications</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('clientDashboard.stats.total')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{applications.length}</div>
@@ -199,7 +199,7 @@ export const ClientDashboard: React.FC = () => {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium">Approved ETAs</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('clientDashboard.stats.approved')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-green-600">
@@ -210,7 +210,7 @@ export const ClientDashboard: React.FC = () => {
 
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium">Documents Ready</CardTitle>
+            <CardTitle className="text-sm font-medium">{t('clientDashboard.stats.documents')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-blue-600">
@@ -254,7 +254,7 @@ export const ClientDashboard: React.FC = () => {
                         {app.referenceNumber}
                       </CardTitle>
                       <CardDescription>
-                        Submitted: {format(new Date(app.submittedDate), 'dd MMM yyyy')}
+                        {t('clientDashboard.submitted')} {format(new Date(app.submittedDate), 'dd MMM yyyy')}
                       </CardDescription>
                     </div>
                     <Badge className={getStatusColor(app.status)}>
@@ -267,9 +267,7 @@ export const ClientDashboard: React.FC = () => {
                     <div className="space-y-3">
                       <div className="flex items-center gap-2 text-sm text-green-600 mb-3">
                         <CheckCircle className="h-4 w-4" />
-                        <span className="font-medium">
-                          {app.etaDocuments.length} ETA(s) ready for download
-                        </span>
+                        <span className="font-medium">{t('clientDashboard.etaReady', { count: app.etaDocuments.length })}</span>
                       </div>
 
                       {app.etaDocuments.map((eta) => (
@@ -279,14 +277,9 @@ export const ClientDashboard: React.FC = () => {
                         >
                           <div className="flex-1">
                             <div className="font-medium">{eta.etaNumber}</div>
-                            <div className="text-sm text-muted-foreground mt-1">
-                              Valid: {format(new Date(eta.validFrom), 'dd/MM/yyyy')} - 
-                              {' '}{format(new Date(eta.validUntil), 'dd/MM/yyyy')}
-                            </div>
+                            <div className="text-sm text-muted-foreground mt-1">{t('clientDashboard.validLabel')} {format(new Date(eta.validFrom), 'dd/MM/yyyy')} - {' '}{format(new Date(eta.validUntil), 'dd/MM/yyyy')}</div>
                             {eta.downloadedAt && (
-                              <div className="text-xs text-gray-500 mt-1">
-                                Downloaded: {format(new Date(eta.downloadedAt), 'dd MMM yyyy HH:mm')}
-                              </div>
+                              <div className="text-xs text-gray-500 mt-1">{t('clientDashboard.downloadedLabel')} {format(new Date(eta.downloadedAt), 'dd MMM yyyy HH:mm')}</div>
                             )}
                           </div>
 
@@ -294,10 +287,7 @@ export const ClientDashboard: React.FC = () => {
                             <Button
                               size="sm"
                               variant="outline"
-                              onClick={() => {
-                                // Preview functionality
-                                toast.info('Preview will open in new window');
-                              }}
+                              onClick={() => { toast.info(t('clientDashboard.toasts.preview')); }}
                             >
                               <Eye className="h-4 w-4" />
                             </Button>
@@ -311,7 +301,7 @@ export const ClientDashboard: React.FC = () => {
                               ) : (
                                 <Download className="h-4 w-4" />
                               )}
-                              <span className="ml-2">Download</span>
+                              <span className="ml-2">{t('clientDashboard.download')}</span>
                             </Button>
                           </div>
                         </div>
@@ -319,10 +309,7 @@ export const ClientDashboard: React.FC = () => {
 
                       <Alert>
                         <Shield className="h-4 w-4" />
-                        <AlertDescription className="text-xs">
-                          Your ETA documents are valid for 2 years from the issue date. 
-                          Please download and save them securely.
-                        </AlertDescription>
+                        <AlertDescription className="text-xs">{t('clientDashboard.alerts.validity')}</AlertDescription>
                       </Alert>
                     </div>
                   ) : (

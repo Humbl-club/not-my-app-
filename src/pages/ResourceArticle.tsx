@@ -3,17 +3,19 @@ import { useParams, Link } from 'react-router-dom';
 import { resources } from '@/content/resources';
 import { SEOHead } from '@/components/SEOHead';
 import { Card, CardContent } from '@/components/ui/card';
+import { useTranslation } from 'react-i18next';
 
 const ResourceArticle: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { t } = useTranslation();
   const article = useMemo(() => resources.find((r) => r.slug === slug), [slug]);
 
   if (!article) {
     return (
       <div className="min-h-screen bg-white">
         <div className="container mx-auto px-4 py-16 max-w-3xl">
-          <h1 className="text-2xl font-bold">Resource Not Found</h1>
-          <p className="text-gray-600 mt-2">The guide you’re looking for doesn’t exist. Go back to <Link className="text-blue-600 underline" to="/resources">resources</Link>.</p>
+          <h1 className="text-2xl font-bold">{t('resourceArticle.notFound.title')}</h1>
+          <p className="text-gray-600 mt-2">{t('resourceArticle.notFound.body')} <Link className="text-blue-600 underline" to="/resources">{t('resourceArticle.notFound.link')}</Link>.</p>
         </div>
       </div>
     );
@@ -57,9 +59,9 @@ const ResourceArticle: React.FC = () => {
           <div className="text-sm text-gray-500 mb-8">
             <span>{article.author}</span>
             <span className="mx-2">·</span>
-            <time dateTime={article.datePublished}>Published {new Date(article.datePublished).toLocaleDateString('en-GB')}</time>
+            <time dateTime={article.datePublished}>{t('resourceArticle.meta.published')} {new Date(article.datePublished).toLocaleDateString('en-GB')}</time>
             <span className="mx-2">·</span>
-            <span>Updated {new Date(article.lastModified).toLocaleDateString('en-GB')}</span>
+            <span>{t('resourceArticle.meta.updated')} {new Date(article.lastModified).toLocaleDateString('en-GB')}</span>
             <span className="mx-2">·</span>
             <span>{article.readingTime}</span>
           </div>
@@ -75,7 +77,7 @@ const ResourceArticle: React.FC = () => {
 
           {article.faq.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">Frequently Asked Questions</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">{t('resourceArticle.faq')}</h2>
               <div className="space-y-3">
                 {article.faq.map((f) => (
                   <Card key={f.question}>
@@ -103,7 +105,7 @@ const ResourceArticle: React.FC = () => {
 
           {related.length > 0 && (
             <section className="mt-10">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">Related Guides</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">{t('resourceArticle.related')}</h2>
               <ul className="list-disc pl-6 text-blue-700">
                 {related.map((r) => (
                   <li key={r.slug} className="mb-2">
@@ -114,9 +116,7 @@ const ResourceArticle: React.FC = () => {
             </section>
           )}
 
-          <div className="mt-12">
-            <Link className="text-blue-700 hover:underline" to="/resources">← Back to all resources</Link>
-          </div>
+          <div className="mt-12"><Link className="text-blue-700 hover:underline" to="/resources">{t('resourceArticle.back')}</Link></div>
         </div>
       </article>
     </div>
@@ -124,4 +124,3 @@ const ResourceArticle: React.FC = () => {
 };
 
 export default ResourceArticle;
-

@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils';
 import { FormToSupabaseService } from '@/services/formToSupabaseService';
 import { PaymentForm, PaymentData } from '@/components/PaymentForm';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface PaymentDetails {
   numberOfApplicants: number;
@@ -45,6 +46,7 @@ interface PaymentDetails {
 
 const PaymentPro = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   
   const [loading, setLoading] = useState(true);
   const [processing, setProcessing] = useState(false);
@@ -107,15 +109,15 @@ const PaymentPro = () => {
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       // Show card charged successfully
-      toast.success('Payment authorized!', {
-        description: `Card ending in ${paymentData.cardNumber.slice(-4)} charged £${paymentDetails?.total.toFixed(2)}`
+      toast.success(t('paymentPro.toasts.authorized'), {
+        description: t('paymentPro.toasts.charged', { last4: paymentData.cardNumber.slice(-4), amount: paymentDetails?.total.toFixed(2) })
       });
       
       // Simulate submitting to payment gateway
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      toast.success('Payment processed successfully!', {
-        description: 'Submitting your application to the UK ETA system...'
+      toast.success(t('paymentPro.toasts.processed'), {
+        description: t('paymentPro.toasts.submitting')
       });
       
       // Submit form data to Supabase database
@@ -128,8 +130,8 @@ const PaymentPro = () => {
         sessionStorage.setItem('paymentStatus', 'completed');
         sessionStorage.setItem('referenceNumber', submissionResult.referenceNumber || 'Unknown');
         
-        toast.success('Application submitted successfully!', {
-          description: `Your reference number is ${submissionResult.referenceNumber}`
+        toast.success(t('paymentPro.toasts.submitted'), {
+          description: t('paymentPro.toasts.reference', { reference: submissionResult.referenceNumber })
         });
         
         // Short delay to show success state
@@ -140,13 +142,13 @@ const PaymentPro = () => {
           state: { referenceNumber: submissionResult.referenceNumber }
         });
       } else {
-        throw new Error(submissionResult.message || 'Submission failed');
+        throw new Error(submissionResult.message || t('paymentPro.toasts.submissionFailed'));
       }
       
     } catch (error) {
       console.error('Payment/submission error:', error);
-      toast.error('Payment failed', {
-        description: error instanceof Error ? error.message : 'Please try again or contact support'
+      toast.error(t('paymentPro.toasts.failed'), {
+        description: error instanceof Error ? error.message : t('paymentPro.toasts.tryAgain')
       });
       setPaymentStep('select');
     } finally {
@@ -156,12 +158,12 @@ const PaymentPro = () => {
 
   const handlePayment = async () => {
     if (!agreedToTerms) {
-      toast.error('Please agree to the terms and conditions');
+      toast.error(t('paymentPro.toasts.mustAgree'));
       return;
     }
     
     if (!validateApplicants()) {
-      toast.error('Some applicants have incomplete information. Please go back and complete all fields.');
+      toast.error(t('paymentPro.toasts.incomplete'));
       return;
     }
     
@@ -176,7 +178,7 @@ const PaymentPro = () => {
 
   const handleRemoveApplicant = (index: number) => {
     if (applicants.length <= 1) {
-      toast.error('Cannot remove the last applicant');
+      toast.error(t('paymentPro.applicants.cannotRemove'));
       return;
     }
     
@@ -196,7 +198,7 @@ const PaymentPro = () => {
       total: subtotal
     } : null);
     
-    toast.success('Applicant removed successfully');
+    toast.success(t('paymentPro.applicants.removed'));
   };
 
   if (loading) {
@@ -206,7 +208,7 @@ const PaymentPro = () => {
         <div className="flex items-center justify-center py-32">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Calculating fees...</p>
+            <p className="text-gray-600">{t('paymentPro.loading')}</p>
           </div>
         </div>
         <FooterPro />
@@ -227,13 +229,9 @@ const PaymentPro = () => {
                 <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">
                   5
                 </div>
-                <span className="text-sm font-medium text-gray-700">
-                  Step 5 of 5: Payment
-                </span>
+                <span className="text-sm font-medium text-gray-700">{t('paymentPro.progress.step')}</span>
               </div>
-              <span className="text-sm text-gray-600">
-                Final Step
-              </span>
+              <span className="text-sm text-gray-600">{t('paymentPro.progress.final')}</span>
             </div>
             <Progress value={90} className="h-2" />
           </div>
@@ -244,19 +242,13 @@ const PaymentPro = () => {
       <section className="py-12">
         <div className="container mx-auto px-4 max-w-6xl">
           {/* Header */}
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 rounded-full mb-4">
-              <CreditCard className="w-4 h-4 text-green-600" />
-              <span className="text-sm font-medium text-green-700">
-                Secure Payment
-              </span>
-            </div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
-              Complete Your Payment
-            </h1>
-            <p className="text-lg text-gray-600">
-              Review your application and complete the payment to submit
-            </p>
+            <div className="text-center mb-8">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 rounded-full mb-4">
+                <CreditCard className="w-4 h-4 text-green-600" />
+              <span className="text-sm font-medium text-green-700">{t('paymentPro.header.badge')}</span>
+              </div>
+            <h1 className="text-4xl font-bold text-gray-900 mb-4">{t('paymentPro.header.title')}</h1>
+            <p className="text-lg text-gray-600">{t('paymentPro.header.subtitle')}</p>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-8">
@@ -266,10 +258,7 @@ const PaymentPro = () => {
               <Card className="shadow-xl border-2">
                 <CardHeader>
                   <CardTitle className="flex items-center justify-between">
-                    <span className="flex items-center gap-2">
-                      <Users className="w-5 h-5 text-blue-600" />
-                      Applicants ({applicants.length})
-                    </span>
+                    <span className="flex items-center gap-2"><Users className="w-5 h-5 text-blue-600" />{t('paymentPro.applicants.title', { count: applicants.length })}</span>
                     {applicants.length < 50 && (
                       <Button
                         variant="outline"
@@ -278,7 +267,7 @@ const PaymentPro = () => {
                         className="text-sm"
                       >
                         <Plus className="w-4 h-4 mr-1" />
-                        Add Applicant
+                        {t('paymentPro.applicants.add')}
                       </Button>
                     )}
                   </CardTitle>
@@ -310,10 +299,7 @@ const PaymentPro = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          <Badge className="bg-green-100 text-green-700 border-green-200">
-                            <CheckCircle className="w-3 h-3 mr-1" />
-                            Complete
-                          </Badge>
+                          <Badge className="bg-green-100 text-green-700 border-green-200"><CheckCircle className="w-3 h-3 mr-1" />{t('paymentPro.applicants.complete')}</Badge>
                           {applicants.length > 1 && (
                             <Button
                               variant="ghost"
@@ -447,10 +433,7 @@ const PaymentPro = () => {
                       className="mt-1"
                     />
                     <div>
-                      <p className="text-sm text-gray-700">
-                        I agree to the terms and conditions and confirm that all information provided is accurate.
-                        I understand that providing false information may result in denial of my ETA application.
-                      </p>
+                      <p className="text-sm text-gray-700">{t('paymentPro.terms')}</p>
                     </div>
                   </label>
                 </CardContent>
@@ -463,7 +446,7 @@ const PaymentPro = () => {
                 <CardHeader className="bg-gradient-to-r from-gray-50 to-gray-100">
                   <CardTitle className="flex items-center gap-2">
                     <Receipt className="w-5 h-5 text-indigo-600" />
-                    Order Summary
+                    {t('paymentPro.summary.title')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="pt-6">
@@ -487,7 +470,7 @@ const PaymentPro = () => {
                       
                       {/* Subtotal */}
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Subtotal</span>
+                        <span className="text-gray-600">{t('paymentPro.summary.subtotal')}</span>
                         <span className="font-medium">
                           £{paymentDetails.subtotal.toFixed(2)}
                         </span>
@@ -495,7 +478,7 @@ const PaymentPro = () => {
                       
                       {/* Processing Fee */}
                       <div className="flex justify-between">
-                        <span className="text-gray-600">Processing Fee</span>
+                        <span className="text-gray-600">{t('paymentPro.summary.processingFee')}</span>
                         <span className="font-medium">
                           £{paymentDetails.processingFee.toFixed(2)}
                         </span>
@@ -505,7 +488,7 @@ const PaymentPro = () => {
                       
                       {/* Total */}
                       <div className="flex justify-between text-xl font-bold">
-                        <span>Total</span>
+                        <span>{t('paymentPro.summary.total')}</span>
                         <span className="text-green-600">
                           £{paymentDetails.total.toFixed(2)}
                         </span>
@@ -514,9 +497,7 @@ const PaymentPro = () => {
                       {/* Info */}
                       <Alert className="border-green-200 bg-green-50">
                         <Info className="h-4 w-4 text-green-600" />
-                        <AlertDescription className="text-green-800 text-sm">
-                          Official UK Government ETA fee: £16 per person
-                        </AlertDescription>
+                        <AlertDescription className="text-green-800 text-sm">{t('paymentPro.summary.govFee')}</AlertDescription>
                       </Alert>
                       
                       {/* Submit Button */}
@@ -529,31 +510,25 @@ const PaymentPro = () => {
                         {processing ? (
                           <>
                             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2" />
-                            Processing Payment...
+                            {t('paymentPro.buttons.processing')}
                           </>
                         ) : showPaymentForm ? (
                           <>
                             <CreditCard className="w-5 h-5 mr-2" />
-                            Enter Card Details
+                            {t('paymentPro.buttons.enterDetails')}
                           </>
                         ) : (
                           <>
                             <Lock className="w-5 h-5 mr-2" />
-                            Continue to Payment
+                            {t('paymentPro.buttons.continue')}
                           </>
                         )}
                       </Button>
                       
                       {/* Security Badges */}
                       <div className="flex items-center justify-center gap-4 pt-4">
-                        <div className="flex items-center gap-1 text-xs text-gray-600">
-                          <Shield className="w-4 h-4 text-green-600" />
-                          SSL Secured
-                        </div>
-                        <div className="flex items-center gap-1 text-xs text-gray-600">
-                          <Lock className="w-4 h-4 text-blue-600" />
-                          PCI Compliant
-                        </div>
+                        <div className="flex items-center gap-1 text-xs text-gray-600"><Shield className="w-4 h-4 text-green-600" />{t('paymentPro.summary.ssl')}</div>
+                        <div className="flex items-center gap-1 text-xs text-gray-600"><Lock className="w-4 h-4 text-blue-600" />{t('paymentPro.summary.pci')}</div>
                       </div>
                     </div>
                   )}
@@ -563,27 +538,11 @@ const PaymentPro = () => {
               {/* Help Card */}
               <Card className="border">
                 <CardContent className="pt-6">
-                  <h3 className="font-semibold mb-3 flex items-center gap-2">
-                    <Info className="w-4 h-4 text-blue-600" />
-                    Payment Help
-                  </h3>
+                  <h3 className="font-semibold mb-3 flex items-center gap-2"><Info className="w-4 h-4 text-blue-600" />{t('paymentPro.help.title')}</h3>
                   <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-start gap-2">
-                      <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Payment is processed securely
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      You'll receive confirmation via email
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Processing takes 48-72 hours
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>
-                      Non-refundable once submitted
-                    </li>
+                    {(t('paymentPro.help.items', { returnObjects: true }) as string[]).map((item, idx) => (
+                      <li key={idx} className="flex items-start gap-2"><span className="w-1 h-1 bg-gray-400 rounded-full mt-2"></span>{item}</li>
+                    ))}
                   </ul>
                 </CardContent>
               </Card>
@@ -605,7 +564,7 @@ const PaymentPro = () => {
               className="px-6 py-3 rounded-xl"
             >
               <ArrowLeft className="w-4 h-4 mr-2" />
-              {showPaymentForm ? 'Back to Payment Method' : 'Back to Review'}
+              {showPaymentForm ? t('paymentPro.buttons.backMethod') : t('paymentPro.buttons.backReview')}
             </Button>
           </div>
         </div>

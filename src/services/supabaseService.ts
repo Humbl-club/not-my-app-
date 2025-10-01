@@ -450,7 +450,7 @@ export const documentService = {
   },
 
   /**
-   * Verify document with AI
+   * Verify document (server-side)
    */
   async verify(documentId: string) {
     const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/verify-document`, {

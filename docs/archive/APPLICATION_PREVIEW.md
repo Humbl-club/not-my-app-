@@ -24,7 +24,7 @@ Your UK ETA Gateway is now a **complete, production-ready government visa applic
 
 ✅ Processing Time: 3-5 business days
 🔒 Bank-level security for your personal data
-🌐 Available in 9 languages
+🌐 Available in 6 languages
 ```
 
 ### **2. Application Type Selection (`/application`)**
@@ -80,7 +80,7 @@ UK ETA GATEWAY > Personal Information
 Progress: ▓▓▓░░░░ 3/7
 ```
 
-### **4. Photo Upload & Validation (`/application/applicant/1/documents`)**
+### **4. Photo Upload (No Validation) (`/application/applicant/1/documents`)**
 ```
 UK ETA GATEWAY > Document Upload
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -92,7 +92,7 @@ UK ETA GATEWAY > Document Upload
     │ [📱 Open Camera] │ │ [🎥 Use Webcam] │ │ [📁 Choose File] │
     └─────────────────┘ └─────────────────┘ └─────────────────┘
 
-    📋 PHOTO REQUIREMENTS:
+    📋 PHOTO HINTS (INFORMATIONAL ONLY):
     • Recent photo (within 3 months)     ✅
     • Plain, light-colored background     ✅
     • Face clearly visible, centered      ✅
@@ -100,15 +100,9 @@ UK ETA GATEWAY > Document Upload
     • Minimum 600x600 pixels             ✅
 
     ┌─────────────────────────────────────────────────────────────────┐
-    │                     PHOTO ANALYSIS RESULTS                      │
+    │                          PHOTO PREVIEW                          │
     │                                                                │
-    │  [📸 Photo Preview]     QUALITY SCORE: 87/100 ✅               │
-    │                                                                │
-    │  ✅ Face detected and centered                                  │
-    │  ✅ Good lighting and contrast                                  │
-    │  ✅ Sharp and clear image                                       │
-    │  ✅ Appropriate background                                      │
-    │  ⚠️  Face slightly too large (move camera back)                │
+    │  [📸 Photo Preview]                                            │
     │                                                                │
     │              [🔄 RETAKE]        [✅ ACCEPT]                     │
     └─────────────────────────────────────────────────────────────────┘

@@ -187,7 +187,7 @@ const Confirmation = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-muted-foreground">{t('confirmation.processingTime')}</label>
-                  <p>24-72 hours</p>
+                  <p>{t('confirmation.processingTimeValue')}</p>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-muted-foreground">{t('confirmation.amountPaid')}</label>
@@ -197,11 +197,11 @@ const Confirmation = () => {
               
               {/* Applicant summary */}
               <div className="pt-4 border-t">
-                <label className="text-sm font-medium text-muted-foreground">Applicants ({receiptData.applicants.length})</label>
+                <label className="text-sm font-medium text-muted-foreground">{t('confirmation.applicants.label', { count: receiptData.applicants.length })}</label>
                 <div className="mt-2 space-y-1">
                   {receiptData.applicants.map((applicant, index) => (
                     <p key={index} className="text-sm">
-                      {index === 0 ? 'Main Applicant' : `Applicant ${index + 1}`}: {applicant.firstName} {applicant.lastName}
+                      {index === 0 ? t('confirmation.applicants.main') : t('confirmation.applicants.other', { number: index + 1 })}: {applicant.firstName} {applicant.lastName}
                     </p>
                   ))}
                 </div>
